@@ -76,14 +76,11 @@ function onClick(event: MouseEvent) {
 .apf-optimize-btn--round {
   border-radius: 50%;
 }
-/**
- * Hover 与业务侧图标按钮对齐：可用 --apf-icon-btn-hover-* 覆盖，
- * 避免实色 primary 与半透明描边两套观感不一致。
- */
+/* Hover 与业务侧图标按钮对齐，直接消费品牌主色令牌。 */
 .apf-optimize-btn:hover:not(:disabled) {
-  border-color: var(--apf-icon-btn-hover-border, var(--apf-color-primary, #0060A2));
-  color: var(--apf-icon-btn-hover-color, var(--apf-color-primary, #0060A2));
-  box-shadow: var(--apf-icon-btn-hover-shadow, none);
+  border-color: var(--apf-color-primary, #0060A2);
+  color: var(--apf-color-primary, #0060A2);
+  box-shadow: none;
 }
 .apf-optimize-btn:disabled {
   cursor: not-allowed;
@@ -92,7 +89,7 @@ function onClick(event: MouseEvent) {
 .apf-optimize-spin {
   width: 14px;
   height: 14px;
-  border: 2px solid rgba(13, 107, 103, .2);
+  border: 2px solid color-mix(in srgb, var(--apf-color-primary) 20%, transparent);
   border-top-color: var(--apf-color-primary, #0060A2);
   border-radius: 50%;
   animation: apf-optimize-spin .7s linear infinite;
@@ -103,7 +100,7 @@ function onClick(event: MouseEvent) {
 @media (prefers-reduced-motion: reduce) {
   .apf-optimize-spin {
     animation: none;
-    border-top-color: rgba(13, 107, 103, .45);
+    border-top-color: color-mix(in srgb, var(--apf-color-primary) 45%, transparent);
   }
 }
 </style>

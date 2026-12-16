@@ -1,25 +1,50 @@
 {
   "name": "@apform-ui/themes",
-  "version": "1.0.0",
+  "version": "2.1.0",
   "type": "module",
   "author": "yangdongnan",
   "license": "MIT",
-  "description": "@apform-ui 主题包 — 暗色/自定义主题",
+  "description": "@apform-ui 主题契约、派生 CSS、预置主题与轻量切换器",
   "keywords": ["themes", "dark-mode", "schema-ui"],
   "repository": {
     "type": "git",
     "url": "https://github.com/schema-platform/schema-ui.git",
     "directory": "packages/themes"
   },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
-    "./dark": "./dark.css",
-    "./dark.css": "./dark.css",
-    "./light": "./light.css",
-    "./light.css": "./light.css",
-    ".": "./index.ts"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./derive.css": "./dist/derive.css",
+    "./light.css": "./dist/light.css",
+    "./dark.css": "./dist/dark.css",
+    "./examples.css": "./dist/examples.css",
+    "./themes.css": "./dist/themes.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./presets/*.json": "./presets/*.json"
   },
-  "files": ["*.css", "index.ts", "README.md"],
+  "files": ["dist", "manifest", "presets", "README.md", "LICENSE"],
   "scripts": {
-    "clean": "echo 'css-only package, no build needed'"
+    "build": "pnpm --filter @apform-ui/core run build:chart && vite build && node scripts/build-css.mjs",
+    "test": "vitest run",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "pnpm run build"
+  },
+  "peerDependencies": {
+    "@apform-ui/core": ">=1.24.0 <2.0.0",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.1",
+    "happy-dom": "^17.4.4",
+    "typescript": "~5.7.3",
+    "vite": "^6.3.2",
+    "vite-plugin-dts": "^5.0.3",
+    "vitest": "^3.2.1",
+    "vue": "^3.5.13"
   }
 }

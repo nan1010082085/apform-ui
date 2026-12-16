@@ -60,13 +60,13 @@ const emit = defineEmits<{
 
 .tab:hover {
   color: var(--text-color-title, #303133);
-  background: rgba(255, 255, 255, 0.6);
+  background: color-mix(in srgb, var(--apf-bg-white) 60%, transparent);
 }
 
 .tabActive {
   color: var(--text-color-title, #303133);
   background: var(--bg-color-white, #ffffff);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--apf-shadow-sm);
 }
 
 .count {

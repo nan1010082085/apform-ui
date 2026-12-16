@@ -6,8 +6,12 @@ import 'element-plus/dist/index.css'
 import '@apform-ui/core/tokens.css'
 import '@apform-ui/core/design-tokens.css'
 import '@apform-ui/core/styles/element-override.css'
-import '@apform-ui/core/theme/dark.css'
 import '@apform-ui/core/bpmn.css'
+import '@apform-ui/themes/derive.css'
+import '@apform-ui/themes/light.css'
+import '@apform-ui/themes/dark.css'
+import '@apform-ui/themes/examples.css'
+import { createThemePlugin } from '@apform-ui/themes'
 import { componentDocs, type ComponentDoc } from '@apform-ui/core/docs'
 import App from './App.vue'
 import DocHost from './components/DocHost.vue'
@@ -76,5 +80,14 @@ const router = createRouter({
 
 const app = createApp(App)
 app.use(ElementPlus, { locale: zhCn })
+app.use(createThemePlugin({
+  presets: [
+    { id: 'light', label: '明亮', colorScheme: 'light' },
+    { id: 'dark', label: '暗色', colorScheme: 'dark' },
+    { id: 'brand', label: '品牌示例', colorScheme: 'light' },
+    { id: 'brand-dark', label: '品牌暗色', colorScheme: 'dark' },
+  ],
+  defaultTheme: 'light',
+}))
 app.use(router)
 app.mount('#app')

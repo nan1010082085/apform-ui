@@ -113,7 +113,7 @@ function handleError() {
 .apf-model3d__viewer {
   width: 100%;
   height: 300px;
-  background: #f5f5f5;
+  background: var(--apf-bg-page);
   border-radius: 8px;
   display: block;
 }

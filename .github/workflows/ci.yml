@@ -54,6 +54,12 @@ jobs:
       - name: Visual rules
         run: pnpm check:visual
 
+      - name: Theme contract
+        run: pnpm check:theme-contract
+
+      - name: Theme docs
+        run: pnpm check:theme-docs
+
       - name: Shallow docs
         run: pnpm check:shallow-docs
 
@@ -62,6 +68,9 @@ jobs:
 
       - name: Unit tests
         run: pnpm --filter @apform-ui/core test
+
+      - name: Themes tests
+        run: pnpm --filter @apform-ui/themes test
 
       - name: Docs build
         run: pnpm docs:build

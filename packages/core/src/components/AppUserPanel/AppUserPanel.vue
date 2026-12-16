@@ -151,7 +151,7 @@ const detailRows = computed(() => {
   align-items: center;
   justify-content: center;
   font-weight: 600;
-  color: #fff;
+  color: var(--apf-text-inverse);
   background: var(--color-primary, #0060a2);
 }
 .apf-user-panel__avatar {

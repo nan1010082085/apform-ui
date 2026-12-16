@@ -212,8 +212,8 @@ defineExpose({
   height: 160px;
   border-radius: 10px;
   overflow: hidden;
-  background: linear-gradient(145deg, #e8eef5 0%, #dce6f2 100%);
-  border: 1px solid rgba(15, 35, 70, 0.1);
+  background: linear-gradient(145deg, var(--apf-bg-gray) 0%, var(--apf-bg-gray-dark) 100%);
+  border: 1px solid var(--apf-border-base);
 }
 .apf-slider-captcha__placeholder {
   display: flex;
@@ -223,12 +223,12 @@ defineExpose({
   gap: 8px;
   height: 100%;
   font-size: 13px;
-  color: #6b7c93;
+  color: var(--apf-text-secondary);
 }
 .apf-slider-captcha__link {
   border: none;
   background: transparent;
-  color: #3b82f6;
+  color: var(--apf-color-primary);
   cursor: pointer;
 }
 .apf-slider-captcha__stage {
@@ -247,7 +247,7 @@ defineExpose({
   width: 48px;
   height: 48px;
   pointer-events: none;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+  filter: drop-shadow(0 2px 4px var(--apf-mask-extra-light));
 }
 .apf-slider-captcha__refresh {
   position: absolute;
@@ -257,7 +257,7 @@ defineExpose({
   height: 28px;
   border: none;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.88);
+  background: color-mix(in srgb, var(--apf-bg-white) 88%, transparent);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -268,16 +268,16 @@ defineExpose({
   margin-top: 12px;
   height: 40px;
   border-radius: 20px;
-  background: #eef2f7;
+  background: var(--apf-bg-gray);
   overflow: hidden;
 }
 .apf-slider-captcha__track--ok {
-  background: #e8f8ef;
+  background: var(--apf-color-success-bg);
 }
 .apf-slider-captcha__fill {
   position: absolute;
   inset: 0 auto 0 0;
-  background: rgba(59, 130, 246, 0.25);
+  background: color-mix(in srgb, var(--apf-color-primary) 25%, transparent);
 }
 .apf-slider-captcha__hint,
 .apf-slider-captcha__ok {
@@ -286,11 +286,11 @@ defineExpose({
   display: grid;
   place-items: center;
   font-size: 12px;
-  color: #6b7c93;
+  color: var(--apf-text-secondary);
   pointer-events: none;
 }
 .apf-slider-captcha__ok {
-  color: #16a34a;
+  color: var(--apf-color-success);
 }
 .apf-slider-captcha__knob {
   position: absolute;
@@ -298,14 +298,14 @@ defineExpose({
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 1px 4px rgba(15, 35, 70, 0.2);
+  background: var(--apf-bg-white);
+  box-shadow: var(--apf-shadow-sm);
   display: grid;
   place-items: center;
   cursor: grab;
   touch-action: none;
 }
 .apf-slider-captcha__knob--ok {
-  color: #16a34a;
+  color: var(--apf-color-success);
 }
 </style>

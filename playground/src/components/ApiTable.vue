@@ -100,13 +100,13 @@ defineProps<{
 .api-table td {
   padding: 11px 12px;
   text-align: left;
-  border-bottom: 1px solid #ebeef5;
+  border-bottom: 1px solid var(--apf-border-light);
   vertical-align: top;
 }
 
 .api-table th {
-  background: #f5f7fa;
-  color: #606266;
+  background: var(--apf-bg-gray);
+  color: var(--apf-text-regular);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -119,7 +119,7 @@ defineProps<{
   font-family: var(--docs-mono, monospace);
   font-size: 12px;
   color: var(--docs-primary, #0060a2);
-  background: #f0f5ff;
+  background: var(--apf-color-primary-bg-light);
   padding: 1px 6px;
   border-radius: 3px;
 }
@@ -127,7 +127,7 @@ defineProps<{
 .req {
   margin-left: 6px;
   font-size: 11px;
-  color: #f56c6c;
+  color: var(--apf-color-danger);
   font-weight: 600;
 }
 </style>

@@ -243,8 +243,8 @@ const qualityLabel: Record<string, string> = {
   gap: 4px;
   padding: 4px 10px;
   border-radius: 4px;
-  background: rgba(0, 0, 0, 0.55);
-  color: #fff;
+  background: color-mix(in srgb, var(--apf-bg-page) 82%, transparent);
+  color: var(--apf-text-primary);
   font-size: 12px;
   opacity: 0;
   transition: opacity 0.2s;
@@ -261,7 +261,7 @@ const qualityLabel: Record<string, string> = {
   background: linear-gradient(
     105deg,
     transparent 30%,
-    rgba(255, 255, 255, 0.55) 48%,
+    color-mix(in srgb, var(--apf-bg-white) 55%, transparent) 48%,
     transparent 66%
   );
   background-size: 220% 100%;
@@ -364,11 +364,11 @@ const qualityLabel: Record<string, string> = {
 .apf-image-generate__btn--primary {
   background: var(--color-primary, #409eff);
   border-color: var(--color-primary, #409eff);
-  color: #fff;
+  color: var(--apf-text-inverse);
 }
 
 .apf-image-generate__btn--primary:hover {
   background: var(--color-primary-light-3, #79bbff);
-  color: #fff;
+  color: var(--apf-text-inverse);
 }
 </style>

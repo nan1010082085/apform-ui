@@ -12,7 +12,11 @@ import {
 } from 'vue'
 import { ContentPanel } from '../ContentPanel'
 import { EmptyState } from '../EmptyState'
-import { CHART_COLORS, SHADOWS } from '../../tokens'
+import { SHADOWS } from '../../tokens'
+import {
+  chartPalette,
+  type ChartPalette,
+} from '../../tokens/chartPalette'
 import {
   formatMetricValue,
   type MetricUnit,
@@ -24,6 +28,7 @@ import {
 } from '../../utils/optionalPeers'
 
 export type { MetricUnit }
+export type { ChartPalette }
 
 /** 指标系列 */
 export interface MetricSeries {
@@ -52,6 +57,8 @@ const props = withDefaults(
     loading?: boolean
     yAxisMin?: number
     yAxisMax?: number
+    /** 显式色板；缺省时读取当前元素 `--apf-*`，再回落 CHART_COLORS */
+    palette?: Partial<ChartPalette>
   }>(),
   {
     type: 'line',
@@ -65,10 +72,12 @@ const emit = defineEmits<{
 }>()
 
 const chartEl = ref<HTMLElement | null>(null)
+const cssPalette = ref<ChartPalette>(chartPalette())
 const echartsMissing = ref(false)
 let chart: EchartsInstance | null = null
 let echartsMod: EchartsModule | null = null
 let resizeObserver: ResizeObserver | null = null
+let themeObserver: MutationObserver | null = null
 let clickHandler: ((params: unknown) => void) | null = null
 
 const chartHeight = computed(
@@ -76,6 +85,13 @@ const chartHeight = computed(
 )
 
 const hasData = computed(() => props.series.some((s) => s.data.length > 0))
+const palette = computed<ChartPalette>(() => ({
+  ...cssPalette.value,
+  ...props.palette,
+  series: props.palette?.series
+    ? [...props.palette.series]
+    : cssPalette.value.series,
+}))
 
 /** 是否应渲染画布 DOM */
 const showCanvas = computed(
@@ -92,9 +108,10 @@ function buildOption(): object {
   const span = allTs.length
     ? Math.max(...allTs) - Math.min(...allTs)
     : 0
+  const colors = palette.value
 
   const seriesOpts = props.series.map((s, i) => {
-    const color = s.color ?? CHART_COLORS.series[i % CHART_COLORS.series.length]
+    const color = s.color ?? colors.series[i % colors.series.length]
     const area = props.type === 'area' || s.area
     return {
       name: s.name,
@@ -116,12 +133,12 @@ function buildOption(): object {
     name: t.label,
     yAxis: t.value,
     lineStyle: {
-      color: t.color ?? CHART_COLORS.danger,
+      color: t.color ?? colors.danger,
       type: 'dashed',
     },
     label: {
       formatter: t.label,
-      color: t.color ?? CHART_COLORS.danger,
+      color: t.color ?? colors.danger,
     },
   }))
 
@@ -140,10 +157,10 @@ function buildOption(): object {
       ? { show: false }
       : {
           trigger: 'axis',
-          backgroundColor: CHART_COLORS.tooltipBg,
-          borderColor: CHART_COLORS.splitLine,
+          backgroundColor: colors.tooltipBg,
+          borderColor: colors.splitLine,
           textStyle: {
-            color: CHART_COLORS.tooltipText,
+            color: colors.tooltipText,
             fontSize: 12,
             fontFamily: 'Consolas, Monaco, monospace',
           },
@@ -157,9 +174,9 @@ function buildOption(): object {
       ? { type: 'time', show: false }
       : {
           type: 'time',
-          axisLine: { lineStyle: { color: CHART_COLORS.axisLine } },
+          axisLine: { lineStyle: { color: colors.axisLine } },
           axisLabel: {
-            color: CHART_COLORS.tooltipText,
+            color: colors.tooltipText,
             fontSize: 11,
             formatter: (value: number) => {
               const d = new Date(value)
@@ -180,12 +197,12 @@ function buildOption(): object {
           max: props.yAxisMax,
           axisLine: { show: false },
           axisLabel: {
-            color: CHART_COLORS.tooltipText,
+            color: colors.tooltipText,
             fontSize: 11,
             formatter: (v: number) => formatMetricValue(v, props.unit),
           },
           splitLine: {
-            lineStyle: { color: CHART_COLORS.splitLine, type: 'dashed' },
+            lineStyle: { color: colors.splitLine, type: 'dashed' },
           },
         },
     series: seriesOpts,
@@ -270,6 +287,8 @@ watch(
     props.variant,
     props.yAxisMin,
     props.yAxisMax,
+    props.palette,
+    palette.value,
     hasData.value,
   ],
   () => {
@@ -279,10 +298,22 @@ watch(
 )
 
 onMounted(() => {
+  cssPalette.value = chartPalette(chartEl.value ?? document.documentElement)
+  if (typeof MutationObserver !== 'undefined' && document.documentElement) {
+    themeObserver = new MutationObserver(() => {
+      cssPalette.value = chartPalette(chartEl.value ?? document.documentElement)
+    })
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme', 'class', 'style'],
+    })
+  }
   void syncChart()
 })
 
 onUnmounted(() => {
+  themeObserver?.disconnect()
+  themeObserver = null
   teardownChart()
 })
 </script>

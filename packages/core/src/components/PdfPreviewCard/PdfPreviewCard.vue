@@ -224,7 +224,7 @@ onBeforeUnmount(() => {
 }
 .apf-pdf-preview__toolbar button {
   border: 1px solid var(--border-color, #e4e7ed);
-  background: #fff;
+  background: var(--apf-bg-white);
   border-radius: 6px;
   padding: 2px 8px;
   cursor: pointer;
@@ -238,12 +238,12 @@ onBeforeUnmount(() => {
   display: grid;
   place-items: start center;
   padding: 12px;
-  background: #525659;
+  background: var(--apf-bg-gray-darker);
 }
 .apf-pdf-preview__frame {
   width: 100%;
   border: none;
-  background: #fff;
+  background: var(--apf-bg-white);
 }
 .apf-pdf-preview__state {
   padding: 24px;

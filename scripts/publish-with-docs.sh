@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 唯一受支持的 @apform-ui/core 发版入口：gate → npm publish → 强制部署+校验文档站
+# 唯一受支持的 @apform-ui 发版入口：gate → npm publish core + themes → 强制部署+校验文档站
 # 用法（在 ui/ 根目录）：
 #   bash scripts/publish-with-docs.sh
 #   bash scripts/publish-with-docs.sh --skip-gate
@@ -22,10 +22,11 @@ for arg in "$@"; do
 done
 
 VERSION="$(node -p "require('./packages/core/package.json').version")"
+THEMES_VERSION="$(node -p "require('./packages/themes/package.json').version")"
 TAG="v${VERSION}"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 echo " apform-ui 发版（npm + 文档站强制同步）"
-echo " 版本: $VERSION  tag: $TAG"
+echo " 版本: core@$VERSION · themes@$THEMES_VERSION  tag: $TAG"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 
 if [[ "$SKIP_GATE" -eq 0 ]]; then
@@ -45,20 +46,33 @@ else
   pnpm build:core
 fi
 
-echo
-echo "=== npm publish @apform-ui/core@$VERSION ==="
 # 标记：postpublish 钩子识别后不再重复部署
 export APFORM_DOCS_DEPLOY_OWNED_BY_PUBLISH_SCRIPT=1
-(
-  cd packages/core
-  # CI（OIDC）下加 provenance；本机无 OIDC 时自动回退为普通 publish
-  if [[ "${GITHUB_ACTIONS:-}" == "true" ]] || [[ "${NPM_CONFIG_PROVENANCE:-}" == "true" ]]; then
-    npm publish --access public --provenance
-  else
-    echo "ℹ️  非 GitHub Actions：跳过 --provenance（本机无法出具 OIDC 证明）"
-    npm publish --access public
-  fi
-)
+
+publish_package() {
+  local pkg_dir="$1"
+  local pkg_name="$2"
+  local pkg_version="$3"
+
+  echo
+  echo "=== npm publish ${pkg_name}@${pkg_version} ==="
+  (
+    cd "$pkg_dir"
+    # CI（OIDC）下加 provenance；本机无 OIDC 时自动回退为普通 publish
+    if [[ "${GITHUB_ACTIONS:-}" == "true" ]] || [[ "${NPM_CONFIG_PROVENANCE:-}" == "true" ]]; then
+      npm publish --access public --provenance
+    else
+      npm publish --access public
+    fi
+  )
+}
+
+if [[ "${GITHUB_ACTIONS:-}" != "true" ]] && [[ "${NPM_CONFIG_PROVENANCE:-}" != "true" ]]; then
+  echo "ℹ️ 非 GitHub Actions：跳过 --provenance（本机无法出具 OIDC 证明）"
+fi
+
+publish_package "packages/core" "@apform-ui/core" "$VERSION"
+publish_package "packages/themes" "@apform-ui/themes" "$THEMES_VERSION"
 
 echo
 echo "=== git tag 校验提示 ==="
@@ -89,6 +103,7 @@ echo "=== 校验 npm README / latest 与本地同源（强制） ==="
 node scripts/verify-npm-readme.mjs --expect "$VERSION" --wait 180
 
 echo
-echo "✅ 发版完成: npm @apform-ui/core@$VERSION ≡ GitHub README ≡ 文档站"
+echo "✅ 发版完成: npm @apform-ui/core@$VERSION + @apform-ui/themes@$THEMES_VERSION ≡ GitHub README ≡ 文档站"
 echo "   npm: https://www.npmjs.com/package/@apform-ui/core"
+echo "   npm: https://www.npmjs.com/package/@apform-ui/themes"
 echo "   docs: https://pyflow.icu/schema-platform/apform-ui/"

@@ -14,16 +14,17 @@
  *   import '@apform-ui/core/styles/element-override.css'
  */
 
-:root {
+:root,
+[data-theme] {
   /* ---------- 主色 / 功能色 → Element Plus ---------- */
   --el-color-primary: var(--color-primary);
   --el-color-primary-rgb: var(--color-primary-rgb);
-  --el-color-primary-light-3: #4d8fbe;
-  --el-color-primary-light-5: #80b0d1;
-  --el-color-primary-light-7: #b3d0e4;
-  --el-color-primary-light-8: #cce0ee;
-  --el-color-primary-light-9: #e6f0f7;
-  --el-color-primary-dark-2: #004c82;
+  --el-color-primary-light-3: var(--color-primary-light-3);
+  --el-color-primary-light-5: var(--color-primary-light-5);
+  --el-color-primary-light-7: var(--color-primary-light-7);
+  --el-color-primary-light-8: var(--color-primary-light-8);
+  --el-color-primary-light-9: var(--color-primary-light-9);
+  --el-color-primary-dark-2: var(--color-primary-dark-2);
 
   --el-color-success: var(--color-success);
   --el-color-success-rgb: var(--color-success-rgb);

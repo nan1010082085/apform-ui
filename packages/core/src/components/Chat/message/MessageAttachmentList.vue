@@ -64,7 +64,7 @@ function openPreview(att: MessageAttachment) {
 .apf-image-grid.apf-multi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .apf-att-image {
   display: block; width: 100%; padding: 0; border: 1px solid var(--apf-border-base);
-  border-radius: var(--apf-radius-md); overflow: hidden; background: #f7fafa; cursor: zoom-in;
+  border-radius: var(--apf-radius-md); overflow: hidden; background: var(--apf-bg-surface); cursor: zoom-in;
 }
 /* 缩略图：等比例缩小（contain），限制高度；点按走 AttachmentPreviewModal 看大图 */
 .apf-att-image img {
@@ -74,11 +74,11 @@ function openPreview(att: MessageAttachment) {
   height: auto;
   object-fit: contain;
   object-position: center;
-  background: #f3f6f6;
+  background: var(--apf-bg-gray);
 }
 .apf-att-file {
   display: flex; gap: var(--spacing-10px, 10px); align-items: flex-start; width: 100%; padding: var(--spacing-10px, 10px) var(--spacing-12px, 12px);
-  border: 1px solid var(--apf-border-base); border-radius: var(--apf-radius-md); background: #f7fafa;
+  border: 1px solid var(--apf-border-base); border-radius: var(--apf-radius-md); background: var(--apf-bg-surface);
   text-align: left; color: inherit; cursor: pointer; font: inherit;
 }
 .apf-att-file:hover { border-color: var(--apf-color-primary); }

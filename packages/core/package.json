@@ -1,6 +1,6 @@
 {
   "name": "@apform-ui/core",
-  "version": "1.22.6",
+  "version": "1.24.0",
   "type": "module",
   "author": "yangdongnan",
   "license": "MIT",
@@ -22,7 +22,6 @@
     "**/*.scss",
     "./styles/**",
     "./src/tokens/**",
-    "./src/theme/**",
     "./dist/*.css"
   ],
   "homepage": "https://github.com/nan1010082085/apform-ui",
@@ -56,6 +55,11 @@
       "import": "./dist/bpmn.js",
       "require": "./dist/bpmn.umd.cjs"
     },
+    "./chart": {
+      "types": "./dist/chart.d.ts",
+      "import": "./dist/chart.js",
+      "require": "./dist/chart.umd.cjs"
+    },
     "./tokens.css": "./src/tokens/tokens.css",
     "./design-tokens.css": "./src/tokens/design-tokens.css",
     "./style.css": "./dist/apform-ui.css",
@@ -63,7 +67,6 @@
     "./bpmn.css": "./dist/bpmn.css",
     "./styles/element-override.css": "./styles/element-override.css",
     "./styles/fg-theme.css": "./styles/fg-theme.css",
-    "./theme/*": "./src/theme/*",
     "./styles/*": "./styles/*",
     "./docs": {
       "types": "./src/docs/index.ts",
@@ -79,7 +82,6 @@
   "files": [
     "dist",
     "src/tokens",
-    "src/theme",
     "src/docs",
     "styles",
     "vite",
@@ -88,7 +90,8 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "vite build && vite build -c vite.chat.config.ts && vite build -c vite.bpmn.config.ts",
+    "build": "vite build && vite build -c vite.chat.config.ts && vite build -c vite.bpmn.config.ts && pnpm run build:chart",
+    "build:chart": "vite build -c vite.chart.config.ts",
     "build:check": "vue-tsc --noEmit && pnpm run build",
     "preview": "vite preview",
     "test": "vitest run",

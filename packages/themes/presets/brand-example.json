@@ -1,0 +1,12 @@
+{
+  "id": "brand",
+  "label": "品牌示例",
+  "colorScheme": "light",
+  "overrides": {
+    "--apf-color-primary": "#7C3AED",
+    "--apf-color-primary-rgb": "124, 58, 237",
+    "--apf-color-primary-hover": "#8F5BF2",
+    "--apf-color-primary-light": "#8F5BF2",
+    "--apf-color-primary-lighter": "#F3EEFF"
+  }
+}

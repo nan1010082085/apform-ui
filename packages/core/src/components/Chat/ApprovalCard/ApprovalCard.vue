@@ -67,7 +67,7 @@ function submit(action: string) {
   border-radius: var(--apf-radius-md);
 }
 .apf-approval-card.apf-dangerous {
-  background: color-mix(in srgb, var(--apf-color-danger-bg, #fff8f7) 75%, #fff);
+  background: color-mix(in srgb, var(--apf-color-danger-bg, #fff8f7) 75%, var(--apf-bg-white));
   border-color: color-mix(in srgb, var(--apf-color-danger) 30%, var(--apf-border-base));
 }
 .apf-header {
@@ -113,10 +113,10 @@ function submit(action: string) {
 .apf-field input:focus, .apf-field textarea:focus, .apf-field select:focus { border-color: var(--apf-color-primary); }
 .apf-actions { display: flex; gap: var(--spacing-sm, 8px); justify-content: flex-end; }
 .apf-btn { padding: 6px var(--spacing-md, 16px); border-radius: var(--apf-radius-md); font-size: var(--font-size-13, 13px); cursor: pointer; border: 1px solid transparent; }
-.apf-btn-primary { background: var(--apf-color-primary); color: #fff; }
+.apf-btn-primary { background: var(--apf-color-primary); color: var(--apf-text-inverse); }
 .apf-btn-primary:hover { background: var(--apf-color-primary-hover); }
 .apf-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
-.apf-btn-danger { background: var(--apf-color-danger); color: #fff; }
+.apf-btn-danger { background: var(--apf-color-danger); color: var(--apf-text-inverse); }
 .apf-btn-danger:hover { opacity: 0.9; }
 .apf-btn-danger:disabled { opacity: 0.5; cursor: not-allowed; }
 .apf-btn-ghost {

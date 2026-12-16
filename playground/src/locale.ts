@@ -31,6 +31,9 @@ export interface GroupCopy {
 export interface DocsMessages {
   overviewNav: string
   searchPlaceholder: string
+  themeSwitcher: string
+  themePresets: string
+  themeCustomize: string
   themeLight: string
   themeDark: string
   langSwitch: string
@@ -48,6 +51,9 @@ export interface DocsMessages {
 const zh: DocsMessages = {
   overviewNav: '组件总览',
   searchPlaceholder: '搜索组件…',
+  themeSwitcher: '主题',
+  themePresets: '主题预设',
+  themeCustomize: '定制主题',
   themeLight: '切换浅色',
   themeDark: '切换暗色',
   langSwitch: 'EN',
@@ -81,6 +87,9 @@ const zh: DocsMessages = {
 const en: DocsMessages = {
   overviewNav: 'Overview',
   searchPlaceholder: 'Search components…',
+  themeSwitcher: 'Theme',
+  themePresets: 'Theme presets',
+  themeCustomize: 'Customize theme',
   themeLight: 'Light mode',
   themeDark: 'Dark mode',
   langSwitch: '中文',

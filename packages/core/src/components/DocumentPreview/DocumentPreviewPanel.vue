@@ -221,7 +221,7 @@ const showText = computed(() => !showPdf.value && !showExcel.value && !showMedia
 .apf-doc-preview__video {
   width: 100%;
   max-height: min(70vh, 720px);
-  background: #000;
+  background: var(--apf-bg-page);
 }
 
 .apf-doc-preview__scroll {

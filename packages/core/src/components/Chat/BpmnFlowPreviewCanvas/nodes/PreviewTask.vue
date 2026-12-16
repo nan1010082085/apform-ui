@@ -44,7 +44,7 @@ const iconName = computed(() => {
   gap: 10px;
   padding: 0 14px;
   position: relative;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+  box-shadow: var(--apf-shadow-sm);
 }
 
 .apf-bpmn-task__icon {

@@ -362,15 +362,15 @@ function onWheel(e: WheelEvent) {
   display: grid;
   place-items: center;
   padding: var(--spacing-lg, 24px);
-  background: rgba(16, 24, 32, 0.55);
+  background: var(--apf-mask);
 }
 .apf-preview-panel {
   width: min(920px, 100%);
   max-height: 90vh;
   overflow: auto;
   border-radius: var(--border-radius-xl, 12px);
-  background: #111;
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.35);
+  background: var(--apf-bg-surface);
+  box-shadow: var(--apf-shadow-lg);
 }
 .apf-preview-panel.apf-preview-pdf {
   width: min(1040px, 100%);
@@ -388,8 +388,9 @@ function onWheel(e: WheelEvent) {
   justify-content: space-between;
   gap: var(--spacing-12px, 12px);
   padding: var(--spacing-12px, 12px) 14px;
-  color: #fff;
-  background: #1b232b;
+  color: var(--apf-text-title);
+  background: var(--apf-bg-white);
+  border-bottom: 1px solid var(--apf-border-light);
   border-radius: var(--border-radius-xl, 12px) var(--border-radius-xl, 12px) 0 0;
 }
 .apf-preview-title {
@@ -411,8 +412,8 @@ function onWheel(e: WheelEvent) {
   border-radius: var(--border-radius-6, 6px);
   padding: var(--spacing-10px, 10px) 14px;
   min-height: var(--control-height-xl, 44px);
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  background: var(--apf-bg-gray);
+  color: var(--apf-text-primary);
   font-size: var(--font-size-12, 12px);
   text-decoration: none;
   cursor: pointer;
@@ -420,10 +421,11 @@ function onWheel(e: WheelEvent) {
   align-items: center;
 }
 .apf-preview-action-btn:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--apf-fill-dark);
 }
 .apf-preview-action-primary {
   background: var(--apf-color-primary, #0d6b67);
+  color: var(--apf-text-inverse);
 }
 .apf-preview-body-image {
   display: grid;
@@ -431,7 +433,7 @@ function onWheel(e: WheelEvent) {
   min-height: 200px;
   max-height: calc(90vh - 52px);
   overflow: hidden;
-  background: #000;
+  background: var(--apf-bg-page);
   position: relative;
 }
 .apf-preview-img {
@@ -450,8 +452,8 @@ function onWheel(e: WheelEvent) {
   height: var(--control-height-lg, 40px);
   border: 0;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.5);
-  color: #fff;
+  background: color-mix(in srgb, var(--apf-bg-page) 82%, transparent);
+  color: var(--apf-text-primary);
   font-size: var(--font-size-24, 24px);
   cursor: pointer;
   z-index: 10;
@@ -468,8 +470,8 @@ function onWheel(e: WheelEvent) {
   left: 50%;
   transform: translateX(-50%);
   padding: var(--spacing-xs, 4px) var(--spacing-12px, 12px);
-  background: rgba(0, 0, 0, 0.6);
-  color: #fff;
+  background: color-mix(in srgb, var(--apf-bg-page) 82%, transparent);
+  color: var(--apf-text-primary);
   font-size: var(--font-size-12, 12px);
   border-radius: var(--border-radius-full, 999px);
 }
@@ -477,7 +479,7 @@ function onWheel(e: WheelEvent) {
   flex: 1;
   display: flex;
   overflow: hidden;
-  background: #fff;
+  background: var(--apf-bg-white);
 }
 .apf-preview-body-pdf :deep(.apf-pdf-preview) {
   border: 0;
@@ -486,7 +488,7 @@ function onWheel(e: WheelEvent) {
 }
 .apf-preview-body-degraded {
   padding: var(--spacing-lg, 24px);
-  background: #1b232b;
+  background: var(--apf-bg-white);
   border-radius: 0 0 var(--border-radius-xl, 12px) var(--border-radius-xl, 12px);
 }
 .apf-degraded-content {
@@ -495,7 +497,7 @@ function onWheel(e: WheelEvent) {
   align-items: center;
   gap: var(--spacing-12px, 12px);
   text-align: center;
-  color: #fff;
+  color: var(--apf-text-title);
 }
 .apf-degraded-actions {
   display: flex;
@@ -509,7 +511,7 @@ function onWheel(e: WheelEvent) {
   display: grid;
   place-items: center;
   border-radius: var(--border-radius-6, 6px);
-  background: rgba(255, 255, 255, 0.15);
+  background: var(--apf-bg-gray);
   font-size: var(--font-size-11, 11px);
   font-weight: var(--font-weight-bold, 700);
 }
@@ -520,7 +522,7 @@ function onWheel(e: WheelEvent) {
 .apf-degraded-size,
 .apf-degraded-hint {
   margin: 0;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--apf-text-muted);
   font-size: var(--font-size-12, 12px);
 }
 </style>

@@ -218,7 +218,7 @@ function copyJson(): void {
   padding: 4px 10px;
   border: 1px solid var(--el-border-color, #dcdfe6);
   border-radius: 4px;
-  background: #fff;
+  background: var(--apf-bg-white);
   font-size: 12px;
   color: var(--el-text-color-regular, #606266);
   cursor: pointer;

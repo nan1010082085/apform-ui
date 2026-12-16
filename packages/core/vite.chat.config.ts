@@ -12,7 +12,15 @@ export default defineConfig({
   plugins: [
     vue(),
     dts({
-      include: ['src/chat.ts', 'src/types/chat.ts', 'src/components', 'src/composables', 'src/utils'],
+      include: [
+        'src/chat.ts',
+        'src/types/chat.ts',
+        'src/components',
+        'src/composables',
+        'src/utils',
+        'src/env.d.ts',
+        'src/shims-vue-virtual-scroller.d.ts',
+      ],
       exclude: [
         'src/components/Chat/BpmnFlowPreviewCanvas/**',
         'src/**/*.spec.ts',

@@ -39,7 +39,7 @@ async function onCopy() {
 
 <style scoped>
 .apf-text-preview {
-  border: 1px solid var(--apf-border-color, var(--el-border-color-extra-light, #f2f3f5));
+  border: 1px solid var(--apf-border-base, var(--el-border-color-extra-light, #f2f3f5));
   border-radius: 6px;
   padding: 8px 10px;
   background: var(--apf-bg-page, var(--el-bg-color-page, #f5f7fa));

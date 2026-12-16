@@ -5,6 +5,7 @@ import { apformOptionalPeers } from '@apform-ui/core/vite'
 
 const coreSrc = fileURLToPath(new URL('../packages/core/src', import.meta.url))
 const coreRoot = fileURLToPath(new URL('../packages/core', import.meta.url))
+const themesSrc = fileURLToPath(new URL('../packages/themes/src', import.meta.url))
 
 export default defineConfig({
   plugins: [apformOptionalPeers(), vue()],
@@ -28,10 +29,6 @@ export default defineConfig({
         replacement: `${coreRoot}/styles/element-override.css`,
       },
       {
-        find: '@apform-ui/core/theme/dark.css',
-        replacement: `${coreSrc}/theme/dark.css`,
-      },
-      {
         find: '@apform-ui/core/bpmn.css',
         replacement: `${coreRoot}/dist/bpmn.css`,
       },
@@ -50,6 +47,14 @@ export default defineConfig({
       {
         find: '@apform-ui/core/chat',
         replacement: `${coreSrc}/chat.ts`,
+      },
+      {
+        find: '@apform-ui/core/chart',
+        replacement: `${coreSrc}/chart.ts`,
+      },
+      {
+        find: /^@apform-ui\/themes$/,
+        replacement: `${themesSrc}/index.ts`,
       },
     ],
   },

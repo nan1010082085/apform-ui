@@ -65,7 +65,7 @@ function open(index: number) {
 
 .apf-image-preview__thumb {
   padding: 0;
-  border: 1px solid var(--apf-border-color, var(--el-border-color-lighter, #ebeef5));
+  border: 1px solid var(--apf-border-base, var(--el-border-color-lighter, #ebeef5));
   border-radius: 6px;
   overflow: hidden;
   background: var(--apf-bg-page, var(--el-bg-color-page, #f5f7fa));

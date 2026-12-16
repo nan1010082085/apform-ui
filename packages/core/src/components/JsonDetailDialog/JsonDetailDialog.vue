@@ -4,7 +4,7 @@
  */
 import { computed } from 'vue'
 import { AppDialog } from '../AppDialog'
-import { NodeResultPreview } from '../NodeResultPreview'
+import NodeResultPreview from '../NodeResultPreview/NodeResultPreview.vue'
 import { detectStructuredJsonKind } from '../../utils/structuredJson'
 import { extractEmbeddedJson } from '../../utils/structuredJson'
 

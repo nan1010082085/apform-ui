@@ -317,21 +317,30 @@ function toggleTools() { toolsOpen.value = !toolsOpen.value }
   margin: 0; padding: var(--spacing-12px, 12px) var(--spacing-md, 16px); width: fit-content; max-width: 100%;
   font-size: var(--font-size-14, 14px); line-height: 1.7; background: var(--apf-bg-surface);
   border: 1px solid var(--apf-border-base); border-radius: 14px; word-break: break-word;
-  box-shadow: 0 1px 2px rgba(20, 40, 40, .04);
+  box-shadow: var(--apf-shadow-sm);
 }
-.apf-bubble.apf-user { background: #e8f3f2; border-color: #cfe3e1; }
-.apf-bubble.apf-waiting { border-color: #f0d9a8; background: linear-gradient(180deg, #fffdf8 0%, #fff 48%); }
-.apf-bubble.apf-failed { border-color: #f0c4be; background: #fff8f7; }
+.apf-bubble.apf-user {
+  background: var(--apf-color-primary-bg-light);
+  border-color: color-mix(in srgb, var(--apf-color-primary) 24%, var(--apf-border-base));
+}
+.apf-bubble.apf-waiting {
+  border-color: color-mix(in srgb, var(--apf-color-warning) 35%, var(--apf-border-base));
+  background: linear-gradient(180deg, var(--apf-color-warning-bg) 0%, var(--apf-bg-white) 48%);
+}
+.apf-bubble.apf-failed {
+  border-color: color-mix(in srgb, var(--apf-color-danger) 35%, var(--apf-border-base));
+  background: var(--apf-color-danger-bg);
+}
 .apf-message-content > :first-child { margin-top: 0; }
 .apf-message-content > :last-child { margin-bottom: 0; }
 .apf-inline-progress { margin: var(--spacing-10px, 10px) 0 0; font-size: var(--font-size-12, 12px); color: var(--apf-color-info, #0060A2); }
 .apf-detail-block {
   width: fit-content; max-width: 100%; color: var(--apf-text-muted); font-size: var(--font-size-12, 12px);
   border: 1px solid var(--apf-border-light, var(--apf-border-base)); border-radius: var(--border-radius-8, 8px);
-  background: rgba(255, 255, 255, .55); padding: 0 var(--spacing-sm, 8px);
+  background: color-mix(in srgb, var(--apf-bg-white) 55%, transparent); padding: 0 var(--spacing-sm, 8px);
   transition: width .28s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;
 }
-.apf-detail-block.open { width: 100%; background: rgba(255, 255, 255, .72); }
+.apf-detail-block.open { width: 100%; background: color-mix(in srgb, var(--apf-bg-white) 72%, transparent); }
 .apf-detail-block.streaming { border-color: color-mix(in srgb, var(--apf-color-info, #0060A2) 28%, var(--apf-border-base)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--apf-color-info, #0060A2) 10%, transparent); }
 .apf-detail-summary {
   display: inline-flex; align-items: center; gap: var(--form-field-gap, 6px); width: 100%;
@@ -361,14 +370,26 @@ function toggleTools() { toolsOpen.value = !toolsOpen.value }
 }
 .apf-detail-block.open .apf-detail-content.streaming {
   max-height: 6.4em;
-  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 100%);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, var(--apf-text-title) 22%, var(--apf-text-title) 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, var(--apf-text-title) 22%, var(--apf-text-title) 100%);
 }
 .apf-tool-row { display: flex; justify-content: space-between; gap: var(--spacing-md, 16px); margin: 0 0 var(--spacing-sm, 8px); padding: 6px var(--spacing-sm, 8px); background: var(--apf-bg-page); border-radius: var(--border-radius-8, 8px); }
 .apf-err { color: var(--apf-color-danger, #E50113); }
-.apf-waiting-hint { color: var(--apf-color-warning, #F09700); background: #fdf2df; border-color: #f0d9a8; }
-.apf-failed-hint { color: var(--apf-color-danger, #E50113); background: var(--apf-color-danger-bg, #fff8f7); border-color: #f0c4be; }
-.apf-cancelled-hint { color: var(--apf-text-muted, #909399); background: #eef2f2; border-color: var(--apf-border-base); }
+.apf-waiting-hint {
+  color: var(--apf-color-warning, #F09700);
+  background: color-mix(in srgb, var(--apf-color-warning) 12%, var(--apf-bg-white));
+  border-color: color-mix(in srgb, var(--apf-color-warning) 35%, var(--apf-border-base));
+}
+.apf-failed-hint {
+  color: var(--apf-color-danger, #E50113);
+  background: color-mix(in srgb, var(--apf-color-danger) 6%, var(--apf-bg-white));
+  border-color: color-mix(in srgb, var(--apf-color-danger) 35%, var(--apf-border-base));
+}
+.apf-cancelled-hint {
+  color: var(--apf-text-muted, #909399);
+  background: var(--apf-bg-gray);
+  border-color: var(--apf-border-base);
+}
 .apf-typing { display: flex; align-items: center; gap: var(--spacing-10px, 10px); padding: var(--spacing-12px, 12px) 15px; background: var(--apf-bg-surface); border: 1px solid var(--apf-border-base); border-radius: 14px; }
 .apf-status-text { font-size: var(--font-size-13, 13px); color: var(--apf-text-muted); }
 .apf-dots { display: inline-flex; gap: var(--spacing-xs, 4px); }
@@ -390,29 +411,29 @@ function toggleTools() { toolsOpen.value = !toolsOpen.value }
   border-radius: var(--apf-radius-md);
 }
 .apf-inline-approval.apf-dangerous-approval {
-  background: color-mix(in srgb, var(--apf-color-danger-bg, #fff8f7) 75%, #fff);
+  background: color-mix(in srgb, var(--apf-color-danger-bg, #fff8f7) 75%, var(--apf-bg-white));
   border-color: color-mix(in srgb, var(--apf-color-danger, #E50113) 30%, var(--apf-border-base));
 }
 .apf-approval-head { display: flex; align-items: center; gap: var(--spacing-sm, 8px); margin-bottom: var(--form-field-gap, 6px); }
 .apf-approval-title { font-weight: var(--font-weight-bold, 700); font-size: var(--font-size-13, 13px); }
-.apf-approval-danger-tag { font-size: var(--font-size-10, 10px); font-weight: var(--font-weight-bold, 700); color: #fff; background: var(--apf-color-danger, #E50113); padding: 1px 6px; border-radius: 3px; }
+.apf-approval-danger-tag { font-size: var(--font-size-10, 10px); font-weight: var(--font-weight-bold, 700); color: var(--apf-text-inverse); background: var(--apf-color-danger, #E50113); padding: 1px 6px; border-radius: 3px; }
 .apf-approval-prompt { margin: 0 0 var(--spacing-10px, 10px); font-size: var(--font-size-13, 13px); line-height: 1.55; color: var(--apf-text-secondary); }
 .apf-approval-actions { display: flex; gap: var(--spacing-sm, 8px); justify-content: flex-end; flex-wrap: wrap; }
 .apf-approval-btn { padding: 6px var(--spacing-md, 16px); border-radius: var(--apf-radius-md); font-size: var(--font-size-13, 13px); cursor: pointer; border: 1px solid transparent; }
-.apf-approval-btn-primary { background: var(--apf-color-primary, #0060A2); color: #fff; }
+.apf-approval-btn-primary { background: var(--apf-color-primary, #0060A2); color: var(--apf-text-inverse); }
 .apf-approval-btn-primary:hover { background: var(--apf-color-primary-hover, #4581E9); }
 .apf-approval-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
-.apf-approval-btn-danger { background: var(--apf-color-danger, #E50113); color: #fff; }
+.apf-approval-btn-danger { background: var(--apf-color-danger, #E50113); color: var(--apf-text-inverse); }
 .apf-approval-btn-danger:hover { opacity: 0.9; }
 .apf-approval-btn-danger:disabled { opacity: 0.5; cursor: not-allowed; }
 .apf-chip {
   display: inline-flex; align-items: center; gap: var(--form-field-gap, 6px); width: fit-content;
   padding: 3px var(--spacing-sm, 8px); border-radius: var(--border-radius-full, 999px); font-size: var(--font-size-11, 11px); font-weight: var(--font-weight-semibold, 600);
-  background: #eef2f2; color: var(--apf-text-secondary); animation: apf-chip-in .24s ease both;
+  background: var(--apf-bg-gray); color: var(--apf-text-secondary); animation: apf-chip-in .24s ease both;
 }
 .apf-chip i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.apf-chip-running { color: var(--apf-color-info, #0060A2); background: #e8f4ff; }
-.apf-chip-waiting { color: var(--apf-color-warning, #F09700); background: #fdf2df; }
+.apf-chip-running { color: var(--apf-color-info, #0060A2); background: var(--apf-color-info-bg); }
+.apf-chip-waiting { color: var(--apf-color-warning, #F09700); background: var(--apf-color-warning-bg); }
 .apf-chip-success { color: var(--apf-color-primary, #0060A2); background: var(--apf-color-primary-bg-light, #e8f4ff); }
 .apf-chip-failed { color: var(--apf-color-danger, #E50113); background: var(--apf-color-danger-bg, #fff8f7); }
 .apf-chip-cancelled { color: var(--apf-text-muted, #909399); }

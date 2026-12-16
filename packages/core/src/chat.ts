@@ -5,6 +5,8 @@
  * 需要 BPMN 预览请从 `@apform-ui/core/bpmn` 引入。
  */
 
+import './tokens/tokens.css'
+
 // ========== 类型 ==========
 export type * from './types/chat'
 

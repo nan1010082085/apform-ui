@@ -41,7 +41,7 @@ const html = computed(() => {
   font-size: 20px;
   margin: 28px 0 12px;
   padding-bottom: 6px;
-  border-bottom: 1px solid var(--apf-border, #e3e8ef);
+  border-bottom: 1px solid var(--apf-border-light);
 }
 .guide-doc :deep(h3) {
   font-size: 16px;
@@ -53,13 +53,14 @@ const html = computed(() => {
 .guide-doc :deep(code) {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.9em;
-  background: rgba(0, 96, 162, 0.06);
+  background: color-mix(in srgb, var(--apf-color-primary) 6%, transparent);
   padding: 1px 5px;
   border-radius: 4px;
 }
 .guide-doc :deep(.guide-pre) {
-  background: #0f172a;
-  color: #e2e8f0;
+  background: var(--apf-bg-surface);
+  color: var(--apf-text-primary);
+  border: 1px solid var(--apf-border-light);
   padding: 14px 16px;
   border-radius: 8px;
   overflow: auto;
@@ -81,12 +82,12 @@ const html = computed(() => {
 }
 .guide-doc :deep(.guide-table th),
 .guide-doc :deep(.guide-table td) {
-  border: 1px solid var(--apf-border, #e3e8ef);
+  border: 1px solid var(--apf-border-light);
   padding: 8px 10px;
   text-align: left;
 }
 .guide-doc :deep(.guide-table th) {
-  background: #f5f6fa;
+  background: var(--apf-bg-gray);
 }
 .guide-doc :deep(ul) {
   padding-left: 1.25rem;

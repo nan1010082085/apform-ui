@@ -58,7 +58,7 @@ defineProps<{
 .apf-hitl-result-preview__row {
   padding: 10px 12px;
   border-radius: 8px;
-  border: 1px solid var(--apf-border-color, var(--el-border-color-extra-light, #ebeef5));
+  border: 1px solid var(--apf-border-base, var(--el-border-color-extra-light, #ebeef5));
   background: var(--apf-bg-page, var(--el-bg-color-page, #f5f7fa));
 }
 

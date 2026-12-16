@@ -101,7 +101,7 @@ const emit = defineEmits<{
 
 .apf-character-views__doc {
   padding: 6px 10px;
-  border: 1px solid var(--apf-border-color, #ebeef5);
+  border: 1px solid var(--apf-border-base, #ebeef5);
   border-radius: 6px;
   background: var(--apf-bg-page, #f5f7fa);
   color: var(--apf-text-regular, #606266);

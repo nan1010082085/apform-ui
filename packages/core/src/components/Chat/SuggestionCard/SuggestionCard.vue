@@ -161,7 +161,7 @@ function handleKeydown(event: KeyboardEvent): void {
 
 .accepted:hover {
   border-color: var(--color-success, #67c23a);
-  box-shadow: 0 2px 8px rgba(103, 194, 58, 0.1);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--apf-color-success) 10%, transparent);
 }
 
 .dismissed {
@@ -248,7 +248,7 @@ function handleKeydown(event: KeyboardEvent): void {
 .acceptBtn {
   background: var(--apf-color-primary, #0060a2);
   border-color: var(--apf-color-primary, #0060a2);
-  color: #fff;
+  color: var(--apf-text-inverse);
 }
 
 .acceptBtn:hover {

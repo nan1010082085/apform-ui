@@ -15,7 +15,7 @@ pnpm release
 流水线顺序（缺一不可）：
 
 1. `pnpm gate`（含 `check:version`：package.json ≡ monorepo ≡ `packages/core/README.md` 当前版本）
-2. `npm publish`（`@apform-ui/core`；README 打进 tarball）
+2. `npm publish`（依次发布 `@apform-ui/core` 与 `@apform-ui/themes`；README 打进各自 tarball）
 3. `bash scripts/deploy-to-pyflow.sh`（rsync playground → pyflow）
 4. `node scripts/verify-live-docs.mjs`（线上 JS 含本版号）
 5. `node scripts/verify-npm-readme.mjs`（registry `latest` + npm README「当前版本」= 本地）

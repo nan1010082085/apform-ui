@@ -1,0 +1,13 @@
+{
+  "id": "brand-dark",
+  "label": "品牌暗色",
+  "colorScheme": "dark",
+  "extends": "dark",
+  "overrides": {
+    "--apf-color-primary": "#4581E9",
+    "--apf-color-primary-rgb": "69, 129, 233",
+    "--apf-color-primary-hover": "#6B9DF0",
+    "--apf-color-primary-light": "#6B9DF0",
+    "--apf-color-primary-lighter": "#132A45"
+  }
+}

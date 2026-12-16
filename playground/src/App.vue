@@ -7,12 +7,12 @@ import { useRoute, useRouter } from 'vue-router'
 import { SCHEMA_UI_VERSION } from '@apform-ui/core'
 import { playgroundRoutes, type PlaygroundRoute } from './routes'
 import { useDocsLocale } from './composables/useDocsLocale'
+import ThemeSwitcher from './components/ThemeSwitcher.vue'
 
 const route = useRoute()
 const router = useRouter()
-const dark = ref(false)
 const navQuery = ref('')
-const { t, locale, toggleLocale, groupLabel } = useDocsLocale()
+const { t, locale, toggleLocale, groupLabel, routeLabel } = useDocsLocale()
 
 const navGroups = computed(() => {
   const q = navQuery.value.trim().toLowerCase()
@@ -20,9 +20,11 @@ const navGroups = computed(() => {
   for (const item of playgroundRoutes) {
     if (item.path === '/') continue
     const gLabel = groupLabel(item.group).toLowerCase()
+    const label = routeLabel(item).toLowerCase()
     if (
       q &&
       !item.label.toLowerCase().includes(q) &&
+      !label.includes(q) &&
       !item.group.toLowerCase().includes(q) &&
       !gLabel.includes(q)
     ) {
@@ -35,23 +37,23 @@ const navGroups = computed(() => {
   return [...map.entries()]
 })
 
-function toggleTheme() {
-  dark.value = !dark.value
-  document.documentElement.dataset.theme = dark.value ? 'dark' : 'light'
-}
-
 function onSearchEnter() {
   const q = navQuery.value.trim().toLowerCase()
   if (!q) return
   const hit = playgroundRoutes.find(
-    (r) => r.path !== '/' && r.label.toLowerCase().includes(q),
+    (r) =>
+      r.path !== '/'
+      && (
+        r.label.toLowerCase().includes(q)
+        || routeLabel(r).toLowerCase().includes(q)
+      ),
   )
   if (hit) router.push(hit.path)
 }
 </script>
 
 <template>
-  <div class="docs" :class="{ dark }">
+  <div class="docs">
     <header class="topbar">
       <router-link to="/" class="logo">
         <img src="./assets/logo.svg" alt="APForm" class="logo-icon" />
@@ -88,19 +90,7 @@ function onSearchEnter() {
             <path fill-rule="evenodd" d="M10 0C4.477 0 0 4.484 0 10.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0110 4.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0020 10.017C20 4.484 15.522 0 10 0z" clip-rule="evenodd" />
           </svg>
         </a>
-        <button
-          type="button"
-          class="icon-btn"
-          @click="toggleTheme"
-          :title="dark ? t.themeLight : t.themeDark"
-        >
-          <svg v-if="dark" viewBox="0 0 20 20" fill="currentColor">
-            <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd" />
-          </svg>
-          <svg v-else viewBox="0 0 20 20" fill="currentColor">
-            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
-          </svg>
-        </button>
+        <ThemeSwitcher />
       </div>
     </header>
 
@@ -124,7 +114,7 @@ function onSearchEnter() {
               class="side-link"
               :class="{ active: route.path === item.path }"
             >
-              {{ item.label }}
+              {{ routeLabel(item) }}
             </router-link>
           </div>
         </nav>
@@ -139,15 +129,15 @@ function onSearchEnter() {
 
 <style>
 :root {
-  --docs-bg: #ffffff;
-  --docs-bg-soft: #f4f6f9;
-  --docs-border: #e4e7ed;
-  --docs-text: #1f2937;
-  --docs-muted: #909399;
-  --docs-regular: #606266;
-  --docs-primary: #0060a2;
-  --docs-primary-soft: #ecf5ff;
-  --docs-accent: #0b7ec2;
+  --docs-bg: var(--apf-bg-white);
+  --docs-bg-soft: var(--apf-bg-gray);
+  --docs-border: var(--apf-border-light);
+  --docs-text: var(--apf-text-title);
+  --docs-muted: var(--apf-text-muted);
+  --docs-regular: var(--apf-text-regular);
+  --docs-primary: var(--apf-color-primary);
+  --docs-primary-soft: var(--apf-color-primary-bg-light);
+  --docs-accent: var(--apf-color-primary-hover);
   --docs-sidebar: 248px;
   --docs-font: 'IBM Plex Sans', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --docs-mono: 'JetBrains Mono', Consolas, Monaco, monospace;
@@ -195,8 +185,8 @@ body {
   align-items: center;
   gap: 24px;
   padding: 0 24px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-  background: rgba(255, 255, 255, 0.78);
+  border-bottom: 1px solid var(--apf-border-light);
+  background: color-mix(in srgb, var(--apf-bg-white) 78%, transparent);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
 }
@@ -261,6 +251,7 @@ body {
   border: 1px solid var(--docs-border);
   border-radius: 10px;
   background: var(--docs-bg-soft);
+  color: var(--apf-text-primary);
   font-size: 13px;
   font-family: var(--docs-font);
   outline: none;
@@ -269,8 +260,8 @@ body {
 
 .top-search input:focus {
   border-color: var(--docs-primary);
-  background: #fff;
-  box-shadow: 0 0 0 3px rgba(0, 96, 162, 0.12);
+  background: var(--apf-bg-white);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--apf-color-primary) 12%, transparent);
 }
 
 .search-kbd {
@@ -311,7 +302,7 @@ body {
 
 .lang-btn:hover {
   color: var(--docs-primary);
-  border-color: #b3d8ff;
+  border-color: color-mix(in srgb, var(--apf-color-primary) 35%, var(--apf-border-base));
   background: var(--docs-primary-soft);
 }
 
@@ -354,7 +345,7 @@ body {
   height: calc(100vh - 56px);
   overflow-y: auto;
   border-right: 1px solid var(--docs-border);
-  background: #fff;
+  background: var(--apf-bg-white);
   flex-shrink: 0;
 }
 
@@ -401,80 +392,7 @@ body {
   flex: 1;
   min-width: 0;
   padding: 28px 32px 72px;
-  background: #fff;
-}
-
-.docs.dark {
-  color: #e5eaf3;
-  background: #141414;
-}
-
-.docs.dark .topbar,
-.docs.dark .sidebar,
-.docs.dark .main {
-  background: #1d1e1f;
-  border-color: #363637;
-}
-
-.docs.dark .topbar {
-  background: rgba(29, 30, 31, 0.78);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-}
-
-.docs.dark .logo-text {
-  color: #7ec8f0;
-}
-
-.docs.dark .logo-version {
-  background: #2d2d2d;
-  border-color: #404040;
-}
-
-.docs.dark .side-link {
-  color: #cfd3dc;
-}
-
-.docs.dark .side-link:hover,
-.docs.dark .side-link.active {
-  color: #7ec8f0;
-  background: rgba(0, 96, 162, 0.22);
-}
-
-.docs.dark .top-search input {
-  background: #2d2d2d;
-  border-color: #404040;
-  color: #cfd3dc;
-}
-
-.docs.dark .top-search input:focus {
-  border-color: #7ec8f0;
-  box-shadow: 0 0 0 3px rgba(126, 200, 240, 0.12);
-}
-
-.docs.dark .search-kbd {
-  background: #1d1e1f;
-  border-color: #404040;
-}
-
-.docs.dark .lang-btn {
-  border-color: #404040;
-  color: #cfd3dc;
-}
-
-.docs.dark .lang-btn:hover {
-  color: #7ec8f0;
-  border-color: #4a6a80;
-  background: rgba(0, 96, 162, 0.22);
-}
-
-.docs.dark .icon-btn {
-  color: #9ca3af;
-}
-
-.docs.dark .icon-btn:hover {
-  background: #2d2d2d;
-  color: #e5e7eb;
+  background: var(--apf-bg-white);
 }
 
 @media (max-width: 960px) {

@@ -81,6 +81,6 @@ const emit = defineEmits<{
 }
 
 .apf-stream-banner__retry:hover {
-  background: rgba(255, 255, 255, 0.5);
+  background: color-mix(in srgb, currentColor 12%, transparent);
 }
 </style>

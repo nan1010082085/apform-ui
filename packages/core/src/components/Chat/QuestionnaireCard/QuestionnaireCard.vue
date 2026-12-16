@@ -126,17 +126,17 @@ const waiting = () => props.status === 'waiting' && !props.disabled
   font-size: 11px;
   padding: 1px 6px;
   border-radius: 4px;
-  background: rgba(230, 162, 60, 0.15);
+  background: var(--apf-color-warning-bg);
   color: var(--apf-color-warning, #e6a23c);
 }
 
 .apf-questionnaire__status[data-status='approved'] {
-  background: rgba(38, 160, 54, 0.12);
+  background: var(--apf-color-success-bg);
   color: var(--apf-color-success, #26a036);
 }
 
 .apf-questionnaire__status[data-status='rejected'] {
-  background: rgba(245, 108, 108, 0.12);
+  background: var(--apf-color-danger-bg);
   color: var(--apf-color-danger, #f56c6c);
 }
 
@@ -220,6 +220,6 @@ const waiting = () => props.status === 'waiting' && !props.disabled
 .apf-questionnaire__btn.is-primary {
   border: none;
   background: var(--apf-color-primary, #0060a2);
-  color: #fff;
+  color: var(--apf-text-inverse);
 }
 </style>

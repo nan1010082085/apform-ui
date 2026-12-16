@@ -44,14 +44,13 @@
   --apf-color-primary-light: #4581E9;
   --apf-color-primary-lighter: #EEF5FF;
   --apf-color-primary-dark: #0060A2;
-  --apf-color-primary-bg-light: #EEF5FF;
   --apf-color-primary-rgb: 0, 96, 162;
-  --apf-color-primary-light-3: #4d8fbe;
+  --apf-color-primary-light-3: #4d90be;
   --apf-color-primary-light-5: #80b0d1;
-  --apf-color-primary-light-7: #b3d0e4;
-  --apf-color-primary-light-8: #cce0ee;
-  --apf-color-primary-light-9: #e6f0f7;
-  --apf-color-primary-dark-2: #004c82;
+  --apf-color-primary-light-7: #b3cfe3;
+  --apf-color-primary-light-8: #ccdfec;
+  --apf-color-primary-light-9: #e6eff6;
+  --apf-color-primary-dark-2: #004d82;
 
   /* ---------- 功能色 ---------- */
   --apf-color-success: #26A036;
@@ -156,15 +155,7 @@
   --apf-control-height-lg: 40px;
   --apf-control-height-xl: 44px;
 
-  --apf-button-height: var(--apf-control-height-md);
-  --apf-button-height-sm: var(--apf-control-height-sm);
-  --apf-button-height-lg: var(--apf-control-height-lg);
-  --apf-input-height: var(--apf-control-height-md);
-  --apf-input-height-sm: var(--apf-control-height-sm);
-  --apf-input-height-lg: var(--apf-control-height-lg);
-
   --apf-list-row-height: 48px;
-  --apf-detail-item-height: var(--apf-list-row-height);
   --apf-table-cell-padding-y: 8px;
 
   --apf-header-height: 56px;
@@ -177,7 +168,6 @@
   --apf-sidebar-width-collapsed: 64px;
   --apf-page-padding-x: 24px;
   --apf-page-padding-y: 24px;
-  --apf-page-padding-bottom: var(--apf-page-padding-y);
   --apf-page-header-padding-top: 28px;
 
   --apf-icon-size-xs: 12px;
@@ -217,8 +207,43 @@
   --apf-space-10: 10px;
   --apf-space-12: 12px;
   --apf-space-20: 20px;
+}
 
-  /* ========== Layer B: 平台兼容别名（→ --apf-*） ========== */
+/* ========== Derived aliases（主题作用域内就地重算） ========== */
+
+:root,
+[data-theme] {
+  --apf-color-primary-bg-light: var(--apf-color-primary-lighter);
+
+  --apf-button-height: var(--apf-control-height-md);
+  --apf-button-height-sm: var(--apf-control-height-sm);
+  --apf-button-height-lg: var(--apf-control-height-lg);
+  --apf-input-height: var(--apf-control-height-md);
+  --apf-input-height-sm: var(--apf-control-height-sm);
+  --apf-input-height-lg: var(--apf-control-height-lg);
+
+  --apf-detail-item-height: var(--apf-list-row-height);
+  --apf-page-padding-bottom: var(--apf-page-padding-y);
+}
+
+/* ========== EP 六档主色阶梯（现代浏览器；静态 hex 为 fallback） ========== */
+
+@supports (color: color-mix(in srgb, red 50%, white)) {
+  :root,
+  [data-theme] {
+    --apf-color-primary-light-3: color-mix(in srgb, var(--apf-color-primary) 70%, #fff);
+    --apf-color-primary-light-5: color-mix(in srgb, var(--apf-color-primary) 50%, #fff);
+    --apf-color-primary-light-7: color-mix(in srgb, var(--apf-color-primary) 30%, #fff);
+    --apf-color-primary-light-8: color-mix(in srgb, var(--apf-color-primary) 20%, #fff);
+    --apf-color-primary-light-9: color-mix(in srgb, var(--apf-color-primary) 10%, #fff);
+    --apf-color-primary-dark-2: color-mix(in srgb, var(--apf-color-primary) 80%, #000);
+  }
+}
+
+/* ========== Layer B: 平台兼容别名（→ --apf-*） ========== */
+
+:root,
+[data-theme] {
 
   --font-family-base: var(--apf-font-family-base);
   --font-family-semibold: var(--apf-font-family-semibold);
@@ -417,7 +442,7 @@
   /* ========== Layer C: Chat 语义别名 --c-*（只读兼容）==========
    * 组件新样式请写 --apf-*，禁止新增 --c-* 引用。
    * 别名保留以免宿主覆写 --c-primary 立刻失效；迁移见 docs/guide/token-migration-chat.md
-   * 产品换肤：覆盖 --apf-color-primary。
+   * 产品换肤：配合 @apform-ui/themes 覆盖 5 个变量，见 docs/guide/themes.md。
    * ================================================== */
   --c-bg: var(--bg-color-page);
   --c-surface: var(--bg-color-white);

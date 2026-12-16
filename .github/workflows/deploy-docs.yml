@@ -5,7 +5,9 @@ on:
     branches: [main]
     paths:
       - 'packages/core/**'
+      - 'packages/themes/**'
       - 'playground/**'
+      - 'docs/**'
       - 'scripts/deploy-to-pyflow.sh'
       - 'scripts/verify-live-docs.mjs'
       - 'scripts/publish-with-docs.sh'

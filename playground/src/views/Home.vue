@@ -9,7 +9,7 @@ import { playgroundRoutes, type PlaygroundRoute } from '../routes'
 import { useDocsLocale } from '../composables/useDocsLocale'
 
 const router = useRouter()
-const { t, groupLabel, groupDesc, locale } = useDocsLocale()
+const { t, groupLabel, groupDesc, routeLabel, locale } = useDocsLocale()
 const activeGroup = ref('')
 
 const groups = computed(() => {
@@ -116,7 +116,7 @@ async function jumpTo(key: string) {
       <ul class="list">
         <li v-for="item in g.items" :key="item.path">
           <button type="button" class="row" @click="go(item.path)">
-            <span class="name">{{ item.label }}</span>
+            <span class="name">{{ routeLabel(item) }}</span>
             <span class="path">{{ item.path }}</span>
             <span class="arrow" aria-hidden="true">→</span>
           </button>
@@ -140,8 +140,8 @@ async function jumpTo(key: string) {
   overflow: hidden;
   border: 1px solid var(--docs-border, #e4e7ed);
   background:
-    linear-gradient(145deg, rgba(0, 96, 162, 0.06) 0%, transparent 42%),
-    linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    linear-gradient(145deg, color-mix(in srgb, var(--apf-color-primary) 6%, transparent) 0%, transparent 42%),
+    linear-gradient(180deg, var(--apf-bg-surface) 0%, var(--apf-bg-white) 100%);
   animation: rise 0.55s ease both;
 }
 
@@ -152,7 +152,7 @@ async function jumpTo(key: string) {
   width: 360px;
   height: 360px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(11, 126, 194, 0.18), transparent 68%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--apf-color-primary) 18%, transparent), transparent 68%);
   pointer-events: none;
 }
 
@@ -160,10 +160,10 @@ async function jumpTo(key: string) {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(0, 96, 162, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 96, 162, 0.04) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--apf-color-primary) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--apf-color-primary) 5%, transparent) 1px, transparent 1px);
   background-size: 24px 24px;
-  mask-image: linear-gradient(180deg, #000 20%, transparent 90%);
+  mask-image: linear-gradient(180deg, var(--apf-text-title) 20%, transparent 90%);
   pointer-events: none;
 }
 
@@ -234,14 +234,14 @@ h1 {
   padding: 8px 12px;
   border-radius: 10px;
   border: 1px solid var(--docs-border, #e4e7ed);
-  background: rgba(255, 255, 255, 0.85);
+  background: color-mix(in srgb, var(--apf-bg-white) 85%, transparent);
   font-family: var(--docs-mono, monospace);
   font-size: 12px;
   transition: border-color 0.15s, transform 0.15s;
 }
 
 .pkg:hover {
-  border-color: #b3d8ff;
+  border-color: color-mix(in srgb, var(--apf-color-primary) 35%, var(--apf-border-base));
   transform: translateY(-1px);
 }
 
@@ -264,7 +264,7 @@ h1 {
   padding: 12px 14px;
   border-radius: 12px;
   border: 1px solid var(--docs-border, #e4e7ed);
-  background: rgba(255, 255, 255, 0.92);
+  background: color-mix(in srgb, var(--apf-bg-white) 92%, transparent);
   backdrop-filter: blur(12px);
   animation: rise 0.55s ease 0.06s both;
 }
@@ -310,7 +310,7 @@ h1 {
 .chip:hover,
 .chip.active {
   color: var(--docs-primary, #0060a2);
-  border-color: #b3d8ff;
+  border-color: color-mix(in srgb, var(--apf-color-primary) 35%, var(--apf-border-base));
   background: var(--docs-primary-soft, #ecf5ff);
   transform: translateY(-1px);
 }
@@ -431,43 +431,6 @@ h1 {
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-:global(.docs.dark) .hero {
-  background:
-    linear-gradient(145deg, rgba(0, 96, 162, 0.18) 0%, transparent 42%),
-    linear-gradient(180deg, #222426 0%, #1d1e1f 100%);
-  border-color: #363637;
-}
-
-:global(.docs.dark) .pkg,
-:global(.docs.dark) .toc,
-:global(.docs.dark) .count {
-  background: #252628;
-  border-color: #363637;
-}
-
-:global(.docs.dark) .chip {
-  background: #252628;
-  border-color: #363637;
-  color: #cfd3dc;
-}
-
-:global(.docs.dark) .chip:hover,
-:global(.docs.dark) .chip.active,
-:global(.docs.dark) .row:hover {
-  background: rgba(0, 96, 162, 0.22);
-  color: #7ec8f0;
-}
-
-:global(.docs.dark) .group-head {
-  border-color: #363637;
-}
-
-:global(.docs.dark) .name,
-:global(.docs.dark) .group-titles h2,
-:global(.docs.dark) .pkg-name {
-  color: #e5eaf3;
 }
 
 @media (max-width: 720px) {

@@ -83,7 +83,7 @@ const imageHint = computed(() => {
   flex-direction: column;
   gap: 12px;
   width: min(320px, 100%);
-  color: var(--apf-color-text-secondary, var(--text-color-secondary, #606266));
+  color: var(--apf-text-secondary, var(--text-color-secondary, #606266));
 }
 
 .apf-gen-ph--text,
@@ -97,8 +97,8 @@ const imageHint = computed(() => {
   min-height: 200px;
   border-radius: 14px;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--apf-color-primary, #409eff) 22%, var(--apf-color-border, #e4e7ed));
-  background: var(--apf-color-bg, var(--bg-color-page, #f0f3f8));
+  border: 1px solid color-mix(in srgb, var(--apf-color-primary, #409eff) 22%, var(--apf-border-light, #e4e7ed));
+  background: var(--apf-bg-page, var(--bg-color-page, #f0f3f8));
   box-shadow: 0 0 0 0 color-mix(in srgb, var(--apf-color-primary, #409eff) 28%, transparent);
   animation: apf-gen-ph-pulse 2s ease-in-out infinite;
 }
@@ -117,7 +117,7 @@ const imageHint = computed(() => {
   background: linear-gradient(
     105deg,
     transparent 28%,
-    rgba(255, 255, 255, 0.72) 48%,
+    color-mix(in srgb, var(--apf-bg-white) 72%, transparent) 48%,
     transparent 68%
   );
   background-size: 220% 100%;
@@ -146,7 +146,7 @@ const imageHint = computed(() => {
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.02em;
-  color: var(--apf-color-text-secondary, #5b6b6f);
+  color: var(--apf-text-secondary, #5b6b6f);
 }
 
 .apf-gen-ph__lines {
@@ -162,9 +162,9 @@ const imageHint = computed(() => {
   border-radius: 999px;
   background: linear-gradient(
     90deg,
-    var(--apf-color-border, #e4e7ed) 25%,
-    #f2f4f7 40%,
-    var(--apf-color-border, #e4e7ed) 55%
+    var(--apf-border-light, #e4e7ed) 25%,
+    var(--apf-fill) 40%,
+    var(--apf-border-light, #e4e7ed) 55%
   );
   background-size: 400% 100%;
   animation: apf-gen-ph-line 1.35s ease infinite;
@@ -180,7 +180,7 @@ const imageHint = computed(() => {
 }
 
 .apf-gen-ph__label {
-  color: var(--apf-color-text-secondary, var(--text-color-regular, #606266));
+  color: var(--apf-text-secondary, var(--text-color-regular, #606266));
 }
 
 .apf-gen-ph__detail {

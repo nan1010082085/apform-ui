@@ -166,6 +166,6 @@ const badgeText = () => props.badgeLabel || `${props.nodes.length} 个节点`
 .apf-flow-strip__btn.is-primary {
   border: none;
   background: var(--apf-color-primary, #0060a2);
-  color: #fff;
+  color: var(--apf-text-inverse);
 }
 </style>

@@ -283,7 +283,7 @@ const showAction = computed(() =>
 
 .badge {
   font-size: 11px;
-  color: var(--apf-text-tertiary, #999999);
+  color: var(--apf-text-muted, #999999);
   background: var(--apf-bg-gray, #F5F7FA);
   padding: 2px 8px;
   border-radius: var(--apf-radius-sm, 6px);

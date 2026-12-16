@@ -288,9 +288,11 @@ defineExpose({
 }
 .apf-composer-field:focus-within, .apf-composer-field:hover:not(.apf-disabled) {
   border-color: var(--apf-color-primary, #0060A2);
-  box-shadow: 0 0 0 3px rgba(13, 107, 103, .08), 0 0 20px rgba(94, 184, 176, .16);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--apf-color-primary) 8%, transparent),
+    0 0 20px color-mix(in srgb, var(--apf-color-primary) 16%, transparent);
 }
-.apf-composer-field.apf-disabled { background: #f4f6f6; }
+.apf-composer-field.apf-disabled { background: var(--apf-disabled-bg); }
 
 /** 贴合边框的双向流光层（仅描边，不挡交互） */
 .apf-stream-ring {
@@ -312,22 +314,26 @@ defineExpose({
 }
 /** 拖尾：同色青绿，长而轻 */
 .apf-stream-ring-trail {
-  stroke: rgba(13, 107, 103, .26); stroke-width: 1.3;
+  stroke: color-mix(in srgb, var(--apf-color-primary) 26%, transparent); stroke-width: 1.3;
   stroke-dasharray: 28 72;
 }
 .apf-stream-ring-trail.apf-stream-ccw {
-  stroke: rgba(13, 107, 103, .18); stroke-dasharray: 22 78;
+  stroke: color-mix(in srgb, var(--apf-color-primary) 18%, transparent); stroke-dasharray: 22 78;
 }
 /** 亮头：青白高光 */
 .apf-stream-ring-path {
-  stroke: #9fd9d2; stroke-width: 2;
+  stroke: var(--apf-color-primary); stroke-width: 2;
   stroke-dasharray: 9 91;
-  filter: drop-shadow(0 0 2px rgba(159, 217, 210, .7)) drop-shadow(0 0 6px rgba(13, 107, 103, .26));
+  filter:
+    drop-shadow(0 0 2px color-mix(in srgb, var(--apf-color-primary) 70%, transparent))
+    drop-shadow(0 0 6px color-mix(in srgb, var(--apf-color-primary) 26%, transparent));
 }
 .apf-stream-ring-path.apf-stream-ccw {
-  stroke: #b8e6e0; stroke-width: 1.7;
+  stroke: var(--apf-color-primary-hover); stroke-width: 1.7;
   stroke-dasharray: 7 93;
-  filter: drop-shadow(0 0 2px rgba(184, 230, 224, .65)) drop-shadow(0 0 5px rgba(13, 107, 103, .2));
+  filter:
+    drop-shadow(0 0 2px color-mix(in srgb, var(--apf-color-primary-hover) 65%, transparent))
+    drop-shadow(0 0 5px color-mix(in srgb, var(--apf-color-primary) 20%, transparent));
 }
 .apf-composer-field:focus-within .apf-stream-cw,
 .apf-composer-field:hover:not(.apf-disabled) .apf-stream-cw {
@@ -346,7 +352,7 @@ defineExpose({
 @media (prefers-reduced-motion: reduce) {
   .apf-composer-field:focus-within,
   .apf-composer-field:hover:not(.apf-disabled) {
-    box-shadow: 0 0 0 3px rgba(13, 107, 103, .1);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--apf-color-primary) 10%, transparent);
   }
   .apf-stream-ring { display: none; }
 }
@@ -354,13 +360,16 @@ defineExpose({
 .apf-pending-chip {
   display: inline-flex; align-items: center; gap: var(--form-field-gap, 6px); max-width: 100%;
   padding: var(--spacing-xs, 4px) var(--spacing-sm, 8px); border: 1px solid var(--apf-border-base); border-radius: var(--border-radius-full, 999px);
-  background: #f4f6f6; font-size: var(--font-size-12, 12px);
+  background: var(--apf-bg-gray); font-size: var(--font-size-12, 12px);
 }
-.apf-pending-chip.error { border-color: #e8b4b4; color: #a33; }
+.apf-pending-chip.error {
+  border-color: color-mix(in srgb, var(--apf-color-danger) 35%, var(--apf-border-base));
+  color: var(--apf-color-danger);
+}
 .apf-pending-thumb { width: var(--icon-size-xl, 24px); height: var(--icon-size-xl, 24px); border-radius: var(--border-radius-md, 4px); object-fit: cover; }
 .apf-pending-name { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .apf-pending-status { color: var(--apf-text-muted); font-size: var(--font-size-11, 11px); }
-.apf-pending-status.apf-error { color: #a33; }
+.apf-pending-status.apf-error { color: var(--apf-color-danger); }
 .apf-pending-remove { border: 0; background: transparent; color: var(--apf-text-muted); cursor: pointer; font-size: var(--font-size-14, 14px); line-height: 1; padding: 0 2px; }
 .apf-file-input { display: none; }
 textarea {
@@ -393,7 +402,7 @@ textarea:disabled { color: var(--apf-text-muted); }
 .apf-send-btn {
   flex: none; width: var(--control-height-md, 32px); height: var(--control-height-md, 32px); display: grid; place-items: center;
   padding: 0; border: 0;
-  background: var(--apf-color-primary, #0060A2); color: #fff; cursor: pointer; font-size: var(--font-size-18, 18px); line-height: 1;
+  background: var(--apf-color-primary, #0060A2); color: var(--apf-text-inverse); cursor: pointer; font-size: var(--font-size-18, 18px); line-height: 1;
 }
 .apf-send-btn--round { border-radius: 50%; }
 .apf-send-btn--square { border-radius: 6px; }
@@ -415,13 +424,13 @@ textarea:disabled { color: var(--apf-text-muted); }
   width: var(--icon-size-lg, 20px); height: var(--icon-size-lg, 20px); padding: 0; border: 0; border-radius: 50%;
   background: transparent; cursor: pointer;
 }
-.apf-ws-dot { display: block; width: 8px; height: 8px; border-radius: 50%; background: #b7c2c1; }
-.apf-ws-status.ok .apf-ws-dot { background: #2f9e8f; box-shadow: 0 0 0 3px rgba(47, 158, 143, .16); }
-.apf-ws-status.pending .apf-ws-dot { background: #d4a017; animation: apf-ws-pulse 1.1s ease-in-out infinite; }
-.apf-ws-status.streaming .apf-ws-dot { background: #5ecfc4; box-shadow: 0 0 0 3px rgba(94, 207, 196, .18); animation: apf-ws-pulse 0.9s ease-in-out infinite; }
-.apf-ws-status.warn .apf-ws-dot { background: #d4a017; }
-.apf-ws-status.err .apf-ws-dot { background: #c44; box-shadow: 0 0 0 3px rgba(204, 68, 68, .14); }
-.apf-ws-status.idle .apf-ws-dot { background: #b7c2c1; }
+.apf-ws-dot { display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--apf-text-disabled); }
+.apf-ws-status.ok .apf-ws-dot { background: var(--apf-color-success); box-shadow: 0 0 0 3px color-mix(in srgb, var(--apf-color-success) 16%, transparent); }
+.apf-ws-status.pending .apf-ws-dot { background: var(--apf-color-warning); animation: apf-ws-pulse 1.1s ease-in-out infinite; }
+.apf-ws-status.streaming .apf-ws-dot { background: var(--apf-color-info); box-shadow: 0 0 0 3px color-mix(in srgb, var(--apf-color-info) 18%, transparent); animation: apf-ws-pulse 0.9s ease-in-out infinite; }
+.apf-ws-status.warn .apf-ws-dot { background: var(--apf-color-warning); }
+.apf-ws-status.err .apf-ws-dot { background: var(--apf-color-danger); box-shadow: 0 0 0 3px color-mix(in srgb, var(--apf-color-danger) 14%, transparent); }
+.apf-ws-status.idle .apf-ws-dot { background: var(--apf-text-disabled); }
 @keyframes apf-ws-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.85); } }
 .apf-hint { flex: none; color: var(--apf-text-muted); font-size: var(--font-size-11, 11px); text-align: right; white-space: nowrap; }
 @media (max-width: 600px) {

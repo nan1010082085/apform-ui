@@ -221,7 +221,7 @@ async function copyUnresolved(block: ResultBlock): Promise<void> {
   gap: 12px;
   padding: 10px 12px;
   border-radius: 8px;
-  border: 1px dashed var(--apf-border-color, var(--el-border-color, #dcdfe6));
+  border: 1px dashed var(--apf-border-base, var(--el-border-color, #dcdfe6));
   color: var(--apf-text-secondary, var(--el-text-color-secondary, #909399));
   font-size: 13px;
 }

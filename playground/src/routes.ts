@@ -5,6 +5,8 @@ export interface PlaygroundRoute {
   path: string
   /** 组件名（保持英文，与 API 一致） */
   label: string
+  /** 中文导航文案（仅需要本地化的指南项使用） */
+  labelZh?: string
   /** 分组稳定 key，展示文案由 locale 解析 */
   group: NavGroupKey
   /** 指南 md 文件名（不含 .md），仅 guide/scenes 裸页使用 */
@@ -19,6 +21,7 @@ export const playgroundRoutes: readonly PlaygroundRoute[] = [
   { path: '/guide/optional-peers', label: 'OptionalPeers', group: 'guide', guide: 'optional-peers' },
   { path: '/guide/browsers', label: 'Browsers', group: 'guide', guide: 'browsers' },
   { path: '/guide/tokens', label: 'Tokens', group: 'guide', guide: 'tokens' },
+  { path: '/guide/theming', label: 'Theming', labelZh: '主题与换肤', group: 'guide', guide: 'themes' },
   { path: '/guide/token-migration-chat', label: 'TokenMigrationChat', group: 'guide', guide: 'token-migration-chat' },
   { path: '/guide/faq', label: 'FAQ', group: 'guide', guide: 'faq' },
   { path: '/guide/comparison', label: 'Comparison', group: 'guide', guide: 'comparison' },
@@ -139,6 +142,7 @@ export const routeComponents: Record<string, () => Promise<{ default: unknown }>
   '/guide/optional-peers': () => import('./views/GuideDoc.vue'),
   '/guide/browsers': () => import('./views/GuideDoc.vue'),
   '/guide/tokens': () => import('./views/GuideDoc.vue'),
+  '/guide/theming': () => import('./views/guide/ThemingDemo.vue'),
   '/guide/token-migration-chat': () => import('./views/GuideDoc.vue'),
   '/guide/faq': () => import('./views/GuideDoc.vue'),
   '/guide/comparison': () => import('./views/GuideDoc.vue'),

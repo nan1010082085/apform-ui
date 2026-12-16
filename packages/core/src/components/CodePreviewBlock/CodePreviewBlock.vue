@@ -46,11 +46,11 @@ async function onCopy(): Promise<void> {
 
 <style scoped>
 .apf-code-preview-block {
-  border: 1px solid var(--apf-border-color, var(--el-border-color-extra-light, #ebeef5));
+  border: 1px solid var(--apf-border-base, var(--el-border-color-extra-light, #ebeef5));
   border-radius: 8px;
   overflow: hidden;
-  background: #0f172a;
-  color: #e2e8f0;
+  background: var(--apf-bg-surface);
+  color: var(--apf-text-primary);
 }
 
 .apf-code-preview-block__head {
@@ -59,8 +59,8 @@ async function onCopy(): Promise<void> {
   justify-content: space-between;
   gap: 8px;
   padding: 8px 12px;
-  background: rgba(255, 255, 255, 0.04);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--apf-bg-gray);
+  border-bottom: 1px solid var(--apf-border-light);
 }
 
 .apf-code-preview-block__titles {
@@ -83,14 +83,14 @@ async function onCopy(): Promise<void> {
 .apf-code-preview-block__copy {
   border: none;
   background: transparent;
-  color: #93c5fd;
+  color: var(--apf-color-primary);
   font-size: 12px;
   cursor: pointer;
   padding: 2px 4px;
 }
 
 .apf-code-preview-block__copy:hover {
-  color: #bfdbfe;
+  color: var(--apf-color-primary-hover);
 }
 
 .apf-code-preview-block__body {

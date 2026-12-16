@@ -51,6 +51,8 @@ async function main() {
   const required = [
     { id: 'expert-picker', hint: 'ExpertPicker' },
     { id: 'citation-block', hint: 'CitationBlock' },
+    { id: 'docs-theme-menu', hint: 'ThemeSwitcher' },
+    { id: 'guide/theming', hint: '主题与换肤' },
   ]
   for (const { id, hint } of required) {
     if (!js.includes(id) && !js.includes(hint)) {

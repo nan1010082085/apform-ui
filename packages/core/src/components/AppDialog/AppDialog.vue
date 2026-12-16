@@ -113,7 +113,7 @@ function handleClose() {
 .title {
   font-size: var(--font-size-16, 16px);
   font-weight: var(--font-weight-semibold, 600);
-  color: #fff;
+  color: var(--apf-text-inverse);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -130,12 +130,12 @@ function handleClose() {
   width: var(--control-height-md, 32px);
   height: var(--control-height-md, 32px);
   font-size: var(--font-size-16, 16px);
-  color: #fff !important;
+  color: var(--apf-text-inverse) !important;
 }
 
 .headerBtn:hover {
   background: transparent !important;
-  color: #fff !important;
+  color: var(--apf-text-inverse) !important;
 }
 
 .body {

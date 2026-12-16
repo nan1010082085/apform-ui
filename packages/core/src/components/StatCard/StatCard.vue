@@ -177,7 +177,7 @@ function onClick(e: MouseEvent) {
 }
 
 .apf-stat-card--error {
-  background: color-mix(in srgb, var(--color-danger-bg, #fef0f0) 55%, #fff);
+  background: color-mix(in srgb, var(--color-danger-bg, #fef0f0) 55%, var(--apf-bg-white));
   border-color: color-mix(in srgb, var(--color-danger, #f56c6c) 28%, var(--border-color-light));
 }
 

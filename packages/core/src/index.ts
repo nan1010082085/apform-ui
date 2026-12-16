@@ -6,6 +6,8 @@
  * Fork 基准：Element Plus 2.14.2（2026-08-27）
  */
 
+import './tokens/tokens.css'
+
 // ========== 类型 ==========
 export * from './types'
 
@@ -34,7 +36,12 @@ export type { CaptchaPayload, SliderCaptchaValue } from './components/SliderCapt
 export { TimeRangePicker } from './components/TimeRangePicker'
 export type { TimeRange, TimeRangePreset } from './components/TimeRangePicker'
 export { MetricChart } from './components/MetricChart'
-export type { MetricSeries, MetricThreshold, MetricUnit } from './components/MetricChart'
+export type {
+  ChartPalette,
+  MetricSeries,
+  MetricThreshold,
+  MetricUnit,
+} from './components/MetricChart'
 export { ChartOptionPreview } from './components/ChartOptionPreview'
 export { BusinessResultTables } from './components/BusinessResultTables'
 export { KeyValuePreview } from './components/KeyValuePreview'

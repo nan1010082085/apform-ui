@@ -28,7 +28,7 @@ withDefaults(
   max-width: 420px;
   max-height: 240px;
   border-radius: 8px;
-  background: #111;
+  background: var(--apf-bg-page);
 }
 
 .apf-video-preview--compact {

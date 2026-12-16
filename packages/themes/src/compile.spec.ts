@@ -1,0 +1,149 @@
+import { describe, expect, it } from 'vitest'
+import manifestJson from '../manifest/tokens.json'
+import lightPreset from '../presets/light.json'
+import darkPreset from '../presets/dark.json'
+import brandExample from '../presets/brand-example.json'
+import brandDarkExample from '../presets/brand-dark-example.json'
+import { compileThemes } from './compile'
+import type { ThemePreset, TokenManifest } from './types'
+
+const manifest = manifestJson as unknown as TokenManifest
+const presets = [
+  lightPreset,
+  darkPreset,
+  brandExample,
+  brandDarkExample,
+] as ThemePreset[]
+
+describe('themes compiler', () => {
+  it('snapshots derive.css', () => {
+    const compiled = compileThemes({ manifest, presets })
+    expect(compiled.deriveCss).toMatchSnapshot()
+  })
+
+  it('only references registered tokens in generated CSS', () => {
+    const compiled = compileThemes({ manifest, presets })
+    const names = new Set(manifest.tokens.map((token) => token.name))
+    const css = [
+      compiled.deriveCss,
+      compiled.lightCss,
+      compiled.darkCss,
+      compiled.examplesCss,
+    ].join('\n')
+    const declared = [...css.matchAll(/(--apf-[\w-]+)\s*:/g)].map((m) => m[1])
+    expect(declared.length).toBeGreaterThan(0)
+    expect(declared.every((name) => names.has(name))).toBe(true)
+  })
+
+  it('resolves extends recursively and keeps brand-dark = dark + 5 overrides', () => {
+    const compiled = compileThemes({ manifest, presets })
+    const dark = compiled.resolvedPresets.dark
+    const brandDark = compiled.resolvedPresets['brand-dark']
+    const darkMap = new Map(dark.declarations)
+    const brandDarkMap = new Map(brandDark.declarations)
+
+    expect(brandDark.colorScheme).toBe('dark')
+    expect(brandDarkMap.size).toBe(darkMap.size)
+    for (const [token, value] of darkMap) {
+      if (Object.hasOwn(brandDarkExample.overrides, token)) {
+        expect(brandDarkMap.get(token)).toBe(brandDarkExample.overrides[token as keyof typeof brandDarkExample.overrides])
+      } else {
+        expect(brandDarkMap.get(token)).toBe(value)
+      }
+    }
+    for (const [token, value] of Object.entries(brandDarkExample.overrides)) {
+      expect(brandDarkMap.get(token)).toBe(value)
+    }
+  })
+
+  it('keeps both brand examples at the minimal 5-variable set', () => {
+    expect(Object.keys(brandExample.overrides)).toHaveLength(5)
+    expect(Object.keys(brandDarkExample.overrides)).toHaveLength(5)
+    expect(brandExample.overrides).toEqual({
+      '--apf-color-primary': '#7C3AED',
+      '--apf-color-primary-rgb': '124, 58, 237',
+      '--apf-color-primary-hover': '#8F5BF2',
+      '--apf-color-primary-light': '#8F5BF2',
+      '--apf-color-primary-lighter': '#F3EEFF',
+    })
+  })
+
+  it('covers all color-related groups in dark without copying defaults', () => {
+    const compiled = compileThemes({ manifest, presets })
+    const darkMap = new Map(compiled.resolvedPresets.dark.declarations)
+    const groups = ['color', 'text', 'bg', 'border', 'fill', 'input', 'shadow'] as const
+    for (const group of groups) {
+      const tokens = manifest.tokens.filter((token) => token.group === group)
+      expect(tokens.some((token) => darkMap.has(token.name))).toBe(true)
+    }
+    for (const token of manifest.tokens.filter((t) => groups.includes(t.group as (typeof groups)[number]))) {
+      if (darkMap.has(token.name)) continue
+      expect(token.derived?.fn).toBe('alias')
+      expect(darkMap.has(token.derived?.of ?? '')).toBe(true)
+    }
+    expect(darkMap.size).toBeLessThanOrEqual(
+      manifest.tokens.filter((token) => groups.includes(token.group as (typeof groups)[number])).length,
+    )
+    expect(darkMap.get('--apf-color-primary')).toBe('#409eff')
+    expect(darkMap.get('--apf-color-primary-rgb')).toBe('64, 158, 255')
+    expect(darkMap.has('--apf-color-primary-bg-light')).toBe(false)
+    for (const shade of [
+      '--apf-color-primary-light-3',
+      '--apf-color-primary-light-5',
+      '--apf-color-primary-light-7',
+      '--apf-color-primary-light-8',
+      '--apf-color-primary-light-9',
+      '--apf-color-primary-dark-2',
+    ]) {
+      expect(darkMap.get(shade)).toContain('var(--apf-color-primary)')
+    }
+  })
+
+  it('emits stable manifest order and explicit theme selectors', () => {
+    const compiled = compileThemes({ manifest, presets })
+    const order = new Map(manifest.tokens.map((token, index) => [token.name, index]))
+    const darkNames = [...compiled.darkCss.matchAll(/^\s+(--apf-[\w-]+)\s*:/gm)].map((m) => m[1])
+    const indices = darkNames.map((name) => order.get(name) ?? -1)
+    expect(indices).toEqual([...indices].sort((a, b) => a - b))
+    expect(compiled.darkCss).toContain('[data-theme="dark"]')
+    expect(compiled.darkCss).toContain('html.dark')
+    expect(compiled.examplesCss).toContain('html[data-theme="brand-dark"]')
+    expect(compiled.examplesCss).toContain('color-scheme: dark;')
+    expect(compiled.lightCss).toContain('color-scheme: light;')
+    expect(compiled.themesCss).toBe(
+      '/* Generated by @apform-ui/themes — do not edit directly. */\n'
+      + "@import './derive.css';\n"
+      + "@import './light.css';\n"
+      + "@import './dark.css';\n"
+      + "@import './examples.css';\n",
+    )
+  })
+
+  it('rejects missing parents, cycles, duplicate ids, and unknown tokens', () => {
+    const base = [lightPreset, darkPreset] as ThemePreset[]
+    expect(() => compileThemes({
+      manifest,
+      presets: [...base, { id: 'broken', extends: 'missing' }],
+    })).toThrow('主题预设不存在')
+
+    expect(() => compileThemes({
+      manifest,
+      presets: [
+        ...base,
+        { id: 'a', extends: 'b' },
+        { id: 'b', extends: 'a' },
+      ],
+    })).toThrow('循环继承')
+
+    expect(() => compileThemes({
+      manifest,
+      presets: [...base, { id: 'brand', overrides: {} }, { id: 'brand', overrides: {} }],
+    })).toThrow('id 重复')
+
+    expect(() => compileThemes({
+      manifest,
+      presets: [...base, { id: 'brand', overrides: { '--apf-nope': '#fff' } }],
+      exampleIds: ['brand'],
+    })).toThrow('未登记 token')
+  })
+})

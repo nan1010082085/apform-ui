@@ -5,7 +5,7 @@
  * 此文件导出令牌常量供 JS/TS 使用
  */
 
-/** 主色 */
+/** 主色 — JS fallback 常量；运行时主题请优先读取 CSS 变量 */
 export const COLORS = {
   primary: '#0060A2',
   primaryHover: '#4581E9',
@@ -19,8 +19,10 @@ export const COLORS = {
 } as const
 
 /**
- * 图表色板 — 基于 COLORS 派生，监控系统专用
- * ECharts 无法读取 CSS 变量，故导出 hex 常量
+ * 图表色板 fallback 常量 — 基于 COLORS 派生
+ *
+ * 运行时请使用 `@apform-ui/core/chart` 或 `@apform-ui/themes` 的 `chartPalette()`，
+ * 让 ECharts 色板跟随 `--apf-*` 主题；本常量仅作为无 DOM 环境兜底。
  */
 export const CHART_COLORS = {
   primary: COLORS.primary,

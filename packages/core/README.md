@@ -6,7 +6,7 @@
 [![downloads](https://img.shields.io/npm/dm/@apform-ui/core)](https://www.npmjs.com/package/@apform-ui/core)
 [![license](https://img.shields.io/npm/l/@apform-ui/core)](https://github.com/nan1010082085/apform-ui/blob/main/LICENSE)
 
-当前版本：**1.22.6**（多入口 `core` / `chat` / `bpmn`）。交互文档站：`pnpm docs:dev`；线上：https://pyflow.icu/schema-platform/apform-ui/。
+当前版本：**1.24.0**（多入口 `core` / `chat` / `bpmn` / `chart`）。交互文档站：`pnpm docs:dev`；线上：https://pyflow.icu/schema-platform/apform-ui/。
 
 **什么时候用我而不是裸 Element Plus / antd-vue：** 已经用 EP、只想换视觉层 + 要中后台列表 / AI 对话 / 监控大盘整页积木时。已有完整 antd 体系不必强换。
 
@@ -18,7 +18,7 @@
 | 模块 | **仅官方支持 ESM `import`**，不支持 `require()` |
 | 能力面 | 本库 export 的积木 **+** 接好 token 后的 `el-tree` / `el-table` / `el-button` 等原语 |
 | 视觉 | `tokens.css` + `design-tokens.css` + `styles/element-override.css`，禁止以 EP 默认皮肤当设计源 |
-| CSS 体积（约） | `style.css` **179 KB** · `chat.css` **121 KB** · `bpmn.css` **3 KB**（构建产物；只要 chat 场景优先引 `chat.css`） |
+| CSS 体积（约） | `style.css` **196.5 KB** · `chat.css` **137.6 KB** · `bpmn.css` **3 KB**（含自动注入的 `tokens.css`；只要 chat 场景优先引 `chat.css`） |
 
 ## 安装
 
@@ -51,10 +51,12 @@ npm install @vue-flow/core @vue-flow/background @vue-flow/controls  # 仅 @apfor
 | `@apform-ui/core` | 通用组件（布局 / 表格 / 监控等） | 否 | `style.css` |
 | `@apform-ui/core/chat` | 对话组件轻量入口（不含 BPMN / vue-flow） | 否 | `chat.css` 或 `style.css` |
 | `@apform-ui/core/bpmn` | `BpmnFlowPreviewCanvas` | 是（peer） | `bpmn.css`（另需 vue-flow 自带 CSS） |
+| `@apform-ui/core/chart` | `chartPalette()` / `resolveChartPalette()`（MetricChart 与 themes 共用） | 否 | 无（纯 JS） |
 
 ```typescript
 import { MessageBubble, Composer } from '@apform-ui/core/chat'
 import { BpmnFlowPreviewCanvas } from '@apform-ui/core/bpmn'
+import { chartPalette } from '@apform-ui/core/chart'
 ```
 
 更多说明见仓库 `docs/guide/architecture.md`、`docs/guide/getting-started.md` 与 `docs/guide/migration.md`。
@@ -228,30 +230,34 @@ import {
 
 ## 主题与令牌
 
-规范名使用 `--apf-*`；`--color-*` / `--text-color-*` 等为兼容别名（对齐平台基建）。Chat 语义别名使用 `--c-*`（默认跟随 `--apf-*` / `--color-*`）。
+规范名使用 `--apf-*`；`--color-*` / `--text-color-*` 等为兼容别名（对齐平台基建）。Chat 语义别名使用 `--c-*`（默认跟随 `--apf-*` / `--color-*`）。1.23 起，`core` 与 `core/chat` 的 JS 入口自动引入 `tokens.css`，业务应用升级后不再出现 0 条 token 声明。
 
 ```css
 :root {
+  /* 最小换肤集：5 个变量，配合 @apform-ui/themes/derive.css */
   --apf-color-primary: #0060A2;
-  --apf-bg-page: #F5F6FA;
-  --apf-text-primary: #333333;
-  /* 兼容：--color-primary → var(--apf-color-primary) */
+  --apf-color-primary-rgb: 0, 96, 162;
+  --apf-color-primary-hover: #4581E9;
+  --apf-color-primary-light: #4581E9;
+  --apf-color-primary-lighter: #EEF5FF;
 }
 ```
 
-图表色板（ECharts 无法读 CSS 变量）从 JS 常量读取：
+主题、暗色与品牌换肤使用独立主题包；`--el-*` 六档桥接会自动跟随 `--apf-*`：
 
 ```typescript
-import { CHART_COLORS, COLORS } from '@apform-ui/core'
+import '@apform-ui/themes/themes.css'
+import { createThemePlugin, useTheme, themeInitScript, chartPalette } from '@apform-ui/themes'
 ```
 
-引入暗色主题：
+图表色板：`MetricChart` 默认读取当前 `--apf-*`（暗色下轴线/提示/色序跟随主题），也接受 `palette` prop；`CHART_COLORS` 保留为无 DOM 时的 fallback 常量。宿主独立使用时可直接调用 `@apform-ui/themes` 的 `chartPalette()`。
 
 ```typescript
-import '@apform-ui/core/theme/dark.css'
+import { chartPalette } from '@apform-ui/themes'
+const palette = chartPalette()
 ```
 
-监控规格详见仓库 `docs/guide/monitoring-components.md`。
+完整主题口径见 `docs/guide/themes.md`；监控规格见 `docs/guide/monitoring-components.md`。
 
 ## 样式文件
 

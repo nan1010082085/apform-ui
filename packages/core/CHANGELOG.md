@@ -2,6 +2,40 @@
 
 > `@apform-ui/core` 独立版本日志。完整叙事以 [`../../CHANGELOG.md`](../../CHANGELOG.md) 为准；本文件与 `package.json` version 同步维护。
 
+## 1.24.0 — 2026-12-16
+
+### Features
+
+- 新增 `@apform-ui/core/chart` 独立入口，导出 `chartPalette()`、`resolveChartPalette()` 与 `ChartPalette`，供 `MetricChart` 与 `@apform-ui/themes` 共用
+
+### Fixes
+
+- 清理 43 个组件文件中的 125 处独立 hex 与 61 处 rgba；组件样式全部改用 `--apf-*` 与 `color-mix()`，主题契约门禁改为零容忍
+- `MetricChart` 与 `@apform-ui/themes` 统一使用唯一 `chartPalette()` 实现，消除重复 CSS 读取与 fallback 常量
+- `@apform-ui/themes@2.1.0` 同步发布，peer 要求 `@apform-ui/core >=1.24.0 <2.0.0`
+
+## 1.23.0 — 2026-12-15
+
+### Features
+
+- 六档主色阶梯改为 `@supports (color: color-mix(...))` 派生；静态 hex fallback 与派生值对齐
+- `--el-color-primary-light-3/5/7/8/9`、`--el-color-primary-dark-2` 改为引用 `--color-primary-*`，删除 6 处硬编码
+- `--apf-color-primary-bg-light` 改为 `--apf-color-primary-lighter` 别名；`-hover` / `-light` / `-lighter` 保持显式设计值
+- `:root, [data-theme]` 重算派生与 Layer B/C 别名，支持子树 `data-theme` 主题
+- `core` 与 `core/chat` JS 入口自动引入 `tokens.css`；`style.css` +17.5 KB、`chat.css` +16.6 KB
+- `MetricChart` 新增 `palette` prop；缺省读取 `--apf-*` 并回落 `CHART_COLORS`，主题变化时刷新
+- `@apform-ui/themes@2.0.0` 同步发布（重建已发布的 1.0.0 占位包）：契约 manifest、派生 CSS、暗色/品牌预设、插件与防 FOUC 脚本
+
+### Breaking
+
+- 删除 `core/theme/dark.css` 与 `./theme/*` export；改用 `@apform-ui/themes/dark.css` 或 `@apform-ui/themes/themes.css`
+
+### Fixes
+
+- 修正 13 个未登记 `--apf-*` 引用（`--apf-border-color`、`--apf-bg-surface-muted` 等）到已登记 token
+- 补齐 sub-build dts 声明的 `env.d.ts` / `shims-vue-virtual-scroller.d.ts`
+- `JsonDetailDialog` 直接引用 `NodeResultPreview.vue`，消除 playground 动态分包循环依赖警告
+
 ## 1.22.6 — 2026-11-24
 
 - 文档：peer 表述改为精确依赖

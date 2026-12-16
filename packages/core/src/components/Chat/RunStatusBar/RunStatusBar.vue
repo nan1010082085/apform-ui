@@ -47,11 +47,11 @@ function elapsed(): string {
 .apf-error-text { margin: var(--spacing-sm, 8px) 0 0; font-size: var(--font-size-12, 12px); color: var(--apf-color-danger); }
 .apf-chip {
   display: inline-flex; align-items: center; gap: var(--form-field-gap, 6px); padding: 3px var(--spacing-sm, 8px);
-  border-radius: var(--border-radius-full, 999px); font-size: var(--font-size-11, 11px); font-weight: var(--font-weight-semibold, 600); background: #eef2f2; color: var(--apf-text-secondary);
+  border-radius: var(--border-radius-full, 999px); font-size: var(--font-size-11, 11px); font-weight: var(--font-weight-semibold, 600); background: var(--apf-bg-gray); color: var(--apf-text-secondary);
 }
 .apf-chip i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.apf-running { color: var(--apf-color-info, #0060A2); background: #e8f4ff; }
-.apf-waiting { color: var(--apf-color-warning, #F09700); background: #fdf2df; }
+.apf-running { color: var(--apf-color-info, #0060A2); background: var(--apf-color-info-bg); }
+.apf-waiting { color: var(--apf-color-warning, #F09700); background: var(--apf-color-warning-bg); }
 .apf-success { color: var(--apf-color-primary, #0060A2); background: var(--apf-color-primary-bg-light, #e8f4ff); }
 .apf-failed { color: var(--apf-color-danger, #E50113); background: var(--apf-color-danger-bg, #fff8f7); }
 .apf-cancelled { color: var(--apf-text-muted, #909399); }

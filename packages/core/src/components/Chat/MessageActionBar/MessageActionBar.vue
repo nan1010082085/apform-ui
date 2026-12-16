@@ -136,7 +136,7 @@ function handleFeedback(type: 'positive' | 'negative'): void {
   background: var(--apf-bg-surface, #fff);
   border: 1px solid var(--apf-border-base, #ebedf3);
   border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--apf-shadow-md);
   width: fit-content;
   opacity: 0;
   visibility: hidden;

@@ -79,7 +79,7 @@ export default { name: 'UserAvatar' }
   flex-shrink: 0;
   overflow: hidden;
   background: linear-gradient(135deg, var(--color-primary, #0060A2), var(--color-primary-hover, #4581E9));
-  color: #fff;
+  color: var(--apf-text-inverse);
   font-weight: var(--font-weight-semibold, 600);
 }
 

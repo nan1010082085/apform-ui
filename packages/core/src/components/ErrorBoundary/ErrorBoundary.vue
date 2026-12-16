@@ -89,7 +89,7 @@ export default defineComponent({
   width: var(--icon-size-lg, 20px); height: var(--icon-size-lg, 20px);
   border-radius: 50%;
   background: var(--color-danger, #E50113);
-  color: #fff;
+  color: var(--apf-text-inverse);
   font-size: var(--font-size-12, 12px);
   font-weight: var(--font-weight-bold, 700);
 }

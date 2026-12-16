@@ -39,7 +39,7 @@ const symbol = computed(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  filter: drop-shadow(0 1px 3px rgba(15, 23, 42, 0.12));
+  filter: drop-shadow(0 1px 3px var(--apf-mask-extra-light));
 }
 
 .apf-bpmn-gateway__diamond {

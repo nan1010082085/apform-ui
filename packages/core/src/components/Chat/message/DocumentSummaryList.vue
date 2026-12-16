@@ -84,7 +84,7 @@ function isClickable(doc: MessageDocumentSummary): boolean {
 .apf-doc-list { display: flex; flex-direction: column; gap: var(--spacing-sm, 8px); margin-top: var(--spacing-10px, 10px); }
 .apf-doc-card {
   display: flex; gap: var(--spacing-10px, 10px); padding: var(--spacing-10px, 10px) var(--spacing-12px, 12px);
-  border: 1px solid var(--apf-border-base); border-radius: var(--apf-radius-md); background: #f7fafa;
+  border: 1px solid var(--apf-border-base); border-radius: var(--apf-radius-md); background: var(--apf-bg-surface);
 }
 .apf-doc-card.apf-clickable { cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease; }
 .apf-doc-card.apf-clickable:hover {

@@ -173,7 +173,7 @@ function sendBack(): void {
 }
 
 .apf-editable-artifact__tag.is-danger {
-  background: rgba(255, 82, 82, 0.1);
+  background: var(--apf-color-danger-bg);
   color: var(--apf-color-danger, #ff5252);
 }
 
@@ -220,7 +220,7 @@ function sendBack(): void {
   width: 100%;
   min-height: 200px;
   border: none;
-  background: #fff;
+  background: var(--apf-bg-white);
 }
 
 .apf-editable-artifact__footer {
@@ -242,7 +242,7 @@ function sendBack(): void {
   border: none;
   border-radius: 6px;
   background: var(--apf-color-primary, #0060a2);
-  color: #fff;
+  color: var(--apf-text-inverse);
   font-size: 12px;
   cursor: pointer;
   font-family: inherit;

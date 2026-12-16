@@ -15,6 +15,7 @@ export default defineConfig({
         'src/components/Chat/BpmnFlowPreviewCanvas/**',
         'src/components/AppIcon/**',
         'src/utils/iconRegistry.ts',
+        'src/env.d.ts',
       ],
       exclude: ['src/**/*.spec.ts', 'src/**/*.test.ts', 'src/docs/**', 'src/index.ts', 'src/chat.ts'],
       outDir: 'dist',

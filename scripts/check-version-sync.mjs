@@ -5,6 +5,7 @@
  * - SCHEMA_UI_VERSION 必须从 packages/core/package.json 派生（禁止手写字面量）
  * - monorepo 根 package.json version 必须与 core 一致
  * - packages/core/README.md「当前版本」必须与 core version 一致（npm 页 README 同源）
+ * - packages/themes/README.md「当前版本」必须与 themes version 一致
  *
  * 用法：node scripts/check-version-sync.mjs
  */
@@ -17,11 +18,15 @@ const corePkgPath = resolve(root, 'packages/core/package.json')
 const monoPkgPath = resolve(root, 'package.json')
 const versionPath = resolve(root, 'packages/core/src/version.ts')
 const coreReadmePath = resolve(root, 'packages/core/README.md')
+const themesPkgPath = resolve(root, 'packages/themes/package.json')
+const themesReadmePath = resolve(root, 'packages/themes/README.md')
 
 const corePkg = JSON.parse(readFileSync(corePkgPath, 'utf8'))
 const monoPkg = JSON.parse(readFileSync(monoPkgPath, 'utf8'))
 const versionSrc = readFileSync(versionPath, 'utf8')
 const coreReadme = readFileSync(coreReadmePath, 'utf8')
+const themesPkg = JSON.parse(readFileSync(themesPkgPath, 'utf8'))
+const themesReadme = readFileSync(themesReadmePath, 'utf8')
 
 const errors = []
 
@@ -63,6 +68,17 @@ if (/钉死/.test(coreReadme)) {
   )
 }
 
+const themesReadmeVer = themesReadme.match(/当前版本：\*\*([0-9]+\.[0-9]+\.[0-9]+)\*\*/)
+if (!themesReadmeVer) {
+  errors.push(
+    'packages/themes/README.md 缺少「当前版本：**x.y.z**」行',
+  )
+} else if (themesReadmeVer[1] !== themesPkg.version) {
+  errors.push(
+    `packages/themes/README.md 当前版本 ${themesReadmeVer[1]} !== package.json ${themesPkg.version}`,
+  )
+}
+
 if (errors.length) {
   console.error('❌ 版本/文档不同步：GitHub README ≡ package.json ≡ 即将发布的 npm README\n')
   for (const e of errors) console.error(`  - ${e}`)
@@ -73,5 +89,6 @@ if (errors.length) {
 }
 
 console.log(
-  `✅ 版本同步: @apform-ui/core@${corePkg.version} ≡ SCHEMA_UI_VERSION ≡ monorepo ≡ core/README`,
+  `✅ 版本同步: @apform-ui/core@${corePkg.version} ≡ SCHEMA_UI_VERSION ≡ monorepo ≡ core/README`
+  + ` · @apform-ui/themes@${themesPkg.version} ≡ themes/README`,
 )

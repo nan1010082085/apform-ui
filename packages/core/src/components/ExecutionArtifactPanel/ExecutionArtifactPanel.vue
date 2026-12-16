@@ -245,8 +245,8 @@ const hasFiltered = computed(() => filteredGroups.value.some((g) => g.items.leng
   height: 28px;
   padding: 0 10px;
   border-radius: 8px;
-  border: 1px solid var(--apf-border-color, var(--el-border-color, #dcdfe6));
-  background: var(--apf-bg-color, var(--el-bg-color, #fff));
+  border: 1px solid var(--apf-border-base, var(--el-border-color, #dcdfe6));
+  background: var(--apf-bg-white, var(--el-bg-color, #fff));
   color: var(--apf-text-regular, var(--el-text-color-regular, #606266));
   font-size: 12px;
   font-weight: 500;

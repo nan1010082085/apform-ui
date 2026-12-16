@@ -110,7 +110,7 @@
 .checked {
   background: var(--color-primary, #409eff);
   border-color: var(--color-primary, #409eff);
-  color: #fff;
+  color: var(--apf-text-inverse);
 }
 
 /* ---- Item List ---- */
@@ -288,7 +288,7 @@
 .saveBtn {
   background: var(--color-primary, #409eff);
   border-color: var(--color-primary, #409eff);
-  color: #fff;
+  color: var(--apf-text-inverse);
 }
 
 .saveBtn:hover {
@@ -361,7 +361,7 @@
 .approveBtn {
   background: var(--color-primary, #409eff);
   border-color: var(--color-primary, #409eff);
-  color: #fff;
+  color: var(--apf-text-inverse);
 }
 
 .approveBtn:hover {

@@ -79,6 +79,14 @@ export function useDocsLocale() {
     return g?.desc ?? ''
   }
 
+  /**
+   * @param item 路由项
+   * @returns 当前语言下的导航标题
+   */
+  function routeLabel(item: { label: string; labelZh?: string }) {
+    return locale.value === 'zh' ? (item.labelZh ?? item.label) : item.label
+  }
+
   return {
     locale,
     t,
@@ -86,5 +94,6 @@ export function useDocsLocale() {
     toggleLocale,
     groupLabel,
     groupDesc,
+    routeLabel,
   }
 }

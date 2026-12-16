@@ -38,7 +38,7 @@ fi
 # 4. 检查版本号（与文档 SCHEMA_UI_VERSION 同源）
 VERSION=$(node -p "require('$PKG_DIR/package.json').version" 2>/dev/null)
 echo "📌 当前版本: $VERSION"
-if [ "$PACKAGE" = "core" ]; then
+if [ "$PACKAGE" = "core" ] || [ "$PACKAGE" = "themes" ]; then
   node "$SCRIPT_DIR/check-version-sync.mjs"
 fi
 
@@ -50,11 +50,19 @@ fi
 # 6. 尝试构建
 echo "🔨 构建检查..."
 cd "$PKG_DIR"
-if command -v vite &> /dev/null; then
+if node -p "Boolean(require('$PKG_DIR/package.json').scripts?.build)" 2>/dev/null | grep -q true; then
+  pnpm run build
+  echo "✅ 构建成功"
+elif command -v vite &> /dev/null; then
   npx vite build 2>&1 | tail -3
   echo "✅ 构建成功"
 else
   echo "⚠️  未找到 vite，跳过构建检查"
+fi
+
+if node -p "Boolean(require('$PKG_DIR/package.json').scripts?.test)" 2>/dev/null | grep -q true; then
+  pnpm run test
+  echo "✅ 测试通过"
 fi
 
 echo ""

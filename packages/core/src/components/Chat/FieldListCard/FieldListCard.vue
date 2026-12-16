@@ -102,7 +102,7 @@ const badgeText = () => props.badgeLabel || `${props.fields.length} 个字段`
   height: 28px;
   border-radius: 6px;
   color: var(--apf-color-success, #26a036);
-  background: rgba(38, 160, 54, 0.1);
+  background: var(--apf-color-success-bg);
 }
 
 .apf-field-list-card__title {
@@ -178,7 +178,7 @@ const badgeText = () => props.badgeLabel || `${props.fields.length} 个字段`
 .apf-field-list-card__btn.is-primary {
   border: none;
   background: var(--apf-color-primary, #0060a2);
-  color: #fff;
+  color: var(--apf-text-inverse);
 }
 
 .is-compact .apf-field-list-card__head {

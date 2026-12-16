@@ -215,7 +215,7 @@ function handleDownload() {
   border: 1px solid var(--border-color-lighter, #e4e7ed);
   border-radius: 6px;
   overflow: hidden;
-  background: #fafafa;
+  background: var(--apf-bg-gray-light);
   aspect-ratio: 16 / 10;
 }
 
@@ -311,7 +311,7 @@ function handleDownload() {
   cursor: pointer;
   border: 1px solid var(--color-success, #67c23a);
   background: var(--color-success, #67c23a);
-  color: #fff;
+  color: var(--apf-text-inverse);
   transition: all 0.2s;
 }
 

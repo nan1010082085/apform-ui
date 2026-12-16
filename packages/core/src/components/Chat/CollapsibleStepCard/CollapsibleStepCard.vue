@@ -128,17 +128,17 @@ function toggle(): void {
 
 .is-error .apf-step-card__icon {
   color: var(--apf-color-danger, #ff5252);
-  background: rgba(255, 82, 82, 0.1);
+  background: var(--apf-color-danger-bg);
 }
 
 .is-running .apf-step-card__icon {
   color: var(--apf-color-warning, #f09700);
-  background: rgba(255, 191, 0, 0.12);
+  background: var(--apf-color-warning-bg);
 }
 
 .is-success .apf-step-card__icon {
   color: var(--apf-color-success, #26a036);
-  background: rgba(38, 160, 54, 0.1);
+  background: var(--apf-color-success-bg);
 }
 
 .apf-step-card__titles {

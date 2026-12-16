@@ -20,5 +20,6 @@ export const MetricChartDoc: ComponentDoc = {
     { name: 'loading', type: 'boolean', default: 'false', description: '加载中' },
     { name: 'yAxisMin', type: 'number', description: 'Y 轴最小' },
     { name: 'yAxisMax', type: 'number', description: 'Y 轴最大' },
+    { name: 'palette', type: 'Partial<ChartPalette>', description: '显式色板；缺省读取 --apf-* 并回落 CHART_COLORS' },
   ],
 }

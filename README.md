@@ -31,13 +31,14 @@ import '@apform-ui/core/style.css'
 import '@apform-ui/core/styles/element-override.css'
 ```
 
-差异点：① Design Token 盖 EP 默认皮 ② `core` / `chat` / `bpmn` 三入口 ③ 场景指南教整页拼法。
+差异点：① Design Token 盖 EP 默认皮 ② `core` / `chat` / `bpmn` / `chart` 四入口 ③ 场景指南教整页拼法。
 
 ## 包
 
 | 包 | 说明 |
 |----|------|
-| `@apform-ui/core` | 主库（唯一常发布 npm 包） |
+| `@apform-ui/core` | 主库（组件 / tokens / chart / chat / bpmn） |
+| `@apform-ui/themes` | 主题契约、派生 CSS、暗色/示例预设、切换插件与图表色板 |
 | playground | 文档站（不发 npm） |
 
 ## 开发

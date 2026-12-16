@@ -157,7 +157,7 @@ const empty = computed(() => !props.loading && !props.error && !props.items.leng
   border-color: var(--color-primary, #0060a2);
   background: var(--color-primary-bg-light, #eef5ff);
   color: var(--color-primary, #0060a2);
-  box-shadow: 0 0 0 2px rgba(0, 96, 162, 0.08);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--apf-color-primary) 8%, transparent);
 }
 
 .apf-assistant-picker__main {

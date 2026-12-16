@@ -1,5 +1,5 @@
 /**
- * 示例块 — 对齐 Element Plus / Arco：标题说明 + 白底预览 + 底栏源码
+ * 示例块 — 对齐 Element Plus / Arco：标题说明 + 主题预览 + 底栏源码
  */
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
@@ -96,14 +96,14 @@ async function copySource() {
   border: 1px solid var(--docs-border, #e4e7ed);
   border-radius: 8px;
   overflow: hidden;
-  background: #fff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+  background: var(--apf-bg-white);
+  box-shadow: var(--apf-shadow-sm);
 }
 
 .demo-preview {
   padding: 28px 24px;
   min-height: 64px;
-  background: #fff;
+  background: var(--apf-bg-white);
 }
 
 .demo-toolbar {
@@ -111,7 +111,7 @@ async function copySource() {
   align-items: stretch;
   justify-content: center;
   border-top: 1px solid var(--docs-border, #e4e7ed);
-  background: #fafbfc;
+  background: var(--apf-bg-surface);
 }
 
 .toolbar-sep {
@@ -134,12 +134,12 @@ async function copySource() {
 
 .toolbar-btn:hover {
   color: var(--docs-primary, #0060a2);
-  background: #f0f5fa;
+  background: var(--apf-color-primary-bg-light);
 }
 
 .demo-source {
   border-top: 1px solid var(--docs-border, #e4e7ed);
-  background: #f8f9fb;
+  background: var(--apf-bg-gray);
 }
 
 .demo-source pre {
@@ -149,34 +149,10 @@ async function copySource() {
   font-size: 13px;
   line-height: 1.65;
   font-family: var(--docs-mono, monospace);
-  color: #303133;
+  color: var(--apf-text-primary);
 }
 
 .demo-source code {
   white-space: pre;
-}
-
-:global(.docs.dark) .demo-card {
-  background: #1d1e1f;
-  border-color: #4c4d4f;
-  box-shadow: none;
-}
-
-:global(.docs.dark) .demo-preview {
-  background: #1d1e1f;
-}
-
-:global(.docs.dark) .demo-toolbar {
-  background: #141414;
-  border-top-color: #4c4d4f;
-}
-
-:global(.docs.dark) .demo-source {
-  background: #0f1011;
-  border-top-color: #4c4d4f;
-}
-
-:global(.docs.dark) .demo-source pre {
-  color: #cfd3dc;
 }
 </style>

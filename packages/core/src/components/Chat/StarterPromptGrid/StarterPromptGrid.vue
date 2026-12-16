@@ -51,7 +51,7 @@ const emit = defineEmits<{
   border: 1px solid var(--apf-border-light, #ebedf3);
   border-radius: 10px;
   background: var(--apf-bg-surface, #fff);
-  color: var(--apf-text-primary-primary, #333);
+  color: var(--apf-text-primary, #333);
   text-align: left;
   cursor: pointer;
   font: inherit;

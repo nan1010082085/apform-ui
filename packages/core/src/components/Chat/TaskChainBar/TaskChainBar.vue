@@ -133,14 +133,14 @@ watch(
   gap: 4px;
   padding: 2px 8px;
   border-radius: var(--radius-sm, 6px);
-  background: var(--apf-bg-surface-muted, #f5f7fa);
+  background: var(--apf-bg-gray, #f5f7fa);
   white-space: nowrap;
   color: var(--apf-text-secondary, #666);
 }
 
 .apf-task-chain__step.is-current {
   background: var(--apf-color-primary-bg-light, #e8f4ff);
-  color: var(--apf-text-primary-primary, #333);
+  color: var(--apf-text-primary, #333);
   font-weight: var(--font-weight-semibold, 600);
 }
 

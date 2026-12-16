@@ -184,7 +184,7 @@ const footerText = computed(() => {
   background: var(--apf-bg-surface, #fff);
   border: 1px solid var(--apf-border-light, #ebedf3);
   border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--apf-shadow-md);
   z-index: 100;
   display: flex;
   flex-direction: column;
@@ -211,12 +211,12 @@ const footerText = computed(() => {
   outline: none;
   font-size: 13px;
   font-family: inherit;
-  color: var(--apf-text-primary-primary, #333);
+  color: var(--apf-text-primary, #333);
   background: transparent;
 }
 
 .apf-rag-panel__input::placeholder {
-  color: var(--apf-text-primary-disabled, #c0c4cc);
+  color: var(--apf-text-disabled, #c0c4cc);
 }
 
 .apf-rag-panel__spinner {
@@ -281,7 +281,7 @@ const footerText = computed(() => {
 
 .apf-rag-panel__chip-remove:hover {
   background: var(--apf-color-primary, #0060a2);
-  color: #fff;
+  color: var(--apf-text-inverse);
 }
 
 .apf-rag-panel__list {
@@ -307,7 +307,7 @@ const footerText = computed(() => {
 }
 
 .apf-rag-panel__item:hover {
-  background: var(--apf-bg-surface-muted, #f5f7fa);
+  background: var(--apf-bg-gray, #f5f7fa);
 }
 
 .apf-rag-panel__item.is-selected {
@@ -328,17 +328,17 @@ const footerText = computed(() => {
 }
 
 .apf-rag-panel__score.is-high {
-  background: #ecf9f0;
-  color: #00a854;
+  background: var(--apf-color-success-bg);
+  color: var(--apf-color-success);
 }
 
 .apf-rag-panel__score.is-medium {
-  background: #fdf6ec;
-  color: #e6a23c;
+  background: var(--apf-color-warning-bg);
+  color: var(--apf-color-warning);
 }
 
 .apf-rag-panel__score.is-low {
-  background: var(--apf-bg-surface-muted, #f5f7fa);
+  background: var(--apf-bg-gray, #f5f7fa);
   color: var(--apf-text-muted, #999);
 }
 
@@ -350,7 +350,7 @@ const footerText = computed(() => {
 .apf-rag-panel__name {
   font-size: 13px;
   font-weight: 500;
-  color: var(--apf-text-primary-primary, #333);
+  color: var(--apf-text-primary, #333);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -376,7 +376,7 @@ const footerText = computed(() => {
 .apf-rag-panel__tag {
   padding: 1px 6px;
   border-radius: 3px;
-  background: var(--apf-bg-surface-muted, #f5f7fa);
+  background: var(--apf-bg-gray, #f5f7fa);
   color: var(--apf-text-muted, #999);
   font-size: 10px;
 }
@@ -384,7 +384,7 @@ const footerText = computed(() => {
 .apf-rag-panel__empty {
   padding: 24px 16px;
   text-align: center;
-  color: var(--apf-text-primary-disabled, #c0c4cc);
+  color: var(--apf-text-disabled, #c0c4cc);
   font-size: 12px;
 }
 
@@ -416,7 +416,7 @@ const footerText = computed(() => {
 }
 
 .apf-rag-panel__close:hover {
-  background: var(--apf-bg-surface-muted, #f5f7fa);
+  background: var(--apf-bg-gray, #f5f7fa);
   color: var(--apf-color-primary, #0060a2);
 }
 </style>

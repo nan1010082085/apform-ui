@@ -149,7 +149,7 @@ function isStale(lastSeen?: string): boolean {
 
 /* 仅故障态微染，健康/告警不加底色，避免「每卡一条彩边」 */
 .apf-service-grid__item--error {
-  background: color-mix(in srgb, var(--color-danger-bg, #fef0f0) 70%, #fff);
+  background: color-mix(in srgb, var(--color-danger-bg, #fef0f0) 70%, var(--apf-bg-white));
   border-color: color-mix(in srgb, var(--color-danger, #f56c6c) 35%, var(--border-color-light, #e3e8ef));
 }
 

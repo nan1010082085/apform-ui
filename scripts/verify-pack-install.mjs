@@ -93,6 +93,8 @@ try {
     { id: 'chat.types', file: join(pkgRoot, 'dist/chat.d.ts') },
     { id: 'bpmn', file: join(pkgRoot, 'dist/bpmn.js') },
     { id: 'bpmn.types', file: join(pkgRoot, 'dist/bpmn.d.ts') },
+    { id: 'chart', file: join(pkgRoot, 'dist/chart.js') },
+    { id: 'chart.types', file: join(pkgRoot, 'dist/chart.d.ts') },
     { id: 'vite', file: join(pkgRoot, 'vite/optionalPeersPlugin.mjs') },
     { id: 'vite.types', file: join(pkgRoot, 'vite/optionalPeersPlugin.d.mts') },
     { id: 'style', file: join(pkgRoot, 'dist/apform-ui.css') },
@@ -106,7 +108,7 @@ try {
   if (!pkgJson.sideEffects) {
     throw new Error('package.json 缺少 sideEffects')
   }
-  for (const sub of ['.', './chat', './bpmn', './vite', './style.css', './package.json']) {
+  for (const sub of ['.', './chat', './bpmn', './chart', './vite', './style.css', './package.json']) {
     if (!pkgJson.exports?.[sub]) {
       throw new Error(`exports 缺少入口: ${sub}`)
     }
@@ -120,12 +122,12 @@ try {
 
   // 主包 ESM 依赖可选 peer，裸 Node 无 Vite 插件时无法完整加载；
   // 用读文件 + export 声明校验产物完整性。
-  for (const entry of ['dist/apform-ui.js', 'dist/chat.js', 'dist/bpmn.js']) {
+  for (const entry of ['dist/apform-ui.js', 'dist/chat.js', 'dist/bpmn.js', 'dist/chart.js']) {
     const body = readFileSync(join(pkgRoot, entry), 'utf8')
     if (body.length < 100) throw new Error(`${entry} 产物异常过短`)
   }
 
-  console.log('✅ npm pack 解包实测通过（core / chat / bpmn / vite + LICENSE + types）')
+  console.log('✅ npm pack 解包实测通过（core / chat / bpmn / chart / vite + LICENSE + types）')
 } finally {
   rmSync(packDir, { recursive: true, force: true })
   rmSync(consumerDir, { recursive: true, force: true })
