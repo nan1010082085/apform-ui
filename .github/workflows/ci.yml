@@ -5,6 +5,8 @@ on:
     paths:
       - 'packages/**'
       - 'playground/**'
+      - 'examples/**'
+      - 'docs/guide/**'
       - 'scripts/**'
       - 'package.json'
       - 'pnpm-lock.yaml'
@@ -14,6 +16,8 @@ on:
     paths:
       - 'packages/**'
       - 'playground/**'
+      - 'examples/**'
+      - 'docs/guide/**'
       - 'scripts/**'
       - 'package.json'
       - 'pnpm-lock.yaml'
@@ -74,6 +78,9 @@ jobs:
 
       - name: Docs build
         run: pnpm docs:build
+
+      - name: Packed consumer matrix
+        run: pnpm verify:pack
 
       # xlsx（optional peer）与部分传递依赖暂无可用补丁；Dependabot 跟进，不阻断门禁
       - name: Audit (report)

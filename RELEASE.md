@@ -73,7 +73,7 @@ pnpm docs:verify   # 仅校验线上版本
 
 - 线上：https://pyflow.icu/schema-platform/apform-ui/
 - 顶栏版本 = 构建时的 `SCHEMA_UI_VERSION`（= core `package.json`）
-- GitHub Actions `deploy-docs.yml` → GitHub Pages（**不是** pyflow 主站）；pyflow 以本仓库 `deploy-to-pyflow.sh` 为准
+- `deploy-docs.yml` 构建 GitHub Pages 文档。仓库已配置 Actions 来源的 Pages 时，工作流同步该站点。pyflow 随 `pnpm release` 部署，文档恢复使用 `pnpm docs:deploy`。
 
 ## Tag（可选）
 
