@@ -15,8 +15,7 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
+  pages: read
 
 concurrency:
   group: pages
@@ -26,7 +25,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     outputs:
-      version: ${{ steps.ver.outputs.version }}
+      pages_enabled: ${{ steps.pages.outputs.enabled }}
     steps:
       - uses: actions/checkout@v4
 
@@ -46,9 +45,20 @@ jobs:
       - name: Check version sync
         run: pnpm check:version
 
-      - name: Read version
-        id: ver
-        run: echo "version=$(node -p "require('./packages/core/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Check GitHub Pages configuration
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          if build_type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.build_type' 2>&1); then
+            if [[ "$build_type" == workflow ]]; then
+              echo 'enabled=true' >> "$GITHUB_OUTPUT"
+            fi
+          elif [[ "$build_type" != *'(HTTP 404)'* ]]; then
+            printf '%s\n' "$build_type" >&2
+            exit 1
+          fi
 
       - name: Build core
         run: pnpm build:core
@@ -57,17 +67,16 @@ jobs:
         run: pnpm docs:build
 
       - name: Upload GitHub Pages artifact
+        if: steps.pages.outputs.enabled == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: playground/dist
 
-      - name: Upload pyflow rsync artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: apform-docs-dist
-          path: playground/dist
-
   deploy-github-pages:
+    if: needs.build.outputs.pages_enabled == 'true'
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -77,39 +86,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-
-  # pyflow 主文档站。需 Secrets：APFORM_DOCS_SSH_KEY（必填才跑）；APFORM_DOCS_SERVER 可选
-  deploy-pyflow:
-    runs-on: ubuntu-latest
-    needs: build
-    if: ${{ secrets.APFORM_DOCS_SSH_KEY != '' }}
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/download-artifact@v4
-        with:
-          name: apform-docs-dist
-          path: playground/dist
-
-      - name: Install SSH key
-        run: |
-          mkdir -p ~/.ssh
-          printf '%s\n' "${{ secrets.APFORM_DOCS_SSH_KEY }}" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -H pyflow.icu >> ~/.ssh/known_hosts 2>/dev/null || true
-
-      - name: Rsync to pyflow
-        env:
-          SERVER: ${{ secrets.APFORM_DOCS_SERVER }}
-        run: |
-          SERVER="${SERVER:-ubuntu@pyflow.icu}"
-          REMOTE_DIR="/home/ubuntu/schema-platform/apps/apform-ui"
-          ssh -o StrictHostKeyChecking=accept-new "$SERVER" "mkdir -p $REMOTE_DIR"
-          rsync -az --delete playground/dist/ "$SERVER:$REMOTE_DIR/"
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: Verify live docs
-        run: node scripts/verify-live-docs.mjs --expect "${{ needs.build.outputs.version }}"
