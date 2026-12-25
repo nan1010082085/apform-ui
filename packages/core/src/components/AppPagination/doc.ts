@@ -8,8 +8,13 @@ export const AppPaginationDoc: ComponentDoc = {
   name: 'AppPagination',
   titleZh: '分页',
   description:
-    '全站统一分页器。固定 layout（共 N 条 / 每页条数 / 上一页 / 页码 / 下一页）与背景色；total 为 0 时不渲染。',
+    '默认显示总数、每页条数、页码和翻页按钮，可覆盖布局。总数为 0 时隐藏分页器。',
   props: [
+    { name: 'pageSizes', type: 'number[]', default: '[10, 20, 50]', description: '支持选择的每页条数' },
+    { name: 'layout', type: 'string', description: 'Element Plus 分页布局，按逗号分隔' },
+    { name: 'pagerCount', type: 'number', description: '可见页码数，使用 Element Plus 的合法奇数值' },
+    { name: 'teleported', type: 'boolean', description: '每页条数选择菜单是否传送到弹层' },
+    { name: 'resetOnSizeChange', type: 'boolean', default: 'false', description: '改变每页条数时通过 v-model 回到第一页' },
     {
       name: 'currentPage',
       type: 'number',

@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
+import { ElPopover } from 'element-plus'
 /**
  * AppUserPanel — 用户入口面板
  *
@@ -8,6 +11,8 @@
 import { computed } from 'vue'
 import { AppIcon } from '../AppIcon'
 import type { AppUserPanelUser } from './types'
+
+const apformText = useApformText()
 
 const props = withDefaults(
   defineProps<{
@@ -23,7 +28,6 @@ const props = withDefaults(
   {
     placement: 'bottom-end',
     block: false,
-    logoutLabel: '退出',
   },
 )
 
@@ -44,11 +48,11 @@ const detailRows = computed(() => {
   const u = props.user
   if (!u) return [] as Array<{ label: string; value: string }>
   const rows: Array<{ label: string; value: string }> = [
-    { label: '用户名', value: u.username },
+    { label: apformText('ui.username'), value: u.username },
   ]
-  if (u.email) rows.push({ label: '邮箱', value: u.email })
-  if (u.phone) rows.push({ label: '手机', value: u.phone })
-  if (u.tenantId) rows.push({ label: '租户', value: u.tenantId })
+  if (u.email) rows.push({ label: apformText('ui.email'), value: u.email })
+  if (u.phone) rows.push({ label: apformText('ui.phone'), value: u.phone })
+  if (u.tenantId) rows.push({ label: apformText('ui.tenant'), value: u.tenantId })
   return rows
 })
 </script>
@@ -97,7 +101,7 @@ const detailRows = computed(() => {
 
         <button type="button" class="apf-user-panel__logout" @click="emit('logout')">
           <AppIcon name="switch-button" :size="14" />
-          <span>{{ logoutLabel }}</span>
+          <span>{{ logoutLabel ?? apformText('ui.signOut') }}</span>
         </button>
       </div>
     </el-popover>

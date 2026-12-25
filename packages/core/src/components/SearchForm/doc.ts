@@ -10,6 +10,12 @@ export const SearchFormDoc: ComponentDoc = {
   description:
     '可折叠通用搜索表单。fields 为配置数组：{ key, label, type: input|select|date|daterange, options?, placeholder? }。',
   props: [
+    { name: 'appendTo', type: 'string | HTMLElement', description: '选择框和日期弹层的挂载目标' },
+    { name: 'teleported', type: 'boolean', description: '选择框和日期弹层是否传送' },
+    { name: 'searchText', type: 'string', description: '查询按钮文案' },
+    { name: 'resetText', type: 'string', description: '重置按钮文案' },
+    { name: 'expandText', type: 'string', description: '展开按钮文案' },
+    { name: 'collapseText', type: 'string', description: '收起按钮文案' },
     { name: 'fields', type: 'SearchFieldConfig[]', required: true, description: '字段配置' },
     { name: 'modelValue', type: 'Record<string, unknown>', default: '{}', description: '受控值' },
     { name: 'collapsible', type: 'boolean', default: 'true', description: '是否可折叠' },

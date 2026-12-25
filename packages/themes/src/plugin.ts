@@ -21,6 +21,8 @@ export interface ThemePluginOptions {
   attribute?: string
   followSystem?: boolean
   target?: HTMLElement
+  /** Restore an application-owned target's original theme on unmount. */
+  restoreOnUnmount?: boolean
 }
 
 export interface ThemeApi {
@@ -155,9 +157,15 @@ function createThemeRuntime(opts: ThemePluginOptions): ThemeRuntime {
   }
 
   let started = false
+  let previousAttribute: string | null = null
+  let previouslyDark = false
   const start = (): void => {
     if (started) return
     started = true
+    if (target && opts.restoreOnUnmount) {
+      previousAttribute = target.getAttribute(attribute)
+      previouslyDark = target.classList.contains('dark')
+    }
     applyDom(theme.value)
     mediaQuery?.addEventListener?.('change', onSystemChange)
   }
@@ -166,6 +174,11 @@ function createThemeRuntime(opts: ThemePluginOptions): ThemeRuntime {
     if (!started) return
     started = false
     mediaQuery?.removeEventListener?.('change', onSystemChange)
+    if (target && opts.restoreOnUnmount && target.getAttribute(attribute) === theme.value) {
+      if (previousAttribute === null) target.removeAttribute(attribute)
+      else target.setAttribute(attribute, previousAttribute)
+      target.classList.toggle('dark', previouslyDark)
+    }
   }
 
   return {

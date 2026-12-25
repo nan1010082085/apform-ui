@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
+import { ElPopover, ElTooltip } from 'element-plus'
 /**
  * HintText — 问号提示
  *
@@ -6,6 +9,8 @@
  * - 默认 slot：Popover 富内容
  */
 import { AppIcon } from '../AppIcon'
+
+const apformText = useApformText()
 
 withDefaults(
   defineProps<{
@@ -38,7 +43,7 @@ withDefaults(
     :popper-style="{ maxWidth: '320px' }"
   >
     <template #reference>
-      <span class="apf-hint-trigger" aria-label="提示">
+      <span class="apf-hint-trigger" :aria-label="apformText('ui.hint')">
         <AppIcon name="question-filled" :size="14" />
       </span>
     </template>

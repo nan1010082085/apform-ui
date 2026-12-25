@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
+const apformText = useApformText()
+
 /**
  * LoadingDots — 三点跳动加载指示
  */
@@ -9,7 +13,7 @@ defineProps<{
 </script>
 
 <template>
-  <span class="apf-loading-dots" aria-label="加载中" role="status">
+  <span class="apf-loading-dots" :aria-label="apformText('ui.loading')" role="status">
     <span
       v-for="i in 3"
       :key="i"

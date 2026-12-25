@@ -1,9 +1,13 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
 /**
  * TaskChainBar — 多代理任务链进度条（纯 UI）
  */
 import { nextTick, ref, watch } from 'vue'
 import type { TaskChainStepItem, TaskChainStepStatus } from './types'
+
+const apformText = useApformText()
 
 const props = withDefaults(
   defineProps<{
@@ -12,7 +16,7 @@ const props = withDefaults(
     /** 左侧标签文案 */
     label?: string
   }>(),
-  { label: '任务链' },
+  { },
 )
 
 const scrollbarRef = ref<HTMLElement>()
@@ -63,7 +67,7 @@ watch(
 
 <template>
   <div class="apf-task-chain">
-    <div class="apf-task-chain__label">{{ label }}</div>
+    <div class="apf-task-chain__label">{{ label ?? apformText('ui.taskChain') }}</div>
     <div ref="scrollbarRef" class="apf-task-chain__scroll">
       <div class="apf-task-chain__steps">
         <template v-for="(step, idx) in steps" :key="idx">

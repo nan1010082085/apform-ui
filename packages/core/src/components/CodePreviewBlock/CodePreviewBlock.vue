@@ -1,9 +1,13 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
 /**
  * CodePreviewBlock — 代码 / 日志预览块（非 JSON 墙）
  */
 import { computed } from 'vue'
 import { useClipboard } from '../../composables/useClipboard'
+
+const apformText = useApformText()
 
 const props = withDefaults(
   defineProps<{
@@ -13,7 +17,6 @@ const props = withDefaults(
     maxHeight?: string
   }>(),
   {
-    title: '代码输出',
     language: 'text',
     maxHeight: '280px',
   },
@@ -35,10 +38,10 @@ async function onCopy(): Promise<void> {
   <div class="apf-code-preview-block">
     <div class="apf-code-preview-block__head">
       <div class="apf-code-preview-block__titles">
-        <span class="apf-code-preview-block__title">{{ title }}</span>
+        <span class="apf-code-preview-block__title">{{ title ?? apformText('ui.codeOutput') }}</span>
         <span class="apf-code-preview-block__lang">{{ langLabel }}</span>
       </div>
-      <button type="button" class="apf-code-preview-block__copy" @click="onCopy">复制</button>
+      <button type="button" class="apf-code-preview-block__copy" @click="onCopy">{{ apformText('ui.copy') }}</button>
     </div>
     <pre class="apf-code-preview-block__body" :style="{ maxHeight }" :data-lang="langLabel">{{ text }}</pre>
   </div>

@@ -14,7 +14,7 @@ export const TableRowActionsDoc: ComponentDoc = {
       name: 'actions',
       type: 'TableRowAction[]',
       required: true,
-      description: '操作项（含 key / label / onClick；下拉项可带 icon）',
+      description: '操作项可配置回调、链接、打开目标、禁用和隐藏状态。下拉项支持图标',
     },
     {
       name: 'collapseAt',
@@ -28,5 +28,9 @@ export const TableRowActionsDoc: ComponentDoc = {
       default: '2',
       description: '折叠时直接展示的按钮数',
     },
+    { name: 'moreText', type: 'string', description: '覆盖更多菜单按钮的实例文案' },
+    { name: 'appendTo', type: 'string | HTMLElement', description: '指定更多菜单的挂载目标' },
+    { name: 'teleported', type: 'boolean', description: '更多菜单是否传送到弹层' },
   ],
+  slots: [{ name: 'action', description: '自定义操作内容，可读取 action 和 overflow' }],
 }

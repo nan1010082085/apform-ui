@@ -1,10 +1,15 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
+import { ElButton, ElInput } from 'element-plus'
 /**
  * ArrayListEditor — 简易数组编辑（字符串行，或 label+value 对象行）
  */
 import { computed } from 'vue'
 import { AppIcon } from '../../AppIcon'
 import { PROPERTY_CONTROL_SIZE } from '../types'
+
+const fieldText = useApformText()
 
 export type ArrayListMode = 'string' | 'label-value'
 
@@ -106,13 +111,13 @@ function updateObject(index: number, key: 'label' | 'value', text: string) {
         <el-input
           :model-value="row.label"
           :size="PROPERTY_CONTROL_SIZE"
-          placeholder="标签"
+          :placeholder="fieldText('ui.label')"
           @update:model-value="(v: string) => updateObject(i, 'label', v)"
         />
         <el-input
           :model-value="row.value"
           :size="PROPERTY_CONTROL_SIZE"
-          placeholder="值"
+          :placeholder="fieldText('ui.value')"
           @update:model-value="(v: string) => updateObject(i, 'value', v)"
         />
         <el-button
@@ -134,7 +139,7 @@ function updateObject(index: number, key: 'label' | 'value', text: string) {
         <el-input
           :model-value="text"
           :size="PROPERTY_CONTROL_SIZE"
-          placeholder="内容"
+          :placeholder="fieldText('ui.content')"
           @update:model-value="(v: string) => updateString(i, v)"
         />
         <el-button
@@ -155,7 +160,7 @@ function updateObject(index: number, key: 'label' | 'value', text: string) {
       @click="addRow"
     >
       <AppIcon name="plus" :size="14" />
-      添加
+      {{ fieldText('ui.add') }}
     </el-button>
   </div>
 </template>

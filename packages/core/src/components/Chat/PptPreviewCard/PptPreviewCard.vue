@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
 /**
  * PptPreviewCard — PPT 生成预览卡片
  *
@@ -7,6 +9,8 @@
 import { computed } from 'vue'
 import { AppIcon } from '../../AppIcon'
 import type { PptSlide, PptMetadata } from './types'
+
+const apformText = useApformText()
 
 const props = defineProps<{
   /** 幻灯片列表 */
@@ -28,16 +32,16 @@ const emit = defineEmits<{
 const previewSlides = computed(() => (props.slides ?? []).slice(0, 4))
 
 const templateLabels: Record<string, string> = {
-  business: '商务',
-  tech: '科技',
-  education: '教育',
-  creative: '创意',
+  business: 'ui.business',
+  tech: 'ui.technology',
+  education: 'ui.education',
+  creative: 'ui.creative',
 }
 
 const styleLabels: Record<string, string> = {
-  professional: '专业',
-  casual: '休闲',
-  academic: '学术',
+  professional: 'ui.professional',
+  casual: 'ui.casual',
+  academic: 'ui.academic',
 }
 
 const typeIcons: Record<string, string> = {
@@ -68,17 +72,17 @@ function handleDownload() {
     <div :class="$style.header">
       <div :class="$style.titleRow">
         <AppIcon name="data-board" :size="16" :style="{ color: '#67C23A' }" />
-        <span :class="$style.title">{{ metadata?.title ?? 'AI PPT 生成' }}</span>
+        <span :class="$style.title">{{ metadata?.title ?? apformText('ui.pptGeneration') }}</span>
       </div>
       <div v-if="metadata" :class="$style.metaBadges">
-        <span :class="$style.badge">{{ templateLabels[metadata.template] ?? metadata.template }}</span>
-        <span :class="$style.badge">{{ metadata.totalSlides }} 页</span>
+        <span :class="$style.badge">{{ templateLabels[metadata.template] ? apformText(templateLabels[metadata.template]) : metadata.template }}</span>
+        <span :class="$style.badge">{{ apformText('ui.pagesCount', { n: metadata.totalSlides }) }}</span>
       </div>
     </div>
 
     <div v-if="loading" :class="$style.loadingState">
       <div :class="$style.spinner" />
-      <span>正在生成 PPT...</span>
+      <span>{{ apformText('ui.generatingPpt') }}</span>
     </div>
 
     <div v-else-if="error" :class="$style.errorState">
@@ -102,34 +106,34 @@ function handleDownload() {
               {{ point }}
             </div>
             <div v-if="slide.content.length > 3" :class="$style.slideMore">
-              +{{ slide.content.length - 3 }} 更多
+              +{{ slide.content.length - 3 }} {{ apformText('ui.more') }}
             </div>
           </div>
-          <div v-else :class="$style.slideEmpty">暂无内容</div>
+          <div v-else :class="$style.slideEmpty">{{ apformText('ui.emptyContent') }}</div>
         </div>
         <div :class="$style.slideIndex">{{ slide.index }}</div>
       </div>
 
       <div v-if="(slides?.length ?? 0) > 4" :class="$style.moreSlides">
-        <span>+{{ (slides?.length ?? 0) - 4 }} 页</span>
+        <span>+{{ apformText('ui.pagesCount', { n: (slides?.length ?? 0) - 4 }) }}</span>
       </div>
     </div>
 
     <div v-if="metadata" :class="$style.meta">
       <span v-if="metadata.style">
         <AppIcon name="brush" :size="12" />
-        {{ styleLabels[metadata.style] ?? metadata.style }}
+        {{ styleLabels[metadata.style] ? apformText(styleLabels[metadata.style]) : metadata.style }}
       </span>
       <span>
         <AppIcon name="document" :size="12" />
-        {{ metadata.totalSlides }} 页
+        {{ apformText('ui.pagesCount', { n: metadata.totalSlides }) }}
       </span>
     </div>
 
     <div v-if="!loading && slides?.length" :class="$style.actions">
       <button :class="$style.downloadBtn" @click="handleDownload">
         <AppIcon name="download" :size="14" />
-        下载 PPT
+        {{ apformText('ui.downloadPpt') }}
       </button>
     </div>
   </div>

@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
+import { ElButton, ElCheckbox, ElCheckboxGroup, ElDatePicker, ElForm, ElFormItem, ElInput, ElInputNumber, ElOption, ElRadio, ElRadioGroup, ElSelect, ElSwitch, ElTimePicker } from 'element-plus'
 /**
  * SchemaFormPreview — Schema 表单完整预览卡
  *
@@ -7,6 +10,8 @@
 import { computed } from 'vue'
 import { AppIcon } from '../../AppIcon'
 import type { SchemaFormPreviewField } from './types'
+
+const apformText = useApformText()
 
 const props = withDefaults(
   defineProps<{
@@ -26,11 +31,9 @@ const props = withDefaults(
     showPrimaryAction?: boolean
   }>(),
   {
-    title: '生成的表单',
     compact: false,
     labelWidth: '100px',
     labelPosition: 'right',
-    primaryActionLabel: '确认发布',
   },
 )
 
@@ -42,6 +45,16 @@ const emit = defineEmits<{
 const showAction = computed(() =>
   props.showPrimaryAction !== undefined ? props.showPrimaryAction : !props.compact,
 )
+
+function optionValue(value: unknown): string | number | boolean {
+  return typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean'
+    ? value
+    : String(value)
+}
+
+function selectableValue(value: unknown): string | number | boolean | object {
+  return value && typeof value === 'object' ? value : optionValue(value)
+}
 </script>
 
 <template>
@@ -51,13 +64,13 @@ const showAction = computed(() =>
         <div :class="$style.headerIcon">
           <AppIcon name="grid" :size="14" />
         </div>
-        <span :class="$style.title">{{ title }}</span>
+        <span :class="$style.title">{{ title ?? apformText('ui.generatedForm') }}</span>
       </div>
       <div :class="$style.headerRight">
-        <span :class="$style.badge">{{ fields.length }} 个字段</span>
+        <span :class="$style.badge">{{ apformText('ui.fieldsCount', { n: fields.length }) }}</span>
         <span :class="$style.viewHint">
           <AppIcon name="view" :size="12" />
-          预览
+          {{ apformText('ui.preview') }}
         </span>
       </div>
     </div>
@@ -112,7 +125,7 @@ const showAction = computed(() =>
                 v-for="opt in field.options ?? []"
                 :key="String(opt.value)"
                 :label="opt.label"
-                :value="opt.value"
+                :value="selectableValue(opt.value)"
               />
             </el-select>
           </el-form-item>
@@ -127,7 +140,7 @@ const showAction = computed(() =>
                 v-for="opt in field.options ?? []"
                 :key="String(opt.value)"
                 :label="opt.label"
-                :value="opt.value"
+                :value="selectableValue(opt.value)"
               />
             </el-checkbox-group>
           </el-form-item>
@@ -141,7 +154,7 @@ const showAction = computed(() =>
               <el-radio
                 v-for="opt in field.options ?? []"
                 :key="String(opt.value)"
-                :value="opt.value"
+                :value="optionValue(opt.value)"
               >
                 {{ opt.label }}
               </el-radio>
@@ -188,7 +201,7 @@ const showAction = computed(() =>
               :type="(field.buttonType as any) ?? 'default'"
               :disabled="compact"
             >
-              {{ field.buttonText ?? field.label ?? '按钮' }}
+              {{ field.buttonText ?? field.label ?? apformText('ui.button') }}
             </el-button>
           </el-form-item>
 
@@ -217,7 +230,7 @@ const showAction = computed(() =>
     <div v-if="showAction" :class="$style.actions">
       <el-button :class="$style.btnPrimary" type="primary" @click.stop="emit('primary-action')">
         <AppIcon name="check" :size="12" />
-        {{ primaryActionLabel }}
+        {{ primaryActionLabel ?? apformText('ui.confirmPublish') }}
       </el-button>
     </div>
   </div>

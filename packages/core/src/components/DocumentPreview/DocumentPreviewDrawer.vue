@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
+import { useApformScope, useApformScrollLock } from '../../scope/context'
+import { ElDrawer } from 'element-plus'
 /**
  * DocumentPreviewDrawer — 文档预览抽屉（纯展示，无 API）
  *
@@ -7,7 +11,10 @@
 import DocumentPreviewPanel from './DocumentPreviewPanel.vue'
 import type { DocumentPreviewChunk } from './types'
 
-withDefaults(
+const apformText = useApformText()
+const apformScope = useApformScope()
+
+const props = withDefaults(
   defineProps<{
     /** 是否打开 */
     modelValue: boolean
@@ -50,6 +57,8 @@ withDefaults(
   },
 )
 
+useApformScrollLock(() => props.modelValue)
+
 const emit = defineEmits<{
   'update:modelValue': [value: boolean]
   download: []
@@ -66,9 +75,11 @@ function close() {
 <template>
   <el-drawer
     :model-value="modelValue"
-    :title="filename || '文档预览'"
+    :title="filename || apformText('ui.documentPreview')"
     :size="sizeDrawer"
     append-to-body
+    :append-to="apformScope?.overlayTarget.value ?? undefined"
+    :lock-scroll="!apformScope"
     @update:model-value="emit('update:modelValue', $event)"
     @close="close"
   >

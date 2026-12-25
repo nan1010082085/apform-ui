@@ -1,11 +1,18 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
+import { useApformScope, useApformScrollLock } from '../../../scope/context'
+import { ElDrawer } from 'element-plus'
 /**
  * ProcessingDrawer — 处理详情抽屉（纯展示 + slot）
  */
 import type { RunStatusView } from '../../../types'
 import { RunStatusBar } from '../RunStatusBar'
 
-defineProps<{
+const apformText = useApformText()
+const apformScope = useApformScope()
+
+const props = defineProps<{
   /** 是否打开 */
   modelValue: boolean
   /** 运行状态 */
@@ -18,6 +25,8 @@ defineProps<{
   sending?: boolean
 }>()
 
+useApformScrollLock(() => props.modelValue)
+
 const emit = defineEmits<{
   'update:modelValue': [boolean]
   cancel: []
@@ -27,9 +36,11 @@ const emit = defineEmits<{
 <template>
   <el-drawer
     :model-value="modelValue"
-    :title="title || '处理详情'"
+    :title="title || apformText('ui.processingDetails')"
     size="380px"
     append-to-body
+    :append-to="apformScope?.overlayTarget.value ?? undefined"
+    :lock-scroll="!apformScope"
     @update:model-value="emit('update:modelValue', $event)"
   >
     <p v-if="subtitle" class="apf-processing-drawer__subtitle">{{ subtitle }}</p>

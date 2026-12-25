@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
 /**
  * SliderCaptcha — 拼图滑块验证码（纯 UI）
  *
@@ -7,6 +9,8 @@
 import { computed, onMounted, ref } from 'vue'
 import { AppIcon } from '../AppIcon'
 import type { CaptchaPayload, SliderCaptchaValue } from './types'
+
+const apformText = useApformText()
 
 export type { CaptchaPayload, SliderCaptchaValue }
 
@@ -67,7 +71,7 @@ async function refresh(): Promise<void> {
     captcha.value = data
     emitValue({ captchaId: data.captchaId, captchaX: 0, verified: false })
   } catch (e: unknown) {
-    loadError.value = e instanceof Error ? e.message : '验证码加载失败'
+    loadError.value = e instanceof Error ? e.message : apformText('ui.captchaFailed')
   } finally {
     loading.value = false
   }
@@ -134,10 +138,10 @@ defineExpose({
 <template>
   <div class="apf-slider-captcha" :class="{ 'apf-slider-captcha--shake': shake }">
     <div class="apf-slider-captcha__panel">
-      <div v-if="loading" class="apf-slider-captcha__placeholder">加载验证码…</div>
+      <div v-if="loading" class="apf-slider-captcha__placeholder">{{ apformText('ui.loadingCaptcha') }}</div>
       <div v-else-if="loadError" class="apf-slider-captcha__placeholder">
         <span>{{ loadError }}</span>
-        <button type="button" class="apf-slider-captcha__link" @click="refresh">重试</button>
+        <button type="button" class="apf-slider-captcha__link" @click="refresh">{{ apformText('ui.retry') }}</button>
       </div>
       <div
         v-else-if="captcha"
@@ -155,8 +159,8 @@ defineExpose({
         <button
           type="button"
           class="apf-slider-captcha__refresh"
-          title="刷新验证码"
-          aria-label="刷新验证码"
+          :title="apformText('ui.refreshCaptcha')"
+          :aria-label="apformText('ui.refreshCaptcha')"
           @click="refresh"
         >
           <AppIcon name="refresh-right" :size="14" />
@@ -175,8 +179,8 @@ defineExpose({
         class="apf-slider-captcha__fill"
         :style="{ width: `${offsetX + SLIDER_SIZE / 2}px` }"
       />
-      <span v-if="!verified && offsetX < 8" class="apf-slider-captcha__hint">向右拖动滑块完成验证</span>
-      <span v-else-if="verified" class="apf-slider-captcha__ok">已完成，提交时校验</span>
+      <span v-if="!verified && offsetX < 8" class="apf-slider-captcha__hint">{{ apformText('ui.slideCaptcha') }}</span>
+      <span v-else-if="verified" class="apf-slider-captcha__ok">{{ apformText('ui.completeSubmit') }}</span>
       <div
         class="apf-slider-captcha__knob"
         :class="{ 'apf-slider-captcha__knob--ok': verified }"

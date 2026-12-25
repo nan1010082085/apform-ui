@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
+import { ElButton, ElProgress, ElTag } from 'element-plus'
 /**
  * SubWorkflowStatusCard — 子工作流执行状态卡
  *
@@ -6,6 +9,8 @@
  */
 import { ref, computed } from 'vue'
 import { AppIcon } from '../../AppIcon'
+
+const apformText = useApformText()
 
 const props = defineProps<{
   /** 子工作流名称 */
@@ -104,7 +109,7 @@ const progressPercent = computed(() => {
         />
       </div>
       <div :class="$style.info">
-        <span :class="$style.name">子工作流：{{ workflowName }}</span>
+        <span :class="$style.name">{{ apformText('ui.subworkflowLabel') }}{{ workflowName }}</span>
         <span :class="$style.meta">
           <el-tag size="small" :type="statusType">{{ statusLabel }}</el-tag>
           <span v-if="durationLabel" :class="$style.duration">{{ durationLabel }}</span>
@@ -116,7 +121,7 @@ const progressPercent = computed(() => {
     <div v-if="expanded" :class="$style.detail">
       <div v-if="nodeTotal > 0" :class="$style.progress">
         <div :class="$style.progressLabel">
-          节点进度：{{ nodeDone }} / {{ nodeTotal }}
+          {{ apformText('ui.workflowProgress') }}{{ nodeDone }} / {{ nodeTotal }}
         </div>
         <el-progress
           :percentage="progressPercent"
@@ -133,7 +138,7 @@ const progressPercent = computed(() => {
       <div :class="$style.actions">
         <el-button size="small" @click="emit('detail')">
           <AppIcon name="view" :size="14" style="margin-right: 4px" />
-          查看详情
+          {{ apformText('ui.viewDetails') }}
         </el-button>
         <el-button
           v-if="status === 'error'"
@@ -143,7 +148,7 @@ const progressPercent = computed(() => {
           @click="emit('retry')"
         >
           <AppIcon name="refresh" :size="14" style="margin-right: 4px" />
-          重试
+          {{ apformText('ui.retry') }}
         </el-button>
       </div>
     </div>

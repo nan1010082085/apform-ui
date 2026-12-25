@@ -163,6 +163,25 @@ describe('createThemePlugin / useTheme', () => {
     expect(media.removeEventListener.mock.calls[0][1]).toBe(registered)
   })
 
+  it('restores one application target independently on unmount', () => {
+    const first = document.createElement('section')
+    const second = document.createElement('section')
+    first.setAttribute('data-theme', 'original')
+    const options = { followSystem: false, storageKey: false as const, restoreOnUnmount: true }
+    const a = mountThemeApp({ ...options, target: first, defaultTheme: 'dark' })
+    const b = mountThemeApp({ ...options, target: second, defaultTheme: 'light' })
+    expect(first.classList.contains('dark')).toBe(true)
+    a.app.unmount()
+    expect(first.getAttribute('data-theme')).toBe('original')
+    expect(first.classList.contains('dark')).toBe(false)
+    expect(second.getAttribute('data-theme')).toBe('light')
+    expect(document.documentElement.hasAttribute('data-theme')).toBe(false)
+    b.app.unmount()
+    expect(second.hasAttribute('data-theme')).toBe(false)
+    a.mountPoint.remove()
+    b.mountPoint.remove()
+  })
+
   it('supports custom presets, invalid ids, and missing plugin errors', () => {
     const { app, mountPoint, api } = mountThemeApp({
       presets: [

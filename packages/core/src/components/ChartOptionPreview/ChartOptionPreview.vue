@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
 /**
  * ChartOptionPreview — 任意 ECharts option 预览（optional peer）
  */
@@ -9,6 +11,8 @@ import {
   type EchartsInstance,
   type EchartsModule,
 } from '../../utils/optionalPeers'
+
+const apformText = useApformText()
 
 const props = withDefaults(
   defineProps<{
@@ -79,7 +83,7 @@ onUnmounted(() => {
 
 <template>
   <div class="apf-chart-option-preview">
-    <div v-if="chartType" class="apf-chart-option-preview__meta">类型：{{ chartType }}</div>
+    <div v-if="chartType" class="apf-chart-option-preview__meta">{{ apformText('ui.typeLabel') }}{{ chartType }}</div>
     <div
       v-show="!missing"
       ref="chartEl"
@@ -88,8 +92,8 @@ onUnmounted(() => {
     />
     <EmptyState
       v-if="missing"
-      title="未加载 ECharts"
-      :description="errorMsg || '请在宿主安装 peer 依赖 echarts'"
+      :title="apformText('ui.echartsMissing')"
+      :description="errorMsg || apformText('ui.echartsHost')"
     />
   </div>
 </template>

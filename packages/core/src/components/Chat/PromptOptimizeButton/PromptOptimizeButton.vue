@@ -1,8 +1,12 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
 /**
  * PromptOptimizeButton — 提示词优化按钮（纯 UI，不发起网络请求）
  */
 import type { ControlShape } from './types'
+
+const apformText = useApformText()
 
 withDefaults(
   defineProps<{
@@ -21,7 +25,6 @@ withDefaults(
   {
     disabled: false,
     loading: false,
-    tooltip: '优化提示词',
     shape: 'square',
   },
 )
@@ -46,8 +49,8 @@ function onClick(event: MouseEvent) {
     :class="shape === 'round' ? 'apf-optimize-btn--round' : 'apf-optimize-btn--square'"
     :disabled="disabled || loading"
     :aria-busy="loading"
-    :aria-label="tooltip"
-    :title="tooltip"
+    :aria-label="tooltip ?? apformText('ui.optimizePrompt')"
+    :title="tooltip ?? apformText('ui.optimizePrompt')"
     @click="onClick"
   >
     <span v-if="loading" class="apf-optimize-spin" aria-hidden="true" />

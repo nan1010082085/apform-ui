@@ -1,7 +1,7 @@
 {
   "name": "@apform-ui/monorepo",
   "private": true,
-  "version": "1.24.0",
+  "version": "1.25.0",
   "description": "Schema Platform UI 组件库 monorepo",
   "author": "yangdongnan",
   "license": "MIT",
@@ -51,7 +51,7 @@
     "@iconify/vue": "^5.0.1",
     "@vitejs/plugin-vue": "^5.2.3",
     "@vitest/coverage-v8": "3.2.7",
-    "element-plus": "2.14.2",
+    "element-plus": "2.14.10",
     "playwright": "latest",
     "vite": "^6.3.2",
     "vitest": "3.2.7",

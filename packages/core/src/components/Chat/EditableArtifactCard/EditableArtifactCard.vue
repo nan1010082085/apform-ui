@@ -1,8 +1,12 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
 /**
  * EditableArtifactCard — 可编辑工件（code/json/html）+ 回传
  */
 import { computed, ref, watch } from 'vue'
+
+const apformText = useApformText()
 
 const props = withDefaults(
   defineProps<{
@@ -15,8 +19,6 @@ const props = withDefaults(
   }>(),
   {
     artifactType: 'code',
-    sendBackLabel: '回传给助手',
-    hint: '编辑后可回传给助手继续优化',
   },
 )
 
@@ -74,9 +76,9 @@ function sendBack(): void {
   <div class="apf-editable-artifact">
     <div class="apf-editable-artifact__head">
       <div class="apf-editable-artifact__head-left">
-        <span class="apf-editable-artifact__title">工件</span>
+        <span class="apf-editable-artifact__title">{{ apformText('ui.artifact') }}</span>
         <span class="apf-editable-artifact__tag">{{ artifactType }}</span>
-        <span v-if="isJson && jsonValid === false" class="apf-editable-artifact__tag is-danger">JSON 无效</span>
+        <span v-if="isJson && jsonValid === false" class="apf-editable-artifact__tag is-danger">{{ apformText('ui.invalidJson') }}</span>
       </div>
       <div class="apf-editable-artifact__head-right">
         <button
@@ -86,7 +88,7 @@ function sendBack(): void {
           :class="{ 'is-active': mode === 'edit' }"
           @click="mode = 'edit'"
         >
-          编辑
+          {{ apformText('ui.edit') }}
         </button>
         <button
           v-if="isHtml"
@@ -95,13 +97,13 @@ function sendBack(): void {
           :class="{ 'is-active': mode === 'preview' }"
           @click="mode = 'preview'"
         >
-          预览
+          {{ apformText('ui.preview') }}
         </button>
         <button v-if="isJson" type="button" class="apf-editable-artifact__tool" @click="formatJson">
-          格式化
+          {{ apformText('ui.format') }}
         </button>
-        <button type="button" class="apf-editable-artifact__tool" aria-label="复制" @click="copy">
-          复制
+        <button type="button" class="apf-editable-artifact__tool" :aria-label="apformText('ui.copy')" @click="copy">
+          {{ apformText('ui.copy') }}
         </button>
       </div>
     </div>
@@ -111,7 +113,7 @@ function sendBack(): void {
         v-if="mode === 'edit'"
         v-model="editable"
         class="apf-editable-artifact__editor"
-        :placeholder="`可编辑 ${artifactType} 内容`"
+        :placeholder="apformText('ui.editableArtifact', { name: artifactType })"
         spellcheck="false"
       />
       <iframe
@@ -124,9 +126,9 @@ function sendBack(): void {
     </div>
 
     <div class="apf-editable-artifact__footer">
-      <span class="apf-editable-artifact__hint">{{ hint }}</span>
+      <span class="apf-editable-artifact__hint">{{ hint ?? apformText('ui.editSendHint') }}</span>
       <button type="button" class="apf-editable-artifact__send" @click="sendBack">
-        {{ sendBackLabel }}
+        {{ sendBackLabel ?? apformText('ui.sendToAssistant') }}
       </button>
     </div>
   </div>

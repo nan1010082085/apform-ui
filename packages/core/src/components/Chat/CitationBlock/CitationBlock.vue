@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
 /**
  * CitationBlock — 专家回答引用块（纯 props）
  *
@@ -6,6 +8,8 @@
  * 不解析模型正文，由业务传入结构化 items。
  */
 import type { CitationItem } from './types'
+
+const apformText = useApformText()
 
 withDefaults(
   defineProps<{
@@ -17,7 +21,6 @@ withDefaults(
     dense?: boolean
   }>(),
   {
-    heading: '依据与出处',
     dense: false,
   },
 )
@@ -28,9 +31,9 @@ withDefaults(
     v-if="items.length"
     class="apf-citation-block"
     :class="{ 'apf-citation-block--dense': dense }"
-    :aria-label="heading"
+    :aria-label="heading ?? apformText('ui.references')"
   >
-    <header v-if="!dense" class="apf-citation-block__heading">{{ heading }}</header>
+    <header v-if="!dense" class="apf-citation-block__heading">{{ heading ?? apformText('ui.references') }}</header>
     <ul class="apf-citation-block__list">
       <li v-for="(item, idx) in items" :key="item.id || `${item.title}-${idx}`" class="apf-citation-block__item">
         <div class="apf-citation-block__title-row">
@@ -45,7 +48,7 @@ withDefaults(
           :href="item.url"
           target="_blank"
           rel="noopener noreferrer"
-        >官方来源</a>
+        >{{ apformText('ui.officialSource') }}</a>
       </li>
     </ul>
   </section>

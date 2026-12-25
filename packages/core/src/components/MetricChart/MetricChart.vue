@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
 /**
  * MetricChart — 指标图表卡（ECharts optional peer）
  */
@@ -26,6 +28,8 @@ import {
   type EchartsInstance,
   type EchartsModule,
 } from '../../utils/optionalPeers'
+
+const apformText = useApformText()
 
 export type { MetricUnit }
 export type { ChartPalette }
@@ -332,16 +336,16 @@ onUnmounted(() => {
       class="apf-metric-chart__loading"
       :style="{ height: `${chartHeight}px` }"
     >
-      加载中…
+      {{ apformText('ui.loadingEllipsis') }}
     </div>
     <EmptyState
       v-else-if="echartsMissing"
-      title="需要安装 echarts"
+      :title="apformText('ui.installEcharts')"
       description="pnpm add echarts"
     />
     <div v-else-if="!hasData" :style="{ height: `${chartHeight}px` }">
       <slot name="empty">
-        <EmptyState title="暂无数据" />
+        <EmptyState :title="apformText('ui.noData')" />
       </slot>
     </div>
     <div
@@ -365,7 +369,7 @@ onUnmounted(() => {
     </div>
     <EmptyState
       v-else-if="echartsMissing"
-      title="需要 echarts"
+      :title="apformText('ui.echartsRequired')"
       description=""
     />
     <div

@@ -7,6 +7,9 @@ import { Handle, Position } from '@vue-flow/core'
 import { AppIcon } from '../../../AppIcon'
 import type { BpmnPreviewNodeData } from '../types'
 
+import { useApformText } from '../../../../scope/messages'
+const apformText = useApformText()
+
 const props = defineProps<{ data: BpmnPreviewNodeData }>()
 
 /** bpmnType → AppIcon name（与 flow 设计器一致） */
@@ -26,7 +29,7 @@ const iconName = computed(() => {
   <div class="apf-bpmn-task">
     <Handle type="target" :position="Position.Top" class="apf-bpmn-handle" />
     <AppIcon :name="iconName" class="apf-bpmn-task__icon" :size="18" />
-    <span class="apf-bpmn-task__label">{{ data.label || '用户任务' }}</span>
+    <span class="apf-bpmn-task__label">{{ data.label || apformText('ui.userTask') }}</span>
     <Handle type="source" :position="Position.Bottom" class="apf-bpmn-handle" />
   </div>
 </template>

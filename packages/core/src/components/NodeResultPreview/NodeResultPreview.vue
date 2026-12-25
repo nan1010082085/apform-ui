@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
 /**
  * NodeResultPreview — 节点/消息结果人读编排壳（零 JSON 墙）
  */
@@ -22,6 +24,8 @@ import { KeyValuePreview } from '../KeyValuePreview'
 import { StructuredJsonPreview } from '../StructuredJsonPreview'
 import { TextPreviewCard } from '../TextPreviewCard'
 import { ThinkingBlock } from '../Chat/ThinkingBlock'
+
+const apformText = useApformText()
 
 const props = withDefaults(
   defineProps<{
@@ -96,7 +100,7 @@ async function copyUnresolved(block: ResultBlock): Promise<void> {
       <section v-if="block.kind === 'thinking' && block.text" class="apf-node-result-preview__block">
         <ThinkingBlock
           :content="block.text"
-          :title="block.title || '思考过程'"
+          :title="block.title || apformText('ui.thoughtProcess')"
           :default-collapsed="thinkingCollapsed"
         />
       </section>
@@ -107,13 +111,13 @@ async function copyUnresolved(block: ResultBlock): Promise<void> {
       </section>
 
       <section v-else-if="block.kind === 'text' && block.text" class="apf-node-result-preview__block">
-        <TextPreviewCard :text="block.text" :label="block.title || '文本'" />
+        <TextPreviewCard :text="block.text" :label="block.title || apformText('ui.text')" />
       </section>
 
       <section v-else-if="block.kind === 'code' && block.text" class="apf-node-result-preview__block">
         <CodePreviewBlock
           :text="block.text"
-          :title="block.title || '代码输出'"
+          :title="block.title || apformText('ui.codeOutput')"
           :language="block.language || 'text'"
         />
       </section>
@@ -164,19 +168,19 @@ async function copyUnresolved(block: ResultBlock): Promise<void> {
       </section>
 
       <section v-else-if="block.kind === 'empty'" class="apf-node-result-preview__block">
-        <EmptyState :title="block.title || '无输出'" description="该节点没有可展示的结果" />
+        <EmptyState :title="block.title || apformText('ui.noOutput')" :description="apformText('ui.noNodeResult')" />
       </section>
 
       <section v-else-if="block.kind === 'unresolved'" class="apf-node-result-preview__block">
         <div class="apf-node-result-preview__unresolved">
-          <p>{{ block.message || '暂无匹配的人读预览' }}</p>
+          <p>{{ block.message || apformText('ui.noReadableView') }}</p>
           <button
             v-if="block.copyPayload"
             type="button"
             class="apf-node-result-preview__copy"
             @click="copyUnresolved(block)"
           >
-            复制数据
+            {{ apformText('ui.copyData') }}
           </button>
         </div>
       </section>

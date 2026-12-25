@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
 /**
  * GeneratingPlaceholder — 对话气泡「生成中」占位
  *
@@ -8,6 +10,8 @@
  */
 import { computed } from 'vue'
 import type { GeneratingPlaceholderVariant } from './types'
+
+const apformText = useApformText()
 
 const props = withDefaults(
   defineProps<{
@@ -24,7 +28,6 @@ const props = withDefaults(
   }>(),
   {
     variant: 'generic',
-    label: '正在生成…',
     aspectRatio: '4 / 3',
   },
 )
@@ -32,7 +35,7 @@ const props = withDefaults(
 /** 框内提示：有 count 时展示张数 */
 const imageHint = computed(() => {
   if (props.count && props.count > 1) return `生成 ${props.count} 张…`
-  return props.label || '正在生成图像…'
+  return (props.label ?? apformText('ui.generating')) || '正在生成图像…'
 })
 </script>
 
@@ -42,7 +45,7 @@ const imageHint = computed(() => {
     :class="`apf-gen-ph--${variant}`"
     role="status"
     aria-live="polite"
-    :aria-label="label"
+    :aria-label="label ?? apformText('ui.generating')"
   >
     <div
       v-if="variant === 'image'"
@@ -70,7 +73,7 @@ const imageHint = computed(() => {
     </div>
 
     <div class="apf-gen-ph__status">
-      <span class="apf-gen-ph__label">{{ label }}</span>
+      <span class="apf-gen-ph__label">{{ label ?? apformText('ui.generating') }}</span>
       <span class="apf-gen-ph__dots" aria-hidden="true"><i /><i /><i /></span>
       <span v-if="detail" class="apf-gen-ph__detail">{{ detail }}</span>
     </div>

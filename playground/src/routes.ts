@@ -16,6 +16,7 @@ export interface PlaygroundRoute {
 /** Playground 路由表 — 组件 / Composables / 指南 / 场景 */
 export const playgroundRoutes: readonly PlaygroundRoute[] = [
   { path: '/', label: 'Overview', group: 'guide' },
+  { path: '/guide/scoped-consumption', label: 'ScopedConsumption', labelZh: '按需导入与应用隔离', group: 'guide', guide: 'scoped-consumption' },
   { path: '/guide/compatibility', label: 'Compatibility', group: 'guide', guide: 'compatibility' },
   { path: '/guide/ssr', label: 'SSR', group: 'guide', guide: 'ssr' },
   { path: '/guide/optional-peers', label: 'OptionalPeers', group: 'guide', guide: 'optional-peers' },
@@ -137,6 +138,7 @@ export const playgroundRoutes: readonly PlaygroundRoute[] = [
 ]
 export const routeComponents: Record<string, () => Promise<{ default: unknown }>> = {
   '/': () => import('./views/Home.vue'),
+  '/guide/scoped-consumption': () => import('./views/GuideDoc.vue'),
   '/guide/compatibility': () => import('./views/GuideDoc.vue'),
   '/guide/ssr': () => import('./views/GuideDoc.vue'),
   '/guide/optional-peers': () => import('./views/GuideDoc.vue'),

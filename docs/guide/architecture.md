@@ -23,7 +23,7 @@
 │  · tokens.css / design-tokens.css             │
 │  · styles/element-override.css（EP 皮肤映射） │
 ├─────────────────────────────────────────────┤
-│  element-plus@2.14.2（peerDependency，精确版本） │
+│  Element Plus 2.14.2 / 2.14.10（peer） │
 │  · 原语：ElTree / ElTable / ElButton / …      │
 └─────────────────────────────────────────────┘
 ```
@@ -69,7 +69,7 @@ import '@apform-ui/core/styles/element-override.css'
 
 ## peer 依赖版本
 
-- `peerDependencies.element-plus`：**精确依赖** `2.14.2`（见 `package.json`；`_ep_fork_base` 为基线元数据）
+- `peerDependencies.element-plus`：**受支持版本** `2.14.2` 和 `2.14.10`（见 `package.json`；`_ep_fork_base` 为基线元数据）
 - 升级 EP 须同步回归 tokens / `element-override` / playground，勿在业务仓单独抬版本
 
 ## 相关

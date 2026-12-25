@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
 /**
  * VariableDiffCard — 工作流变量变更 diff 卡
  *
@@ -7,6 +9,8 @@
 import { computed } from 'vue'
 import { AppIcon } from '../../AppIcon'
 import type { VariableDiffChange } from './types'
+
+const apformText = useApformText()
 
 const props = defineProps<{
   /** 关联节点名称 */
@@ -34,13 +38,13 @@ function formatValue(value: unknown): string {
 function getChangeType(change: { type: string }) {
   switch (change.type) {
     case 'add':
-      return { icon: 'plus', color: 'var(--el-color-success, #67c23a)', label: '新增' }
+      return { icon: 'plus', color: 'var(--el-color-success, #67c23a)', label: apformText('ui.added') }
     case 'update':
-      return { icon: 'edit', color: 'var(--el-color-primary, #409eff)', label: '更新' }
+      return { icon: 'edit', color: 'var(--el-color-primary, #409eff)', label: apformText('ui.updated') }
     case 'delete':
-      return { icon: 'delete', color: 'var(--el-color-danger, #f56c6c)', label: '删除' }
+      return { icon: 'delete', color: 'var(--el-color-danger, #f56c6c)', label: apformText('ui.deleted') }
     default:
-      return { icon: 'info-filled', color: 'var(--el-color-info, #909399)', label: '变更' }
+      return { icon: 'info-filled', color: 'var(--el-color-info, #909399)', label: apformText('ui.changed') }
   }
 }
 </script>
@@ -50,7 +54,7 @@ function getChangeType(change: { type: string }) {
     <div :class="$style.header">
       <div :class="$style.headerLeft">
         <AppIcon name="data-line" :size="14" :class="$style.headerIcon" />
-        <span :class="$style.title">变量变更</span>
+        <span :class="$style.title">{{ apformText('ui.variableChanges') }}</span>
       </div>
       <span v-if="nodeName" :class="$style.nodeInfo">
         {{ nodeName }}
@@ -79,23 +83,23 @@ function getChangeType(change: { type: string }) {
 
         <div v-if="change.type === 'update'" :class="$style.diff">
           <div :class="$style.diffOld">
-            <span :class="$style.diffLabel">旧值</span>
+            <span :class="$style.diffLabel">{{ apformText('ui.oldValue') }}</span>
             <pre :class="$style.diffValue">{{ formatValue(change.oldValue) }}</pre>
           </div>
           <div :class="$style.diffNew">
-            <span :class="$style.diffLabel">新值</span>
+            <span :class="$style.diffLabel">{{ apformText('ui.newValue') }}</span>
             <pre :class="$style.diffValue">{{ formatValue(change.newValue) }}</pre>
           </div>
         </div>
         <div v-else-if="change.type === 'add'" :class="$style.singleValue">
-          <span :class="$style.diffLabel">值</span>
+          <span :class="$style.diffLabel">{{ apformText('ui.value') }}</span>
           <pre :class="$style.diffValue">{{ formatValue(change.newValue) }}</pre>
         </div>
       </div>
     </div>
 
     <div v-else :class="$style.empty">
-      暂无变量变更
+      {{ apformText('ui.noVariableChanges') }}
     </div>
   </div>
 </template>

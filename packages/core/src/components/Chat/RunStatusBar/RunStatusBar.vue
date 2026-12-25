@@ -1,6 +1,10 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
 import { computed } from 'vue'
 import type { RunStatusView } from '../../../types'
+
+const apformText = useApformText()
 
 const props = defineProps<{ run: RunStatusView | null; sending: boolean }>()
 const emit = defineEmits<{ (e: 'cancel'): void }>()
@@ -8,7 +12,7 @@ const emit = defineEmits<{ (e: 'cancel'): void }>()
 const status = computed(() => props.run?.status || null)
 
 function statusLabel(s: string): string {
-  return { RUNNING: '正在处理', COMPLETED: '已完成', FAILED: '处理失败', WAITING_INPUT: '等待你的确认', CANCELLED: '已取消' }[s] || s
+  return { RUNNING: apformText('ui.processing'), COMPLETED: apformText('ui.complete'), FAILED: apformText('ui.processingFailed'), WAITING_INPUT: apformText('ui.awaitConfirmation'), CANCELLED: apformText('ui.cancelled') }[s] || s
 }
 function statusClass(s: string): string {
   return { RUNNING: 'apf-running', COMPLETED: 'apf-success', FAILED: 'apf-failed', WAITING_INPUT: 'apf-waiting', CANCELLED: 'apf-cancelled' }[s] || ''
@@ -28,7 +32,7 @@ function elapsed(): string {
     <div class="apf-row">
       <span class="apf-chip" :class="statusClass(status || '')"><i></i>{{ statusLabel(status || '') }}</span>
       <span v-if="status === 'RUNNING' || status === 'WAITING_INPUT'" class="apf-elapsed">{{ elapsed() }}</span>
-      <button v-if="status === 'RUNNING'" class="apf-btn-cancel" @click="emit('cancel')">停止</button>
+      <button v-if="status === 'RUNNING'" class="apf-btn-cancel" @click="emit('cancel')">{{ apformText('ui.stop') }}</button>
     </div>
     <p v-if="run.errorMessage" class="apf-error-text">{{ run.errorMessage }}</p>
   </div>

@@ -1,24 +1,29 @@
 <template>
   <AppDialog
     :model-value="modelValue"
-    :title="title"
+    :title="title ?? text('dialog.confirmTitle')"
     :width="width"
     :loading="loading"
+    actions="confirm-cancel"
     :cancel-text="cancelText"
     :confirm-text="confirmText"
     @update:model-value="$emit('update:modelValue', $event)"
     @confirm="handleConfirm"
   >
     <div :class="$style.content">
-      <AppIcon v-if="type === 'warning'" name="warning" :class="$style.icon" :style="{ color: 'var(--el-color-warning)' }" />
-      <AppIcon v-else-if="type === 'danger'" name="circle-close-filled" :class="$style.icon" :style="{ color: 'var(--el-color-danger)' }" />
-      <AppIcon v-else name="info-filled" :class="$style.icon" :style="{ color: 'var(--el-color-primary)' }" />
+      <AppIcon v-if="type === 'warning'" name="warning" :class="$style.icon" :style="{ color: 'var(--apf-color-warning)' }" />
+      <AppIcon v-else-if="type === 'danger'" name="circle-close-filled" :class="$style.icon" :style="{ color: 'var(--apf-color-danger)' }" />
+      <AppIcon v-else name="info-filled" :class="$style.icon" :style="{ color: 'var(--apf-color-primary)' }" />
       <p :class="$style.message">{{ message }}</p>
     </div>
+    <template v-if="$slots.footer" #footer="footer">
+      <slot name="footer" v-bind="footer" />
+    </template>
   </AppDialog>
 </template>
 
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
 import AppDialog from '../AppDialog/AppDialog.vue'
 import AppIcon from '../AppIcon/AppIcon.vue'
 
@@ -32,13 +37,12 @@ withDefaults(defineProps<{
   cancelText?: string
   confirmText?: string
 }>(), {
-  title: '确认操作',
   width: '400px',
   loading: false,
   type: 'warning',
-  cancelText: '取消',
-  confirmText: '确定',
 })
+
+const text = useApformText()
 
 const emit = defineEmits<{
   'update:modelValue': [value: boolean]
@@ -65,7 +69,7 @@ function handleConfirm() {
 
 .message {
   margin: 0;
-  color: var(--el-text-color-secondary);
+  color: var(--apf-text-secondary);
   line-height: 1.6;
 }
 </style>

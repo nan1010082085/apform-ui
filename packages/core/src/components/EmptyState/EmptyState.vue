@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ElButton } from 'element-plus'
 /**
  * EmptyState — 统一空状态组件
  *

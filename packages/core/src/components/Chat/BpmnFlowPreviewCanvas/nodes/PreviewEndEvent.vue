@@ -6,6 +6,9 @@ import { Handle, Position } from '@vue-flow/core'
 import { AppIcon } from '../../../AppIcon'
 import type { BpmnPreviewNodeData } from '../types'
 
+import { useApformText } from '../../../../scope/messages'
+const apformText = useApformText()
+
 defineProps<{ data: BpmnPreviewNodeData }>()
 </script>
 
@@ -13,7 +16,7 @@ defineProps<{ data: BpmnPreviewNodeData }>()
   <div class="apf-bpmn-end">
     <Handle type="target" :position="Position.Top" class="apf-bpmn-handle" />
     <AppIcon name="switch-button" class="apf-bpmn-end__icon" :size="18" />
-    <span class="apf-bpmn-end__label">{{ data.label || '结束' }}</span>
+    <span class="apf-bpmn-end__label">{{ data.label || apformText('ui.end') }}</span>
   </div>
 </template>
 

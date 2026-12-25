@@ -1,134 +1,92 @@
 #!/usr/bin/env node
-/**
- * npm pack 解包实测：干净目录安装 tgz，校验四入口可解析。
- * 用法（ui 根目录）：node scripts/verify-pack-install.mjs
- * 需先有 packages/core/dist（会自动 build 若缺失）。
- */
+/** Verify clean Vue consumers using the packed artifacts or exact npm versions. */
+import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
-const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), '..')
-const CORE = join(ROOT, 'packages/core')
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
-/**
- * @param {string} cmd
- * @param {string[]} args
- * @param {import('node:child_process').SpawnSyncOptions} [opts]
- */
-function run(cmd, args, opts = {}) {
-  const r = spawnSync(cmd, args, {
-    encoding: 'utf8',
-    stdio: ['ignore', 'pipe', 'pipe'],
-    ...opts,
-  })
-  if (r.status !== 0) {
-    console.error(r.stdout || '')
-    console.error(r.stderr || '')
-    throw new Error(`${cmd} ${args.join(' ')} failed (${r.status})`)
+const root = fileURLToPath(new URL('..', import.meta.url))
+const core = join(root, 'packages/core')
+const themes = join(root, 'packages/themes')
+const coreVersion = JSON.parse(readFileSync(join(core, 'package.json'))).version
+const themesVersion = JSON.parse(readFileSync(join(themes, 'package.json'))).version
+const fromRegistry = process.argv.includes('--registry')
+const browser = process.argv.includes('--browser')
+
+function run(cmd, args, cwd, stdio = 'inherit') {
+  const result = spawnSync(cmd, args, { cwd, stdio, encoding: 'utf8' })
+  if (result.status !== 0) {
+    if (result.stdout) console.error(result.stdout)
+    if (result.stderr) console.error(result.stderr)
+    throw new Error(`${cmd} ${args.join(' ')} failed (${result.status})`, { cause: result.error })
   }
-  return r
+  return result.stdout
 }
 
-if (!existsSync(join(CORE, 'dist/apform-ui.js'))) {
-  console.log('→ building @apform-ui/core …')
-  run('pnpm', ['--filter', '@apform-ui/core', 'run', 'build'], { cwd: ROOT, stdio: 'inherit' })
+function pack(path, temp) {
+  const json = run('npm', ['pack', '--json', '--pack-destination', temp], path, 'pipe')
+  const [tarball] = JSON.parse(json)
+  assert(tarball.files.some(({ path }) => path === 'LICENSE'), 'Package is missing LICENSE')
+  return `file:${join(temp, tarball.filename)}`
 }
 
-const packDir = mkdtempSync(join(tmpdir(), 'apform-pack-'))
-const consumerDir = mkdtempSync(join(tmpdir(), 'apform-consumer-'))
-
-try {
-  console.log('→ npm pack …')
-  const pack = run('npm', ['pack', '--pack-destination', packDir], { cwd: CORE })
-  const tgzName = (pack.stdout || '').trim().split('\n').filter(Boolean).pop()
-  if (!tgzName) throw new Error('npm pack 未输出 tgz 文件名')
-  const tgz = join(packDir, tgzName)
-  console.log(`  packed: ${tgzName}`)
-
-  // LICENSE 必须进包
-  const list = run('tar', ['-tzf', tgz])
-  const entries = (list.stdout || '').split('\n')
-  const hasLicense = entries.some((e) => /\/LICENSE$/.test(e) || e.endsWith('LICENSE'))
-  if (!hasLicense) {
-    throw new Error('tgz 内缺少 LICENSE')
+async function verifyConsumer(temp, elementVersion, packages) {
+  const dir = join(temp, `ep-${elementVersion}`)
+  cpSync(join(root, 'examples/scoped-consumer'), dir, { recursive: true })
+  writeFileSync(join(dir, 'package.json'), JSON.stringify({
+    name: 'apform-test-consumer',
+    private: true,
+    type: 'module',
+    dependencies: {
+      ...packages,
+      vue: '^3.5.13',
+      'element-plus': elementVersion,
+    },
+    devDependencies: {
+      vite: '6.4.3',
+      '@vitejs/plugin-vue': '5.2.4',
+      typescript: '5.7.3',
+      'vue-tsc': '2.2.12',
+    },
+  }, null, 2))
+  run('npm', ['install', '--include=dev', '--strict-peer-deps', '--no-fund', '--no-audit', '--no-package-lock', '--registry=https://registry.npmjs.org/'], dir)
+  run('npm', ['ls', 'vue', 'element-plus', '@apform-ui/core', '@apform-ui/themes'], dir)
+  run('node', ['compat.mjs', coreVersion, themesVersion], dir)
+  const requireFrom = createRequire(join(dir, 'package.json'))
+  run('node', [requireFrom.resolve('vue-tsc/bin/vue-tsc.js'), '--noEmit'], dir)
+  const viteDir = dirname(requireFrom.resolve('vite/package.json'))
+  for (const mode of ['button', 'dialog']) {
+    run('node', [join(viteDir, 'bin/vite.js'), 'build', '--mode', mode], dir)
   }
-
-  writeFileSync(
-    join(consumerDir, 'package.json'),
-    JSON.stringify(
-      {
-        name: 'apform-pack-consumer',
-        private: true,
-        type: 'module',
-        dependencies: {
-          '@apform-ui/core': `file:${tgz}`,
-          vue: '^3.5.13',
-          'element-plus': '2.14.2',
-        },
-      },
-      null,
-      2,
-    ),
-  )
-
-  console.log('→ npm install in clean dir …')
-  run('npm', ['install', '--no-fund', '--no-audit', '--no-package-lock'], {
-    cwd: consumerDir,
-    stdio: 'inherit',
-    env: { ...process.env, npm_config_legacy_peer_deps: 'true' },
-  })
-
-  const pkgRoot = join(consumerDir, 'node_modules/@apform-ui/core')
-  if (!existsSync(join(pkgRoot, 'package.json'))) {
-    throw new Error('安装后未找到 @apform-ui/core')
-  }
-
-  /** @type {{ id: string, file: string }[]} */
-  const checks = [
-    { id: 'core', file: join(pkgRoot, 'dist/apform-ui.js') },
-    { id: 'core.types', file: join(pkgRoot, 'dist/index.d.ts') },
-    { id: 'chat', file: join(pkgRoot, 'dist/chat.js') },
-    { id: 'chat.types', file: join(pkgRoot, 'dist/chat.d.ts') },
-    { id: 'bpmn', file: join(pkgRoot, 'dist/bpmn.js') },
-    { id: 'bpmn.types', file: join(pkgRoot, 'dist/bpmn.d.ts') },
-    { id: 'chart', file: join(pkgRoot, 'dist/chart.js') },
-    { id: 'chart.types', file: join(pkgRoot, 'dist/chart.d.ts') },
-    { id: 'vite', file: join(pkgRoot, 'vite/optionalPeersPlugin.mjs') },
-    { id: 'vite.types', file: join(pkgRoot, 'vite/optionalPeersPlugin.d.mts') },
-    { id: 'style', file: join(pkgRoot, 'dist/apform-ui.css') },
-  ]
-
-  for (const c of checks) {
-    if (!existsSync(c.file)) throw new Error(`缺失入口产物: ${c.id} → ${c.file}`)
-  }
-
-  const pkgJson = JSON.parse(readFileSync(join(pkgRoot, 'package.json'), 'utf8'))
-  if (!pkgJson.sideEffects) {
-    throw new Error('package.json 缺少 sideEffects')
-  }
-  for (const sub of ['.', './chat', './bpmn', './chart', './vite', './style.css', './package.json']) {
-    if (!pkgJson.exports?.[sub]) {
-      throw new Error(`exports 缺少入口: ${sub}`)
+  run('node', [join(viteDir, 'bin/vite.js'), 'build'], dir)
+  if (browser) {
+    const { preview } = await import(pathToFileURL(join(viteDir, 'dist/node/index.js')))
+    const server = await preview({ root: dir, preview: { host: '127.0.0.1', port: 0 } })
+    try {
+      const { verifyInBrowser } = await import('./verify-scoped-browser.mjs')
+      await verifyInBrowser(`http://127.0.0.1:${server.httpServer.address().port}`)
+    } finally {
+      await new Promise((resolve) => server.httpServer.close(resolve))
     }
   }
+}
 
-  // vite 入口无 optional peer 依赖，可在 Node 直接 import
-  const viteMod = await import(join(pkgRoot, 'vite/optionalPeersPlugin.mjs'))
-  if (typeof viteMod.apformOptionalPeers !== 'function') {
-    throw new Error('vite 入口缺少 apformOptionalPeers')
+const temp = mkdtempSync(join(tmpdir(), 'apform-consumer-'))
+try {
+  if (!fromRegistry) {
+    if (!existsSync(join(core, 'dist/scoped.d.ts'))) run('pnpm', ['build:core'], root)
+    if (!existsSync(join(themes, 'dist/index.js'))) run('pnpm', ['build:themes'], root)
   }
-
-  // 主包 ESM 依赖可选 peer，裸 Node 无 Vite 插件时无法完整加载；
-  // 用读文件 + export 声明校验产物完整性。
-  for (const entry of ['dist/apform-ui.js', 'dist/chat.js', 'dist/bpmn.js', 'dist/chart.js']) {
-    const body = readFileSync(join(pkgRoot, entry), 'utf8')
-    if (body.length < 100) throw new Error(`${entry} 产物异常过短`)
+  const packages = {
+    '@apform-ui/core': fromRegistry ? coreVersion : pack(core, temp),
+    '@apform-ui/themes': fromRegistry ? themesVersion : pack(themes, temp),
   }
-
-  console.log('✅ npm pack 解包实测通过（core / chat / bpmn / chart / vite + LICENSE + types）')
+  for (const version of ['2.14.2', '2.14.10']) await verifyConsumer(temp, version, packages)
+  console.log(`Verified core ${coreVersion} and themes ${themesVersion} from ${fromRegistry ? 'npm registry' : 'tarballs'}`)
 } finally {
-  rmSync(packDir, { recursive: true, force: true })
-  rmSync(consumerDir, { recursive: true, force: true })
+  if (process.env.APFORM_KEEP_CONSUMERS === '1') console.log(`Consumer paths: ${temp}`)
+  else rmSync(temp, { recursive: true, force: true })
 }

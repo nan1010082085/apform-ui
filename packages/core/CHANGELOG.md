@@ -2,6 +2,12 @@
 
 > `@apform-ui/core` 独立版本日志。完整叙事以 [`../../CHANGELOG.md`](../../CHANGELOG.md) 为准；本文件与 `package.json` version 同步维护。
 
+## 1.25.0 — 2026-12-25
+
+- 新增 Element Plus、图标与语言的统一按需出口
+- 为独立 Vue 应用提供作用域样式和弹层上下文
+- 增强弹框、搜索、分页和表格操作
+
 ## 1.24.0 — 2026-12-16
 
 ### Features

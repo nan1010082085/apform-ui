@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
 /**
  * WorkflowRunTimeline — 工作流执行时间线壳
  *
@@ -7,6 +9,8 @@
 import { computed, ref, watch } from 'vue'
 import { AppIcon } from '../../AppIcon'
 import type { WorkflowRunStep } from './types'
+
+const apformText = useApformText()
 
 const props = withDefaults(
   defineProps<{
@@ -25,7 +29,6 @@ const props = withDefaults(
   }>(),
   {
     defaultCollapsed: false,
-    emptyText: '等待首个节点开始…',
   },
 )
 
@@ -116,7 +119,7 @@ function toggleCollapsed(): void {
       </div>
 
       <div v-if="!steps.length" :class="$style.empty">
-        {{ emptyText }}
+        {{ emptyText ?? apformText('ui.waitingFirstStep') }}
       </div>
     </div>
   </div>

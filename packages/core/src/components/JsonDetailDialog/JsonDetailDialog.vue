@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
+import { ElButton } from 'element-plus'
 /**
  * JsonDetailDialog — 详情弹框；一律走人读 NodeResultPreview，禁止 JSON 墙
  */
@@ -7,6 +10,8 @@ import { AppDialog } from '../AppDialog'
 import NodeResultPreview from '../NodeResultPreview/NodeResultPreview.vue'
 import { detectStructuredJsonKind } from '../../utils/structuredJson'
 import { extractEmbeddedJson } from '../../utils/structuredJson'
+
+const apformText = useApformText()
 
 const props = defineProps<{
   modelValue: boolean
@@ -49,7 +54,7 @@ const dialogTitle = computed(() => {
   >
     <NodeResultPreview :data="previewData" :node-type="nodeType" />
     <template #footer>
-      <el-button type="primary" @click="emit('update:modelValue', false)">关闭</el-button>
+      <el-button type="primary" @click="emit('update:modelValue', false)">{{ apformText('ui.close') }}</el-button>
     </template>
   </AppDialog>
 </template>

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
 /**
  * HitlArtifactPanel — HITL / 详情侧栏的产物面板
  *
@@ -7,13 +9,15 @@
 import type { ArtifactItem } from '../../types/artifact'
 import ArtifactGallery from '../ArtifactGallery/ArtifactGallery.vue'
 
+const apformText = useApformText()
+
 withDefaults(
   defineProps<{
     items: ArtifactItem[]
     title?: string
     max?: number
   }>(),
-  { title: '节点产物', max: 24 },
+  { max: 24 },
 )
 
 const emit = defineEmits<{
@@ -23,7 +27,7 @@ const emit = defineEmits<{
 
 <template>
   <section v-if="items.length" class="apf-hitl-artifact-panel">
-    <header v-if="title" class="apf-hitl-artifact-panel__head">{{ title }}</header>
+    <header v-if="title ?? apformText('ui.nodeArtifacts')" class="apf-hitl-artifact-panel__head">{{ title ?? apformText('ui.nodeArtifacts') }}</header>
     <ArtifactGallery
       :items="items"
       size="default"

@@ -1,6 +1,6 @@
 # @apform-ui/themes
 
-当前版本：**2.1.0**。配合 `@apform-ui/core >=1.24.0 <2.0.0` 使用。
+当前版本：**2.2.0**。配合 `@apform-ui/core >=1.24.0 <2.0.0` 使用。
 
 > 2.0.0 是对已发布 1.0.0 占位包的重建：旧的无后缀 CSS 导出改为显式 `light.css` / `dark.css` / `themes.css`，并新增主题插件、防 FOUC 与图表色板 API。
 
@@ -67,6 +67,8 @@ toggle()
 ```
 
 选项：`presets`、`defaultTheme`（默认 `light`）、`storageKey`（默认 `apf-theme`，`false` 关闭持久化）、`attribute`（默认 `data-theme`）、`followSystem`、`target`（默认 `document.documentElement`）。
+
+传入 `target` 可对一个挂载点应用主题。给独立挂载点传入 `storageKey: false` 和 `followSystem: false`，通过 `restoreOnUnmount: true` 在卸载时恢复挂载点原有主题属性和暗色类。
 
 ## 防 FOUC
 

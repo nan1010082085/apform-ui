@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
 /**
  * ExecutionArtifactPanel — 执行级统一产物面板
  *
@@ -10,6 +12,8 @@ import { computed, ref } from 'vue'
 import type { ArtifactItem, ArtifactGroup, ArtifactKind } from '../../types/artifact'
 import ArtifactGallery from '../ArtifactGallery/ArtifactGallery.vue'
 import EmptyState from '../EmptyState/EmptyState.vue'
+
+const apformText = useApformText()
 
 /** 筛选维度（file 含 pdf/office/file） */
 type KindFilter = 'all' | 'image' | 'video' | 'text' | 'json' | 'file'
@@ -27,7 +31,6 @@ const props = withDefaults(
   }>(),
   {
     items: () => [],
-    title: '产物',
     max: 48,
     showFilters: true,
   },
@@ -97,12 +100,12 @@ const filterOptions = computed(() => {
   const c = counts.value
   return (
     [
-      { value: 'all' as const, label: '全部', count: c.all },
-      { value: 'image' as const, label: '图片', count: c.image },
-      { value: 'video' as const, label: '视频', count: c.video },
-      { value: 'text' as const, label: '文本', count: c.text },
+      { value: 'all' as const, label: apformText('ui.all'), count: c.all },
+      { value: 'image' as const, label: apformText('ui.image'), count: c.image },
+      { value: 'video' as const, label: apformText('ui.video'), count: c.video },
+      { value: 'text' as const, label: apformText('ui.text'), count: c.text },
       { value: 'json' as const, label: 'JSON', count: c.json },
-      { value: 'file' as const, label: '文件', count: c.file },
+      { value: 'file' as const, label: apformText('ui.file'), count: c.file },
     ] as const
   ).filter((o) => o.value === 'all' || o.count > 0)
 })
@@ -129,16 +132,16 @@ const hasFiltered = computed(() => filteredGroups.value.some((g) => g.items.leng
   <section class="apf-execution-artifact-panel">
     <header class="apf-execution-artifact-panel__head">
       <div class="apf-execution-artifact-panel__title-row">
-        <h3 class="apf-execution-artifact-panel__title">{{ title }}</h3>
+        <h3 class="apf-execution-artifact-panel__title">{{ title ?? apformText('ui.outputArtifact') }}</h3>
         <span v-if="hasAny" class="apf-execution-artifact-panel__count">
-          {{ counts.all }} 项
+          {{ apformText('ui.itemsCount', { n: counts.all }) }}
         </span>
       </div>
       <div
         v-if="showFilters && hasAny && filterOptions.length > 1"
         class="apf-execution-artifact-panel__filters"
         role="tablist"
-        aria-label="产物类型筛选"
+        :aria-label="apformText('ui.filterArtifact')"
       >
         <button
           v-for="opt in filterOptions"
@@ -160,16 +163,16 @@ const hasFiltered = computed(() => filteredGroups.value.some((g) => g.items.leng
       v-if="!hasAny"
       compact
       icon="folder"
-      title="暂无产物"
-      description="节点落库文本、图片、视频或文件后，会汇总到这里。"
+      :title="apformText('ui.noArtifacts')"
+      :description="apformText('ui.artifactEmptyHint')"
     />
 
     <EmptyState
       v-else-if="!hasFiltered"
       compact
       icon="search"
-      title="无匹配产物"
-      description="换一个类型筛选试试。"
+      :title="apformText('ui.noArtifactMatch')"
+      :description="apformText('ui.artifactFilterHint')"
     />
 
     <div v-else class="apf-execution-artifact-panel__body">

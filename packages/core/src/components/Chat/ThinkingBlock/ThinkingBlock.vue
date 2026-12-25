@@ -1,9 +1,13 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
 /**
  * ThinkingBlock — 可折叠思考过程块
  */
 import { computed, ref } from 'vue'
 import { renderMarkdown } from '../../../utils/textParser'
+
+const apformText = useApformText()
 
 const props = withDefaults(
   defineProps<{
@@ -15,9 +19,7 @@ const props = withDefaults(
     statusLabel?: string
   }>(),
   {
-    title: '思考过程',
     defaultCollapsed: true,
-    statusLabel: '已完成',
   },
 )
 
@@ -48,16 +50,16 @@ function toggle(): void {
         </span>
         <div class="apf-thinking-titles">
           <div class="apf-thinking-title">
-            {{ title }}
+            {{ title ?? apformText('ui.thoughtProcess') }}
             <span v-if="badge" class="apf-thinking-badge">{{ badge }}</span>
           </div>
           <div class="apf-thinking-sub">
-            {{ collapsed ? summary : '已完成思考' }}
+            {{ collapsed ? summary : apformText('ui.thinkingComplete') }}
           </div>
         </div>
       </div>
       <div class="apf-thinking-head-aside">
-        <span class="apf-thinking-status">{{ statusLabel }}</span>
+        <span class="apf-thinking-status">{{ statusLabel ?? apformText('ui.complete') }}</span>
         <span class="apf-thinking-chevron" aria-hidden="true">{{ collapsed ? '▾' : '▴' }}</span>
       </div>
     </button>

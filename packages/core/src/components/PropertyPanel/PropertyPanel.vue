@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
+import { ElPopover } from 'element-plus'
 /**
  * PropertyPanel — editor 属性栏完整壳 + schema 分区渲染
  *
@@ -20,6 +23,8 @@ import {
   type PropertyUpdatePayload,
 } from './types'
 import { filterVisiblePropertySections } from './visibleOn'
+
+const apformText = useApformText()
 
 const props = withDefaults(
   defineProps<{
@@ -144,7 +149,7 @@ function makeItemUpdater(item: PropertyItem, section: PropertySection) {
     <div class="apf-property-panel__scroll" :class="{ 'apf-property-panel__scroll--fill': !nested }">
       <slot name="before-sections" />
 
-      <EmptyState v-if="showEmpty" compact :description="emptyText || '暂无配置项'" />
+      <EmptyState v-if="showEmpty" compact :description="emptyText || apformText('ui.noConfiguration')" />
 
       <template v-else-if="hasSections">
         <SectionToggle

@@ -15,10 +15,13 @@ pnpm release
 流水线顺序（缺一不可）：
 
 1. `pnpm gate`（含 `check:version`：package.json ≡ monorepo ≡ `packages/core/README.md` 当前版本）
+   `pnpm verify:pack` 使用干净目录验证两个受支持的 Element Plus 版本。
 2. `npm publish`（依次发布 `@apform-ui/core` 与 `@apform-ui/themes`；README 打进各自 tarball）
 3. `bash scripts/deploy-to-pyflow.sh`（rsync playground → pyflow）
 4. `node scripts/verify-live-docs.mjs`（线上 JS 含本版号）
 5. `node scripts/verify-npm-readme.mjs`（registry `latest` + npm README「当前版本」= 本地）
+
+发版前记录 core 和 themes 的 npm `latest`、线上文档静态入口和已验证的备份。发版后核对两个包的精确版本和 dist-tag，再执行 `pnpm verify:pack --registry --browser`。如果 npm 已接受某个版本，按实际状态恢复缺失步骤。文档部署失败时使用 `pnpm docs:deploy`，然后检查站点与 npm README。
 
 任一步失败 → 发版未完成。若 npm 暂存未放行，第 5 步会失败并提示去 npmjs 放行。
 

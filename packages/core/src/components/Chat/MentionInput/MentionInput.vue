@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
 /**
  * MentionInput — @ 引用输入壳
  *
@@ -6,6 +8,8 @@
  */
 import { ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import type { MentionChip, MentionResultItem, MentionSearchFn, MentionTab } from './types'
+
+const apformText = useApformText()
 
 const props = withDefaults(
   defineProps<{
@@ -22,10 +26,7 @@ const props = withDefaults(
     searchPlaceholder?: string
   }>(),
   {
-    placeholder: '描述你想要生成的内容...',
     debounceMs: 250,
-    emptyText: '无匹配结果',
-    searchPlaceholder: '搜索引用...',
   },
 )
 
@@ -255,7 +256,7 @@ onBeforeUnmount(() => {
           v-model="searchQuery"
           class="apf-mention-panel-input"
           type="text"
-          :placeholder="searchPlaceholder"
+          :placeholder="searchPlaceholder ?? apformText('ui.searchReferences')"
           autocomplete="off"
         />
       </div>
@@ -299,7 +300,7 @@ onBeforeUnmount(() => {
           </div>
         </template>
         <div v-else-if="searchQuery.trim()" class="apf-mention-empty">
-          {{ emptyText }}
+          {{ emptyText ?? apformText('ui.noMatch') }}
         </div>
       </div>
     </div>
@@ -315,7 +316,7 @@ onBeforeUnmount(() => {
         <button
           type="button"
           class="apf-mention-chip-remove"
-          aria-label="移除引用"
+          :aria-label="apformText('ui.removeReference')"
           @click="removeMention(idx)"
         >
           ×
@@ -327,7 +328,7 @@ onBeforeUnmount(() => {
       ref="textareaRef"
       v-model="inputText"
       class="apf-mention-textarea"
-      :placeholder="placeholder"
+      :placeholder="placeholder ?? apformText('ui.describeContent')"
       :disabled="disabled || loading"
       rows="1"
       @input="handleInput"

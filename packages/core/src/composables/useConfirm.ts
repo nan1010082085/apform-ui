@@ -17,9 +17,11 @@
  *   if (ok) { ... }
  */
 import { ElMessageBox } from 'element-plus'
+import { useApformScope } from '../scope/context'
+import { useApformText } from '../scope/messages'
 
 export interface ConfirmOptions {
-  /** 标题（默认 '确认操作'） */
+  /** 标题（默认 text('dialog.confirmTitle')） */
   title?: string
   /** 类型（默认 'warning'） */
   type?: 'info' | 'warning' | 'success'
@@ -30,17 +32,21 @@ export interface ConfirmOptions {
 }
 
 export function useConfirm() {
+  const scope = useApformScope()
+  const text = useApformText()
   /**
    * 通用确认弹框
    * @returns true 表示确认，false 表示取消
    */
   async function confirm(message: string, options: ConfirmOptions = {}): Promise<boolean> {
     const {
-      title = '确认操作',
+      title = text('dialog.confirmTitle'),
     type = 'warning',
-      confirmButtonText = '确定',
-      cancelButtonText = '取消',
+      confirmButtonText = text('dialog.confirm'),
+      cancelButtonText = text('dialog.cancel'),
     } = options
+
+    if (scope) return scope.confirm(message, { title, type, confirmButtonText, cancelButtonText })
 
     try {
       await ElMessageBox.confirm(message, title, {
@@ -58,10 +64,10 @@ export function useConfirm() {
    * 删除确认（danger 类型，红色确认按钮）
    */
   async function confirmDelete(target: string, options: Omit<ConfirmOptions, 'type'> = {}): Promise<boolean> {
-    return confirm(`此操作将永久删除${target}，是否继续？`, {
-      title: '确认删除',
-    type: 'warning', // Element Plus 不支持 'danger'，使用 'warning' 替代
-      confirmButtonText: '确认删除',
+    return confirm(text('dialog.deletePrompt', { target }), {
+      title: text('dialog.deleteTitle'),
+      type: 'warning',
+      confirmButtonText: text('dialog.deleteTitle'),
       ...options,
     })
   }
@@ -71,8 +77,8 @@ export function useConfirm() {
    */
   async function confirmDanger(message: string, options: Omit<ConfirmOptions, 'type'> = {}): Promise<boolean> {
     return confirm(message, {
-      title: '确认操作',
-    type: 'warning', // Element Plus 不支持 'danger'，使用 'warning' 替代
+      title: text('dialog.confirmTitle'),
+      type: 'warning',
       ...options,
     })
   }

@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
+import { ElButton, ElDatePicker, ElInput, ElOption, ElPopover, ElSelect, ElTag } from 'element-plus'
 /**
  * ConversationSearchBar — 对话搜索栏（纯 UI）
  *
@@ -11,8 +14,9 @@ import type {
   ConversationSearchSourceOption,
 } from './types'
 
+const apformText = useApformText()
+
 const DEFAULT_SOURCE_OPTIONS: ConversationSearchSourceOption[] = [
-  { value: '', label: '全部来源' },
   { value: 'editor', label: 'Editor' },
   { value: 'flow', label: 'Flow' },
   { value: 'standalone', label: 'AI' },
@@ -40,7 +44,6 @@ const props = withDefaults(
     startDate: '',
     endDate: '',
     filtersExpanded: false,
-    placeholder: '搜索对话...',
   },
 )
 
@@ -57,7 +60,7 @@ const emit = defineEmits<{
 }>()
 
 const resolvedSourceOptions = computed(
-  () => props.sourceOptions ?? DEFAULT_SOURCE_OPTIONS,
+  () => props.sourceOptions ?? [{ value: '', label: apformText('ui.allSources') }, ...DEFAULT_SOURCE_OPTIONS],
 )
 
 const hasActiveFilters = computed(
@@ -144,7 +147,7 @@ function onDateChange(which: 'start' | 'end', value: string | null): void {
     <div :class="$style.searchRow">
       <el-input
         :model-value="modelValue"
-        :placeholder="placeholder"
+        :placeholder="placeholder ?? apformText('ui.searchChats')"
         size="small"
         clearable
         @update:model-value="(v: string) => emit('update:modelValue', v)"
@@ -175,11 +178,11 @@ function onDateChange(which: 'start' | 'end', value: string | null): void {
         </template>
         <div :class="$style.filterPanel">
           <div :class="$style.filterRow">
-            <span :class="$style.filterLabel">来源</span>
+            <span :class="$style.filterLabel">{{ apformText('ui.source') }}</span>
             <el-select
               :model-value="sourceFilter"
               size="small"
-              placeholder="全部"
+              :placeholder="apformText('ui.all')"
               style="flex: 1"
               @update:model-value="(v: string) => emit('update:sourceFilter', v)"
             >
@@ -192,11 +195,11 @@ function onDateChange(which: 'start' | 'end', value: string | null): void {
             </el-select>
           </div>
           <div :class="$style.filterRow">
-            <span :class="$style.filterLabel">时间</span>
+            <span :class="$style.filterLabel">{{ apformText('ui.time') }}</span>
             <el-date-picker
               :model-value="startDate || null"
               type="date"
-              placeholder="开始"
+              :placeholder="apformText('ui.start')"
               size="small"
               value-format="YYYY-MM-DD"
               style="flex: 1"
@@ -206,7 +209,7 @@ function onDateChange(which: 'start' | 'end', value: string | null): void {
             <el-date-picker
               :model-value="endDate || null"
               type="date"
-              placeholder="结束"
+              :placeholder="apformText('ui.end')"
               size="small"
               value-format="YYYY-MM-DD"
               style="flex: 1"
@@ -218,9 +221,9 @@ function onDateChange(which: 'start' | 'end', value: string | null): void {
     </div>
 
     <div v-if="panelVisible" :class="$style.results">
-      <div v-if="searching" :class="$style.empty">搜索中...</div>
+      <div v-if="searching" :class="$style.empty">{{ apformText('ui.searching') }}</div>
       <template v-else-if="results.length > 0">
-        <div :class="$style.resultCount">找到 {{ total }} 条结果</div>
+        <div :class="$style.resultCount">{{ apformText('ui.searchResultCount', { n: total }) }}</div>
         <div
           v-for="conv in results"
           :key="conv.id"
@@ -236,7 +239,7 @@ function onDateChange(which: 'start' | 'end', value: string | null): void {
           </span>
         </div>
       </template>
-      <div v-else :class="$style.empty">无匹配对话</div>
+      <div v-else :class="$style.empty">{{ apformText('ui.noConversations') }}</div>
     </div>
   </div>
 </template>

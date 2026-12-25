@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+const apformText = useApformText()
+
 /**
  * JsonCard — JSON 摘要卡片
  */
@@ -46,7 +49,7 @@ const summary = computed(() => {
       return `${obj.nodes.length} 个节点, ${edgeCount} 条连线`
     }
     const keys = Object.keys(obj)
-    return `${keys.length} 个字段${keys.length ? ` (${keys.slice(0, 3).join(', ')}${keys.length > 3 ? '...' : ''})` : ''}`
+    return `${apformText('ui.fieldsCount', { n: keys.length })}${keys.length ? ` (${keys.slice(0, 3).join(', ')}${keys.length > 3 ? '...' : ''})` : ''}`
   }
   return String(data)
 })

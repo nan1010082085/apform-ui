@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
 /**
  * MessageBubble — 单条消息气泡（含附件预览弹层）
  */
@@ -9,6 +11,8 @@ import MessageParts from '../message/MessageParts.vue'
 import MessageAttachmentList from '../message/MessageAttachmentList.vue'
 import DocumentSummaryList from '../message/DocumentSummaryList.vue'
 import AttachmentPreviewModal from '../message/AttachmentPreviewModal.vue'
+
+const apformText = useApformText()
 
 const props = defineProps<{
   message: Message
@@ -75,8 +79,8 @@ const isAssistant = computed(() => props.message.role === 'assistant')
 
 function statusLabel(status: string): string {
   return {
-    PENDING: '排队中', RUNNING: '正在处理', WAITING_INPUT: '等待你的确认',
-    COMPLETED: '已完成', FAILED: '处理失败', CANCELLED: '已取消',
+    PENDING: apformText('ui.queued'), RUNNING: apformText('ui.processing'), WAITING_INPUT: apformText('ui.awaitConfirmation'),
+    COMPLETED: apformText('ui.complete'), FAILED: apformText('ui.processingFailed'), CANCELLED: apformText('ui.cancelled'),
   }[status] || status
 }
 
@@ -87,19 +91,19 @@ function statusClass(status: string): string {
   }[status] || 'apf-chip-cancelled'
 }
 
-const DEFAULT_WAITING_ACTIONS = [
-  { action: 'approve', label: '确认继续', style: 'primary' },
-  { action: 'reject', label: '需要修改', style: 'danger' },
+const defaultWaitingActions = () => [
+  { action: 'approve', label: apformText('ui.confirmProceed'), style: 'primary' },
+  { action: 'reject', label: apformText('ui.requestChanges'), style: 'danger' },
 ]
 
 const waiting = computed<WaitingPayload | null>(() => {
   if (props.message.status !== 'WAITING_INPUT') return null
   const fromRun = props.run?.waiting
   if (fromRun) {
-    const actions = fromRun.actions?.length ? fromRun.actions : DEFAULT_WAITING_ACTIONS
-    return { prompt: fromRun.prompt || '请确认后继续。', fields: fromRun.fields || [], actions, dangerous: Boolean(fromRun.dangerous) }
+    const actions = fromRun.actions?.length ? fromRun.actions : defaultWaitingActions()
+    return { prompt: fromRun.prompt || apformText('ui.confirmBeforeProceed'), fields: fromRun.fields || [], actions, dangerous: Boolean(fromRun.dangerous) }
   }
-  return { prompt: '请确认后继续。', fields: [], actions: DEFAULT_WAITING_ACTIONS, dangerous: false }
+  return { prompt: apformText('ui.confirmBeforeProceed'), fields: [], actions: defaultWaitingActions(), dangerous: false }
 })
 
 const displayContent = computed(() => props.message.content || '')
@@ -153,7 +157,7 @@ function downloadContent() {
 
 function toolStatus(tool: { error?: string; result?: unknown }): string {
   if (tool.error) return '失败'
-  if (tool.result !== undefined) return '已完成'
+  if (tool.result !== undefined) return apformText('ui.complete')
   return '处理中'
 }
 
@@ -187,7 +191,7 @@ function toggleTools() { toolsOpen.value = !toolsOpen.value }
 
       <!-- 正文 -->
       <div v-if="showTyping" class="apf-typing">
-        <span class="apf-status-text">正在处理</span>
+        <span class="apf-status-text">{{ apformText('ui.processing') }}</span>
         <span class="apf-dots"><i /><i /><i /></span>
       </div>
 
@@ -209,29 +213,29 @@ function toggleTools() { toolsOpen.value = !toolsOpen.value }
             :attachments="previewAttachments"
             @preview="openPreview"
           />
-          <p v-if="!hasContentSlot && isAssistant && message.status === 'RUNNING' && displayContent" class="apf-inline-progress">仍在处理…</p>
+          <p v-if="!hasContentSlot && isAssistant && message.status === 'RUNNING' && displayContent" class="apf-inline-progress">{{ apformText('ui.stillProcessing') }}</p>
         </div>
 
         <div v-if="!hasContentSlot && isAssistant && message.status === 'COMPLETED'" class="apf-result-actions">
-          <button class="apf-icon-btn" type="button" aria-label="复制" @click="copyContent">
+          <button class="apf-icon-btn" type="button" :aria-label="apformText('ui.copy')" @click="copyContent">
             <svg viewBox="0 0 16 16" width="14" height="14"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3.5 10.5V3.5h7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
           </button>
-          <button class="apf-icon-btn" type="button" aria-label="下载" @click="downloadContent">
+          <button class="apf-icon-btn" type="button" :aria-label="apformText('ui.download')" @click="downloadContent">
             <svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 2.5v7.2M5.2 7.5 8 10.3l2.8-2.8M3.5 13h9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <button v-if="message.thinking || message.toolCalls?.length" class="apf-text-link" type="button" @click="emit('open-process')">处理信息</button>
+          <button v-if="message.thinking || message.toolCalls?.length" class="apf-text-link" type="button" @click="emit('open-process')">{{ apformText('ui.processingInfo') }}</button>
         </div>
 
         <div v-if="!hasContentSlot && isAssistant && message.status === 'FAILED'" class="apf-fail-actions">
-          <button class="apf-icon-btn" type="button" aria-label="重试" @click="emit('retry')">
+          <button class="apf-icon-btn" type="button" :aria-label="apformText('ui.retry')" @click="emit('retry')">
             <svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.2 8a4.8 4.8 0 0 1 8.3-3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M12.8 8a4.8 4.8 0 0 1-8.3 3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M11.2 2.6v2.6h-2.6M4.8 13.4v-2.6h2.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
         </div>
       </div>
 
-      <div v-else-if="!hasContentSlot && isAssistant && message.status === 'WAITING_INPUT' && !showBody" class="apf-bubble apf-waiting-hint">请在下方确认后继续。</div>
-      <div v-else-if="!hasContentSlot && isAssistant && message.status === 'FAILED' && !showBody" class="apf-bubble apf-failed-hint">处理失败</div>
-      <div v-else-if="!hasContentSlot && isAssistant && message.status === 'CANCELLED' && !showBody" class="apf-bubble apf-cancelled-hint">已取消</div>
+      <div v-else-if="!hasContentSlot && isAssistant && message.status === 'WAITING_INPUT' && !showBody" class="apf-bubble apf-waiting-hint">{{ apformText('ui.confirmContinue') }}</div>
+      <div v-else-if="!hasContentSlot && isAssistant && message.status === 'FAILED' && !showBody" class="apf-bubble apf-failed-hint">{{ apformText('ui.processingFailed') }}</div>
+      <div v-else-if="!hasContentSlot && isAssistant && message.status === 'CANCELLED' && !showBody" class="apf-bubble apf-cancelled-hint">{{ apformText('ui.cancelled') }}</div>
 
       <!-- 附件预览弹层（Bubble 内嵌，避免宿主漏接） -->
       <AttachmentPreviewModal
@@ -244,7 +248,7 @@ function toggleTools() { toolsOpen.value = !toolsOpen.value }
       <!-- 思考过程（#content 时由业务步骤区渲染） -->
       <div v-if="!hasContentSlot && isAssistant && message.thinking?.trim()" class="apf-detail-block" :class="{ open: thinkingOpen, streaming: isThinkingStream }">
         <button type="button" class="apf-detail-summary" :aria-expanded="thinkingOpen" @click="toggleThinking">
-          <span class="apf-chevron" /><span>思考过程</span>
+          <span class="apf-chevron" /><span>{{ apformText('ui.thoughtProcess') }}</span>
           <span v-if="isThinkingStream" class="apf-live-dot" />
         </button>
         <div class="apf-detail-collapse">
@@ -257,7 +261,7 @@ function toggleTools() { toolsOpen.value = !toolsOpen.value }
       <!-- 处理步骤 -->
       <div v-if="!hasContentSlot && isAssistant && message.toolCalls?.length" class="apf-detail-block" :class="{ open: toolsOpen }">
         <button type="button" class="apf-detail-summary" :aria-expanded="toolsOpen" @click="toggleTools">
-          <span class="apf-chevron" /><span>处理步骤（{{ message.toolCalls.length }}）</span>
+          <span class="apf-chevron" /><span>{{ apformText('ui.stepCount', { n: message.toolCalls.length }) }}</span>
         </button>
         <div class="apf-detail-collapse">
           <div class="apf-detail-collapse-inner">
@@ -274,14 +278,14 @@ function toggleTools() { toolsOpen.value = !toolsOpen.value }
         <span v-if="isAssistant && message.status !== 'COMPLETED' && message.status !== 'CANCELLED'" class="apf-chip" :class="statusClass(message.status)">
           <i />{{ statusLabel(message.status) }}
         </span>
-        <span v-else-if="isAssistant && message.status === 'COMPLETED'" class="apf-chip apf-chip-success"><i />已完成</span>
+        <span v-else-if="isAssistant && message.status === 'COMPLETED'" class="apf-chip apf-chip-success"><i />{{ apformText('ui.complete') }}</span>
       </template>
 
       <!-- 确认操作 -->
       <div v-if="!hasContentSlot && waiting" class="apf-inline-approval" :class="{ 'apf-dangerous-approval': waiting.dangerous }">
         <div class="apf-approval-head">
-          <span class="apf-approval-title">需要你的确认</span>
-          <span v-if="waiting.dangerous" class="apf-approval-danger-tag">需谨慎</span>
+          <span class="apf-approval-title">{{ apformText('ui.yourConfirmation') }}</span>
+          <span v-if="waiting.dangerous" class="apf-approval-danger-tag">{{ apformText('ui.risky') }}</span>
         </div>
         <p class="apf-approval-prompt">{{ waiting.prompt }}</p>
         <div class="apf-approval-actions">

@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
+import { ElOption, ElSelect } from 'element-plus'
 /**
  * ExpertPicker — 专家/智能体紧凑下拉（纯 props，对齐 ModelPicker）
  *
@@ -6,6 +9,8 @@
  * 空串表示「通用」（不传 expertId）；与卡片式 AssistantPicker 分工不同。
  */
 import type { ExpertPickerItem } from './types'
+
+const apformText = useApformText()
 
 withDefaults(
   defineProps<{
@@ -22,8 +27,6 @@ withDefaults(
   }>(),
   {
     loading: false,
-    generalLabel: '通用',
-    placeholder: '专家',
   },
 )
 
@@ -46,10 +49,10 @@ function onChange(value: string) {
     <el-select
       :model-value="modelValue || ''"
       :disabled="loading"
-      :placeholder="placeholder"
+      :placeholder="placeholder ?? apformText('ui.expert')"
       @update:model-value="onChange"
     >
-      <el-option :label="generalLabel" value="" />
+      <el-option :label="generalLabel ?? apformText('ui.general')" value="" />
       <el-option
         v-for="expert in experts"
         :key="expert.id"
