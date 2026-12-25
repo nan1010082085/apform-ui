@@ -1,8 +1,13 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
+import { ElInputNumber, ElSlider } from 'element-plus'
 /**
  * ThresholdSlider — 告警阈值配置滑块
  */
 import { computed } from 'vue'
+
+const apformText = useApformText()
 
 /** 阈值类型 */
 export type ThresholdType = 'errorRate' | 'latency' | 'eventCount' | 'timeout'
@@ -13,8 +18,8 @@ const TYPE_CONFIG: Record<
 > = {
   errorRate: { unit: '%', min: 0, max: 100, step: 1, suggest: 5 },
   latency: { unit: 'ms', min: 100, max: 30000, step: 100, suggest: 2000 },
-  eventCount: { unit: '次/5分钟', min: 10, max: 10000, step: 10, suggest: 100 },
-  timeout: { unit: '分钟', min: 1, max: 60, step: 1, suggest: 3 },
+  eventCount: { unit: 'ui.eventsPerFiveMinutes', min: 10, max: 10000, step: 10, suggest: 100 },
+  timeout: { unit: 'ui.minutesUnit', min: 1, max: 60, step: 1, suggest: 3 },
 }
 
 const props = withDefaults(
@@ -63,8 +68,8 @@ function onChange(value: number | number[]) {
 <template>
   <div class="apf-threshold-slider" :class="{ 'is-disabled': disabled }">
     <div class="apf-threshold-slider__meta">
-      <span class="apf-threshold-slider__unit">{{ config.unit }}</span>
-      <span class="apf-threshold-slider__hint">建议 {{ config.suggest }}{{ config.unit }}</span>
+      <span class="apf-threshold-slider__unit">{{ apformText(config.unit) }}</span>
+      <span class="apf-threshold-slider__hint">{{ apformText('ui.suggestedThreshold', { n: config.suggest, unit: apformText(config.unit) }) }}</span>
     </div>
     <div class="apf-threshold-slider__row">
       <el-slider

@@ -1,8 +1,12 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
 /**
  * MessageActionBar — 消息操作栏（复制 / 重生成 / 反馈）
  */
 import { ref, watch } from 'vue'
+
+const apformText = useApformText()
 
 const props = withDefaults(
   defineProps<{
@@ -76,8 +80,8 @@ function handleFeedback(type: 'positive' | 'negative'): void {
       v-if="showCopy"
       type="button"
       class="apf-msg-actions__btn"
-      title="复制"
-      aria-label="复制"
+      :title="apformText('ui.copy')"
+      :aria-label="apformText('ui.copy')"
       @click="handleCopy"
     >
       <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
@@ -89,8 +93,8 @@ function handleFeedback(type: 'positive' | 'negative'): void {
       v-if="showRegenerate"
       type="button"
       class="apf-msg-actions__btn"
-      title="重新生成"
-      aria-label="重新生成"
+      :title="apformText('ui.regenerate')"
+      :aria-label="apformText('ui.regenerate')"
       @click="emit('regenerate')"
     >
       <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
@@ -103,8 +107,8 @@ function handleFeedback(type: 'positive' | 'negative'): void {
       type="button"
       class="apf-msg-actions__btn"
       :class="{ 'is-active': currentFeedback === 'positive' }"
-      title="点赞"
-      aria-label="点赞"
+      :title="apformText('ui.thumbsUp')"
+      :aria-label="apformText('ui.thumbsUp')"
       @click="handleFeedback('positive')"
     >
       <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
@@ -116,8 +120,8 @@ function handleFeedback(type: 'positive' | 'negative'): void {
       type="button"
       class="apf-msg-actions__btn apf-msg-actions__btn--down"
       :class="{ 'is-active': currentFeedback === 'negative' }"
-      title="点踩"
-      aria-label="点踩"
+      :title="apformText('ui.thumbsDown')"
+      :aria-label="apformText('ui.thumbsDown')"
       @click="handleFeedback('negative')"
     >
       <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">

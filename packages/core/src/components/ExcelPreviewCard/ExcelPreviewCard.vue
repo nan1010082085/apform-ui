@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
 /**
  * ExcelPreviewCard — Excel 表格预览
  *
@@ -7,6 +9,8 @@
  */
 import { computed, ref, watch } from 'vue'
 import { tryLoadXlsx } from '../../utils/optionalPeers'
+
+const apformText = useApformText()
 
 const props = withDefaults(
   defineProps<{
@@ -95,7 +99,7 @@ async function parseBuffer(buffer: ArrayBuffer) {
   const xlsx = await tryLoadXlsx()
   if (!xlsx) {
     useParsed.value = false
-    internalError.value = '未安装 xlsx，无法解析 Excel（可改用 props 传表数据）'
+    internalError.value = apformText('ui.exportExcel')
     return
   }
   internalLoading.value = true
@@ -112,7 +116,7 @@ async function parseBuffer(buffer: ArrayBuffer) {
     }
   } catch (err) {
     useParsed.value = false
-    internalError.value = err instanceof Error ? err.message : 'Excel 解析失败'
+    internalError.value = err instanceof Error ? err.message : apformText('ui.parseExcel')
   } finally {
     internalLoading.value = false
   }
@@ -141,7 +145,7 @@ watch(
       await parseBuffer(await resp.arrayBuffer())
     } catch (err) {
       useParsed.value = false
-      internalError.value = err instanceof Error ? err.message : 'Excel 加载失败'
+      internalError.value = err instanceof Error ? err.message : apformText('ui.loadExcel')
       internalLoading.value = false
     }
   },
@@ -201,19 +205,18 @@ const errorView = computed(() =>
         </button>
       </div>
       <div v-if="totalView > 0" class="apf-excel-preview__info">
-        {{ totalView }} 行
-        <span v-if="totalView > maxPreviewRows">（显示前 {{ maxPreviewRows }} 行）</span>
+        {{ totalView > maxPreviewRows ? apformText('ui.previewRows', { n: totalView, max: maxPreviewRows }) : apformText('ui.rowsCount', { n: totalView }) }}
       </div>
     </div>
 
-    <div v-if="loadingView" class="apf-excel-preview__state">加载中...</div>
+    <div v-if="loadingView" class="apf-excel-preview__state">{{ apformText('ui.loadingDots') }}</div>
     <div v-else-if="errorView" class="apf-excel-preview__state apf-excel-preview__state--error">{{ errorView }}</div>
     <div v-else-if="headersView.length" class="apf-excel-preview__table-wrap">
       <table class="apf-excel-preview__table">
         <thead>
           <tr>
             <th class="apf-excel-preview__row-num">#</th>
-            <th v-for="(h, i) in headersView" :key="i">{{ h || `列${i + 1}` }}</th>
+            <th v-for="(h, i) in headersView" :key="i">{{ h || apformText('ui.columnNumber', { n: i + 1 }) }}</th>
           </tr>
         </thead>
         <tbody>
@@ -224,7 +227,7 @@ const errorView = computed(() =>
         </tbody>
       </table>
     </div>
-    <div v-else class="apf-excel-preview__state">无数据</div>
+    <div v-else class="apf-excel-preview__state">{{ apformText('ui.emptyData') }}</div>
   </div>
 </template>
 

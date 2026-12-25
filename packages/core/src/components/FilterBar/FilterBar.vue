@@ -1,4 +1,9 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
+import { ElButton } from 'element-plus'
+
+const apformText = useApformText()
 /**
  * FilterBar — 列表页筛选条
  *
@@ -23,8 +28,8 @@ const emit = defineEmits<{
     </div>
     <div class="apf-filter-bar__actions">
       <slot name="actions">
-        <el-button type="primary" @click="emit('search')">查询</el-button>
-        <el-button @click="emit('reset')">重置</el-button>
+        <el-button type="primary" @click="emit('search')">{{ apformText('ui.search') }}</el-button>
+        <el-button @click="emit('reset')">{{ apformText('ui.reset') }}</el-button>
       </slot>
     </div>
   </div>

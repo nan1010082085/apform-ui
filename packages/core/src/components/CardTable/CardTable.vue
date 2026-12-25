@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ElLoadingDirective as vLoading } from 'element-plus'
 /**
  * CardTable — 卡片式表格/内容容器
  */

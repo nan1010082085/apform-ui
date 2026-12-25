@@ -1,10 +1,14 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
 /**
  * DocumentSummaryList — 文档摘要卡片列表
  *
  * 可点击项需能匹配到 attachments 池中的附件。
  */
 import type { MessageDocumentSummary, MessageAttachment } from '../../../types'
+
+const apformText = useApformText()
 
 const props = defineProps<{
   summaries: MessageDocumentSummary[]
@@ -59,7 +63,7 @@ function isClickable(doc: MessageDocumentSummary): boolean {
       :class="{ 'apf-clickable': isClickable(doc) }"
       :role="isClickable(doc) ? 'button' : undefined"
       :tabindex="isClickable(doc) ? 0 : undefined"
-      :aria-label="isClickable(doc) ? `预览 ${doc.filename}` : undefined"
+      :aria-label="isClickable(doc) ? apformText('ui.filePreview', { name: doc.filename }) : undefined"
       @click="onDocClick(doc)"
       @keydown.enter="onDocClick(doc)"
       @keydown.space.prevent="onDocClick(doc)"
@@ -73,8 +77,8 @@ function isClickable(doc: MessageDocumentSummary): boolean {
       <div class="apf-doc-body">
         <strong class="apf-doc-name">{{ doc.filename }}</strong>
         <p class="apf-doc-summary">{{ doc.summary }}</p>
-        <span v-if="doc.pageCount" class="apf-doc-meta">{{ doc.pageCount }} 页</span>
-        <span v-if="!isClickable(doc)" class="apf-doc-hint">无对应附件，请从附件列表打开</span>
+        <span v-if="doc.pageCount" class="apf-doc-meta">{{ apformText('ui.pagesCount', { n: doc.pageCount }) }}</span>
+        <span v-if="!isClickable(doc)" class="apf-doc-hint">{{ apformText('ui.noAttachments') }}</span>
       </div>
     </article>
   </div>

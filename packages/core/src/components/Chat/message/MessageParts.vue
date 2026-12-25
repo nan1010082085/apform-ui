@@ -1,6 +1,10 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { renderMarkdown, splitTextAndCodeBlocks, type TextPart } from '../../../utils/textParser'
+
+const apformText = useApformText()
 
 const props = defineProps<{ content: string }>()
 
@@ -108,12 +112,12 @@ onBeforeUnmount(() => {
 
       <div v-else-if="part.type === 'artifact'" class="apf-artifact-card" :class="{ 'apf-json': part.isJson }">
         <div class="apf-artifact-head">
-          <span class="apf-artifact-badge">工件 · {{ fenceLabel(part) }}</span>
+          <span class="apf-artifact-badge">{{ apformText('ui.artifact') }} · {{ fenceLabel(part) }}</span>
           <div class="apf-part-actions">
-            <button class="apf-icon-btn" type="button" aria-label="复制" @click="copyPart(part.display)">
+            <button class="apf-icon-btn" type="button" :aria-label="apformText('ui.copy')" @click="copyPart(part.display)">
               <svg viewBox="0 0 16 16" width="13" height="13"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3.5 10.5V3.5h7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
             </button>
-            <button class="apf-icon-btn" type="button" aria-label="下载" @click="downloadPart(part)">
+            <button class="apf-icon-btn" type="button" :aria-label="apformText('ui.download')" @click="downloadPart(part)">
               <svg viewBox="0 0 16 16" width="13" height="13"><path d="M8 2.5v7.2M5.2 7.5 8 10.3l2.8-2.8M3.5 13h9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
           </div>
@@ -125,10 +129,10 @@ onBeforeUnmount(() => {
         <div class="apf-code-head">
           <span class="apf-code-lang">{{ fenceLabel(part) }}</span>
           <div class="apf-part-actions">
-            <button class="apf-icon-btn" type="button" aria-label="复制" @click="copyPart(part.display)">
+            <button class="apf-icon-btn" type="button" :aria-label="apformText('ui.copy')" @click="copyPart(part.display)">
               <svg viewBox="0 0 16 16" width="13" height="13"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3.5 10.5V3.5h7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
             </button>
-            <button class="apf-icon-btn" type="button" aria-label="下载" @click="downloadPart(part)">
+            <button class="apf-icon-btn" type="button" :aria-label="apformText('ui.download')" @click="downloadPart(part)">
               <svg viewBox="0 0 16 16" width="13" height="13"><path d="M8 2.5v7.2M5.2 7.5 8 10.3l2.8-2.8M3.5 13h9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
           </div>

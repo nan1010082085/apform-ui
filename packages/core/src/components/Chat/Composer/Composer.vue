@@ -1,8 +1,12 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
 import { computed, onBeforeUnmount, ref, nextTick, useSlots } from 'vue'
 import type { PendingAttachment } from '../../../types'
 import { PromptOptimizeButton } from '../PromptOptimizeButton'
 import type { ControlShape, PromptOptimizeConfig, PromptOptimizeSlotProps } from '../PromptOptimizeButton'
+
+const apformText = useApformText()
 
 const props = withDefaults(
   defineProps<{
@@ -204,8 +208,8 @@ defineExpose({
           <div v-for="att in pending" :key="att.id" class="apf-pending-chip" :class="att.status">
             <img v-if="att.previewUrl" :src="att.previewUrl" alt="" class="apf-pending-thumb" />
             <span class="apf-pending-name">{{ att.filename }}</span>
-            <span v-if="att.status === 'uploading'" class="apf-pending-status">上传中</span>
-            <span v-else-if="att.status === 'error'" class="apf-pending-status apf-error">{{ att.error || '失败' }}</span>
+            <span v-if="att.status === 'uploading'" class="apf-pending-status">{{ apformText('ui.uploading') }}</span>
+            <span v-else-if="att.status === 'error'" class="apf-pending-status apf-error">{{ att.error || apformText('status.failed') }}</span>
             <button type="button" class="apf-pending-remove" @click="removePending(att.id)">×</button>
           </div>
         </div>
@@ -215,7 +219,7 @@ defineExpose({
           v-if="showTextarea"
           ref="textareaRef"
           v-model="input"
-          :placeholder="placeholder || '输入消息…'"
+          :placeholder="placeholder || apformText('ui.inputMessage')"
           :disabled="disabled || optimizing"
           @input="autoResize"
           @keydown="onEnter"
@@ -230,7 +234,7 @@ defineExpose({
             class="apf-cap-btn"
             :class="actionShape === 'square' ? 'apf-cap-btn--square' : 'apf-cap-btn--round'"
             type="button"
-            aria-label="添加文件"
+            :aria-label="apformText('ui.attachments')"
             :disabled="disabled || uploading || optimizing"
             @click="triggerUpload"
           >
@@ -255,7 +259,7 @@ defineExpose({
               class="apf-send-btn"
               :class="actionShape === 'square' ? 'apf-send-btn--square' : 'apf-send-btn--round'"
               :disabled="!canSend"
-              title="发送"
+              :title="apformText('ui.send')"
             >↗</button>
           </div>
         </slot>
@@ -263,15 +267,15 @@ defineExpose({
     </div>
     <div v-if="!hideMeta" class="apf-composer-meta">
       <div class="apf-cap-row">
-        <span class="apf-cap-chip">文本</span>
-        <span v-if="supportsFile" class="apf-cap-chip">文件</span>
-        <span v-if="hitlCapable" class="apf-cap-chip">需要确认</span>
+        <span class="apf-cap-chip">{{ apformText('ui.text') }}</span>
+        <span v-if="supportsFile" class="apf-cap-chip">{{ apformText('ui.file') }}</span>
+        <span v-if="hitlCapable" class="apf-cap-chip">{{ apformText('ui.requiresConfirmation') }}</span>
       </div>
       <div class="apf-meta-right">
         <button v-if="wsStatus" type="button" class="apf-ws-status" :class="wsStatus" @click="emit('ws-click')">
           <i class="apf-ws-dot" />
         </button>
-        <small class="apf-hint">Enter 发送 · Shift+Enter 换行</small>
+        <small class="apf-hint">{{ apformText('ui.sendShortcut') }}</small>
       </div>
     </div>
   </form>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ElTable, ElTableColumn } from 'element-plus'
 /**
  * BusinessResultTables — 业务 JSON 结果表格阅览
  */

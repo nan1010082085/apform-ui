@@ -1,6 +1,10 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
 import { ref } from 'vue'
 import type { WaitingPayload } from '../../../types'
+
+const apformText = useApformText()
 
 defineProps<{ waiting: WaitingPayload | null; disabled: boolean }>()
 const emit = defineEmits<{ (e: 'resume', action: string, payload?: string): void }>()
@@ -30,17 +34,17 @@ function submit(action: string) {
         :class="waiting.dangerous ? 'apf-status-dot--danger' : 'apf-status-dot--primary'"
         aria-hidden="true"
       />
-      <span class="apf-title">需要你的操作</span>
-      <span v-if="waiting.dangerous" class="apf-danger-tag">危险操作</span>
+      <span class="apf-title">{{ apformText('ui.yourAction') }}</span>
+      <span v-if="waiting.dangerous" class="apf-danger-tag">{{ apformText('ui.dangerousAction') }}</span>
     </div>
     <p class="apf-prompt">{{ waiting.prompt }}</p>
     <div v-for="f in waiting.fields" :key="f.key" class="apf-field">
       <label>{{ f.label }}</label>
-      <textarea v-if="f.type === 'textarea'" v-model="inputValue" :placeholder="'请输入' + f.label" rows="2"></textarea>
+      <textarea v-if="f.type === 'textarea'" v-model="inputValue" :placeholder="apformText('search.enter', { label: f.label })" rows="2"></textarea>
       <select v-else-if="f.type === 'select' && f.options.length" v-model="inputValue">
         <option v-for="o in f.options" :key="o" :value="o">{{ o }}</option>
       </select>
-      <input v-else v-model="inputValue" :placeholder="'请输入' + f.label" />
+      <input v-else v-model="inputValue" :placeholder="apformText('search.enter', { label: f.label })" />
     </div>
     <div class="apf-actions">
       <button

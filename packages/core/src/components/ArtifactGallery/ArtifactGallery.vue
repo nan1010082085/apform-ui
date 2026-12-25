@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
 /**
  * ArtifactGallery — 统一产物画廊（图 / 视频 / JSON / 文本 / 文件）
  *
@@ -15,6 +17,8 @@ import { JsonCard } from '../JsonCard'
 import { JsonDetailDialog } from '../JsonDetailDialog'
 import { StructuredJsonPreview } from '../StructuredJsonPreview'
 import { parseStructuredJsonContent } from '../../utils/structuredJson'
+
+const apformText = useApformText()
 
 const props = withDefaults(
   defineProps<{
@@ -110,7 +114,7 @@ function openJson(item: ArtifactItem) {
       <JsonCard
         v-for="j in plainJsons"
         :key="j.id"
-        :title="j.label || 'JSON 输出'"
+        :title="j.label || apformText('ui.jsonOutput')"
         :content="j.text"
         @open-detail="openJson(j)"
       />
@@ -137,7 +141,7 @@ function openJson(item: ArtifactItem) {
 
     <JsonDetailDialog
       v-model="jsonDialogVisible"
-      :title="activeJson?.label || 'JSON 详情'"
+      :title="activeJson?.label || apformText('ui.jsonDetails')"
       :content="activeJson?.text"
     />
   </div>

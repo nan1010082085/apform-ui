@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ElTooltip } from 'element-plus'
 /**
  * TruncatedTooltipText — 截断文本 + tooltip
  */

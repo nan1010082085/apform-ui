@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { useApformScope } from '../../scope/context'
+import { onBeforeUnmount, ref } from 'vue'
+
+const apformScope = useApformScope()
 
 export interface ToastItem {
   id: number
@@ -9,21 +12,24 @@ export interface ToastItem {
 }
 
 const toasts = ref<ToastItem[]>([])
+const timers = new Map<number, ReturnType<typeof setTimeout>>()
 let nextId = 0
 
 function add(message: string, type: ToastItem['type'] = 'info', duration = 3000): void {
   const id = nextId++
   toasts.value.push({ id, message, type })
-  setTimeout(() => remove(id), duration)
+  timers.set(id, setTimeout(() => remove(id), duration))
 }
 
 function remove(id: number): void {
-  const idx = toasts.value.findIndex(t => t.id === id)
-  if (idx >= 0) {
-    toasts.value[idx].removing = true
-    setTimeout(() => {
+  const toast = toasts.value.find(t => t.id === id)
+  if (toast && !toast.removing) {
+    clearTimeout(timers.get(id))
+    toast.removing = true
+    timers.set(id, setTimeout(() => {
       toasts.value = toasts.value.filter(t => t.id !== id)
-    }, 300)
+      timers.delete(id)
+    }, 300))
   }
 }
 
@@ -32,11 +38,15 @@ function showToast(message: string, type: ToastItem['type'] = 'info', duration?:
 }
 
 defineExpose({ show: showToast })
+onBeforeUnmount(() => {
+  for (const timer of timers.values()) clearTimeout(timer)
+  timers.clear()
+})
 </script>
 
 <template>
-  <Teleport to="body">
-    <div :class="$style.container">
+  <Teleport :to="apformScope?.overlayTarget.value ?? 'body'">
+    <div :class="[$style.container, apformScope && $style.scopedContainer]" data-apform-pass-through>
       <TransitionGroup name="toast">
         <div
           v-for="toast in toasts"
@@ -58,6 +68,8 @@ defineExpose({ show: showToast })
 </template>
 
 <style module>
+.scopedContainer.scopedContainer { position: absolute; }
+
 .container {
   position: fixed;
   top: 80px;

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
 /**
  * RagContextPanel — Schema/RAG 上下文选择浮层（纯 UI）
  *
@@ -6,6 +8,8 @@
  */
 import { computed, ref, watch } from 'vue'
 import type { RagContextItem } from './types'
+
+const apformText = useApformText()
 
 const props = withDefaults(
   defineProps<{
@@ -22,11 +26,6 @@ const props = withDefaults(
   {
     loading: false,
     query: '',
-    placeholder: '智能匹配 Schema，如：用户注册表单...',
-    emptyHint: '未找到匹配的 Schema',
-    idleHint: '输入自然语言描述，智能匹配已有 Schema',
-    footerHint: '选择 Schema 注入对话上下文',
-    selectedFooterHint: '已选 {n} 个 Schema 作为上下文',
   },
 )
 
@@ -81,9 +80,9 @@ function scoreTone(score: number): 'high' | 'medium' | 'low' {
 
 const footerText = computed(() => {
   if (props.selected.length > 0) {
-    return props.selectedFooterHint.replace('{n}', String(props.selected.length))
+    return (props.selectedFooterHint ?? apformText('ui.schemaCount')).replace('{n}', String(props.selected.length))
   }
-  return props.footerHint
+  return (props.footerHint ?? apformText('ui.schemaChoose'))
 })
 </script>
 
@@ -106,10 +105,10 @@ const footerText = computed(() => {
       <input
         class="apf-rag-panel__input"
         :value="localQuery"
-        :placeholder="placeholder"
+        :placeholder="placeholder ?? apformText('ui.schemaPrompt')"
         @input="onInput(($event.target as HTMLInputElement).value)"
       />
-      <span v-if="loading" class="apf-rag-panel__spinner" aria-label="加载中" />
+      <span v-if="loading" class="apf-rag-panel__spinner" :aria-label="apformText('ui.loading')" />
     </div>
 
     <div v-if="selected.length > 0" class="apf-rag-panel__chips">
@@ -118,7 +117,7 @@ const footerText = computed(() => {
         <button
           type="button"
           class="apf-rag-panel__chip-remove"
-          title="移除"
+          :title="apformText('ui.remove')"
           @click="emit('remove', item.id)"
         >
           ×
@@ -159,17 +158,17 @@ const footerText = computed(() => {
       </template>
       <div v-else-if="!loading && localQuery.trim()" class="apf-rag-panel__empty">
         <div class="apf-rag-panel__empty-icon">⌕</div>
-        <div>{{ emptyHint }}</div>
+        <div>{{ emptyHint ?? apformText('ui.schemaNoMatch') }}</div>
       </div>
       <div v-else-if="!loading" class="apf-rag-panel__empty">
         <div class="apf-rag-panel__empty-icon">✦</div>
-        <div>{{ idleHint }}</div>
+        <div>{{ idleHint ?? apformText('ui.schemaIdle') }}</div>
       </div>
     </div>
 
     <div class="apf-rag-panel__footer">
       <span>{{ footerText }}</span>
-      <button type="button" class="apf-rag-panel__close" @click="emit('close')">关闭</button>
+      <button type="button" class="apf-rag-panel__close" @click="emit('close')">{{ apformText('ui.close') }}</button>
     </div>
   </div>
 </template>

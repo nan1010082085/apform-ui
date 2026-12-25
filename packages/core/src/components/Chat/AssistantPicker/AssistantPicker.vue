@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
 /**
  * AssistantPicker — 智能体选择器（纯 props，无 Pinia）
  *
@@ -7,6 +9,8 @@
 import { computed } from 'vue'
 import { AppIcon } from '../../AppIcon'
 import type { AssistantPickerItem } from './types'
+
+const apformText = useApformText()
 
 const props = withDefaults(
   defineProps<{
@@ -68,13 +72,13 @@ const empty = computed(() => !props.loading && !props.error && !props.items.leng
 <template>
   <div class="apf-assistant-picker">
     <div v-if="loading" class="apf-assistant-picker__state">
-      <p>正在加载智能体…</p>
+      <p>{{ apformText('ui.loadingAssistant') }}</p>
     </div>
     <div v-else-if="error" class="apf-assistant-picker__state apf-assistant-picker__state--error">
       <p>{{ error }}</p>
     </div>
     <div v-else-if="empty" class="apf-assistant-picker__state">
-      <p>暂无可用智能体</p>
+      <p>{{ apformText('ui.noAssistant') }}</p>
     </div>
     <button
       v-for="item in items"
@@ -90,7 +94,7 @@ const empty = computed(() => !props.loading && !props.error && !props.items.leng
         </span>
         <span class="apf-assistant-picker__info">
           <b>{{ item.name }}</b>
-          <small>{{ item.description || '适合处理一类明确任务' }}</small>
+          <small>{{ item.description || apformText('ui.assistantHint') }}</small>
           <span class="apf-assistant-picker__caps">
             <span
               v-for="c in caps(item)"
@@ -105,7 +109,7 @@ const empty = computed(() => !props.loading && !props.error && !props.items.leng
         class="apf-assistant-picker__choose"
         :class="{ 'is-selected': modelValue === item.id }"
       >
-        {{ modelValue === item.id ? '已选择' : '开始使用' }}
+        {{ modelValue === item.id ? apformText('ui.selected') : apformText('ui.getStarted') }}
       </span>
     </button>
   </div>

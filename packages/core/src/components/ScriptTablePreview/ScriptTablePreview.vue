@@ -1,10 +1,15 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
+import { ElTable, ElTableColumn } from 'element-plus'
 /**
  * ScriptTablePreview — 漫剧剧本表格预览（el-table）
  */
 import { computed, ref } from 'vue'
 import { CardTable } from '../CardTable'
 import { detectStructuredJsonKind, extractEmbeddedJson } from '../../utils/structuredJson'
+
+const apformText = useApformText()
 
 const props = withDefaults(
   defineProps<{
@@ -83,13 +88,13 @@ function copyJson(): void {
     <div class="apf-script-table-preview__header">
       <div class="apf-script-table-preview__title">
         <span aria-hidden="true">📝</span>
-        <strong>{{ script.title || '漫剧剧本' }}</strong>
+        <strong>{{ script.title || apformText('ui.shortVideoScript') }}</strong>
       </div>
       <div class="apf-script-table-preview__meta">
-        <span v-if="script.genre">类型: {{ script.genre }}</span>
-        <span v-if="script.durationRange">时长: {{ script.durationRange }}s</span>
-        <span>角色 {{ script.characters.length }}</span>
-        <span>场景 {{ script.scenes.length }}</span>
+        <span v-if="script.genre">{{ apformText('ui.typePrefix') }} {{ script.genre }}</span>
+        <span v-if="script.durationRange">{{ apformText('ui.durationPrefix') }} {{ script.durationRange }}s</span>
+        <span>{{ apformText('ui.character') }} {{ script.characters.length }}</span>
+        <span>{{ apformText('ui.scene') }} {{ script.scenes.length }}</span>
       </div>
       <button
         v-if="showActions"
@@ -97,7 +102,7 @@ function copyJson(): void {
         class="apf-script-table-preview__action"
         @click="copyJson"
       >
-        复制 JSON
+        {{ apformText('ui.copyJson') }}
       </button>
     </div>
 
@@ -107,39 +112,39 @@ function copyJson(): void {
         :class="{ 'is-active': activeTab === 'info' }"
         @click="activeTab = 'info'"
       >
-        基本信息
+        {{ apformText('ui.basicInfo') }}
       </button>
       <button
         type="button"
         :class="{ 'is-active': activeTab === 'characters' }"
         @click="activeTab = 'characters'"
       >
-        角色 ({{ script.characters.length }})
+        {{ apformText('ui.countedLabel', { label: apformText('ui.character'), n: script.characters.length }) }}
       </button>
       <button
         type="button"
         :class="{ 'is-active': activeTab === 'scenes' }"
         @click="activeTab = 'scenes'"
       >
-        场景 ({{ script.scenes.length }})
+        {{ apformText('ui.countedLabel', { label: apformText('ui.scene'), n: script.scenes.length }) }}
       </button>
     </div>
 
     <div v-if="activeTab === 'info'" class="apf-script-table-preview__info">
       <div class="apf-script-table-preview__info-item">
-        <span>标题</span>
+        <span>{{ apformText('ui.title') }}</span>
         <strong>{{ script.title || '—' }}</strong>
       </div>
       <div class="apf-script-table-preview__info-item">
-        <span>类型</span>
+        <span>{{ apformText('ui.type') }}</span>
         <strong>{{ script.genre || '—' }}</strong>
       </div>
       <div class="apf-script-table-preview__info-item">
-        <span>基调</span>
+        <span>{{ apformText('ui.tone') }}</span>
         <strong>{{ script.tone || '—' }}</strong>
       </div>
       <div class="apf-script-table-preview__info-item">
-        <span>成片时长</span>
+        <span>{{ apformText('ui.runtime') }}</span>
         <strong>{{ script.clipDurationSec || '—' }}s</strong>
       </div>
     </div>
@@ -153,10 +158,10 @@ function copyJson(): void {
       max-height="360"
       empty-text="暂无角色"
     >
-      <el-table-column prop="name" label="姓名" min-width="100" />
-      <el-table-column prop="gender" label="性别" width="72" />
-      <el-table-column prop="age" label="年龄" width="72" />
-      <el-table-column label="外貌" min-width="180" show-overflow-tooltip>
+      <el-table-column prop="name" :label="apformText('ui.name')" min-width="100" />
+      <el-table-column prop="gender" :label="apformText('ui.gender')" width="72" />
+      <el-table-column prop="age" :label="apformText('ui.age')" width="72" />
+      <el-table-column :label="apformText('ui.appearance')" min-width="180" show-overflow-tooltip>
         <template #default="{ row }">{{ row.appearance || '—' }}</template>
       </el-table-column>
     </el-table>
@@ -170,14 +175,14 @@ function copyJson(): void {
       max-height="360"
       empty-text="暂无场景"
     >
-      <el-table-column prop="id" label="场景" width="72" />
-      <el-table-column prop="heading" label="标题" min-width="120" show-overflow-tooltip />
-      <el-table-column label="出场" width="120" show-overflow-tooltip>
+      <el-table-column prop="id" :label="apformText('ui.scene')" width="72" />
+      <el-table-column prop="heading" :label="apformText('ui.title')" min-width="120" show-overflow-tooltip />
+      <el-table-column :label="apformText('ui.characterEntry')" width="120" show-overflow-tooltip>
         <template #default="{ row }">{{ formatWho(row.who ?? row.characters) }}</template>
       </el-table-column>
-      <el-table-column prop="setting" label="场景设置" min-width="120" show-overflow-tooltip />
-      <el-table-column prop="action" label="动作" min-width="180" show-overflow-tooltip />
-      <el-table-column prop="dialogue" label="对白" min-width="140" show-overflow-tooltip />
+      <el-table-column prop="setting" :label="apformText('ui.sceneSetup')" min-width="120" show-overflow-tooltip />
+      <el-table-column prop="action" :label="apformText('ui.action')" min-width="180" show-overflow-tooltip />
+      <el-table-column prop="dialogue" :label="apformText('ui.dialogue')" min-width="140" show-overflow-tooltip />
     </el-table>
   </CardTable>
 </template>

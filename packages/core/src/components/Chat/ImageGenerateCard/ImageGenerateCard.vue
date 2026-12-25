@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
+import { useApformScope } from '../../../scope/context'
 /**
  * ImageGenerateCard — AI 图片生成预览卡片
  *
@@ -8,6 +11,9 @@
 import { ref } from 'vue'
 import { ElImageViewer } from 'element-plus'
 import { AppIcon } from '../../AppIcon'
+
+const apformText = useApformText()
+const apformScope = useApformScope()
 
 const props = defineProps<{
   /** 生成图片 URL */
@@ -58,14 +64,14 @@ function closeViewer() {
 
 /** style 值 → 中文 */
 const styleLabel: Record<string, string> = {
-  vivid: '鲜艳',
-  natural: '自然',
+  vivid: 'ui.vivid',
+  natural: 'ui.natural',
 }
 
 /** quality 值 → 中文 */
 const qualityLabel: Record<string, string> = {
-  standard: '标准',
-  hd: '高清',
+  standard: 'ui.standard',
+  hd: 'ui.hd',
 }
 </script>
 
@@ -74,7 +80,7 @@ const qualityLabel: Record<string, string> = {
     <div class="apf-image-generate__header">
       <div class="apf-image-generate__title-row">
         <AppIcon name="picture" :size="16" :style="{ color: '#E6A23C' }" />
-        <span class="apf-image-generate__title">AI 图片生成</span>
+        <span class="apf-image-generate__title">{{ apformText('ui.aiImage') }}</span>
       </div>
       <div v-if="model" class="apf-image-generate__model">{{ model }}</div>
     </div>
@@ -87,7 +93,7 @@ const qualityLabel: Record<string, string> = {
       <div v-if="loading" class="apf-image-generate__overlay">
         <div class="apf-image-generate__shimmer" aria-hidden="true" />
         <div class="apf-image-generate__spinner" />
-        <span>正在生成图片...</span>
+        <span>{{ apformText('ui.generatingImage') }}</span>
       </div>
 
       <div v-else-if="error" class="apf-image-generate__overlay apf-image-generate__overlay--error">
@@ -103,13 +109,13 @@ const qualityLabel: Record<string, string> = {
         />
         <div class="apf-image-generate__zoom-hint">
           <AppIcon name="full-screen" :size="16" />
-          <span>点击放大</span>
+          <span>{{ apformText('ui.clickZoom') }}</span>
         </div>
       </div>
 
       <div v-else class="apf-image-generate__placeholder">
         <AppIcon name="picture" :size="32" />
-        <span>等待生成</span>
+        <span>{{ apformText('ui.waitingGenerate') }}</span>
       </div>
     </div>
 
@@ -120,34 +126,36 @@ const qualityLabel: Record<string, string> = {
       </span>
       <span v-if="imageStyle">
         <AppIcon name="brush" :size="12" />
-        {{ styleLabel[imageStyle] ?? imageStyle }}
+        {{ apformText(styleLabel[imageStyle] ?? imageStyle) }}
       </span>
       <span v-if="quality">
         <AppIcon name="picture" :size="12" />
-        {{ qualityLabel[quality] ?? quality }}
+        {{ apformText(qualityLabel[quality] ?? quality) }}
       </span>
     </div>
 
     <div v-if="!loading && imageUrl" class="apf-image-generate__actions">
       <button type="button" class="apf-image-generate__btn apf-image-generate__btn--primary" @click="handleDownload">
         <AppIcon name="download" :size="14" />
-        下载图片
+        {{ apformText('ui.downloadImage') }}
       </button>
       <button type="button" class="apf-image-generate__btn" @click="emit('regenerate')">
         <AppIcon name="refresh" :size="14" />
-        重新生成
+        {{ apformText('ui.regenerate') }}
       </button>
     </div>
   </div>
 
-  <ElImageViewer
+  <Teleport :to="apformScope?.overlayTarget.value ?? 'body'" :disabled="!apformScope">
+    <ElImageViewer
     v-if="showViewer && imageUrl"
     :url-list="[imageUrl]"
     :initial-index="0"
     :close-on-press-escape="true"
-    teleported
+    :teleported="!apformScope"
     @close="closeViewer"
   />
+  </Teleport>
 </template>
 
 <style scoped>

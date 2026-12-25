@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
+import { ElTag } from 'element-plus'
 /**
  * ErrorRecoveryCard — 错误恢复策略选择卡
  *
@@ -6,6 +9,8 @@
  */
 import { AppIcon } from '../../AppIcon'
 import type { ErrorRecoveryStrategy } from './types'
+
+const apformText = useApformText()
 
 defineProps<{
   /** 错误信息 */
@@ -27,13 +32,13 @@ const emit = defineEmits<{
   <div :class="$style.card">
     <div :class="$style.header">
       <AppIcon name="warning-filled" :size="14" :class="$style.headerIcon" />
-      <span :class="$style.title">执行错误</span>
+      <span :class="$style.title">{{ apformText('ui.executionError') }}</span>
     </div>
 
     <div :class="$style.body">
       <div :class="$style.errorInfo">
         <div :class="$style.nodeInfo">
-          <span :class="$style.nodeLabel">节点：</span>
+          <span :class="$style.nodeLabel">{{ apformText('ui.nodeLabel') }}</span>
           <span :class="$style.nodeName">{{ nodeName }}</span>
           <el-tag v-if="nodeType" size="small" type="info">{{ nodeType }}</el-tag>
         </div>
@@ -44,7 +49,7 @@ const emit = defineEmits<{
       </div>
 
       <div :class="$style.strategies">
-        <div :class="$style.strategyLabel">选择恢复策略：</div>
+        <div :class="$style.strategyLabel">{{ apformText('ui.selectRecovery') }}</div>
         <div :class="$style.strategyList">
           <button
             v-for="option in strategies"

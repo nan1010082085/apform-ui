@@ -1,8 +1,12 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
 /**
  * QuestionnaireCard — 问卷/审批问答卡
  */
 import type { QuestionnaireQuestion } from './types'
+
+const apformText = useApformText()
 
 const props = withDefaults(
   defineProps<{
@@ -18,8 +22,6 @@ const props = withDefaults(
   {
     answers: () => ({}),
     status: 'waiting',
-    approveLabel: '批准',
-    rejectLabel: '拒绝',
   },
 )
 
@@ -78,7 +80,7 @@ const waiting = () => props.status === 'waiting' && !props.disabled
           class="apf-questionnaire__input"
           type="text"
           :value="answers[q.id] || ''"
-          placeholder="请输入..."
+          :placeholder="apformText('ui.enter')"
           :disabled="!waiting()"
           @input="emit('answer', q.id, ($event.target as HTMLInputElement).value)"
         />
@@ -86,7 +88,7 @@ const waiting = () => props.status === 'waiting' && !props.disabled
     </div>
     <div v-if="waiting()" class="apf-questionnaire__actions">
       <button type="button" class="apf-questionnaire__btn is-ghost" @click="emit('reject')">
-        {{ rejectLabel }}
+        {{ rejectLabel ?? apformText('ui.reject') }}
       </button>
       <button
         type="button"
@@ -94,7 +96,7 @@ const waiting = () => props.status === 'waiting' && !props.disabled
         :disabled="!canSubmit()"
         @click="emit('approve')"
       >
-        {{ approveLabel }}
+        {{ approveLabel ?? apformText('ui.approve') }}
       </button>
     </div>
   </div>

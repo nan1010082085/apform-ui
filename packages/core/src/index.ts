@@ -1,7 +1,7 @@
 /**
  * @apform-ui/core — Apform UI 企业级 Vue 3 UI 组件库
  *
- * Element Plus 2.14.2 为底座 peer，包装在本库消费栈下：
+ * Element Plus 为底座 peer，包装在本库消费栈下：
  * el-* 原语算本库可用能力；视觉以 tokens + element-override 为准。
  * Fork 基准：Element Plus 2.14.2（2026-08-27）
  */
@@ -318,4 +318,4 @@ export {
   AVATAR_SIZE,
 } from './tokens'
 
-export { SCHEMA_UI_VERSION, EP_FORK_BASE, EP_FORK_DATE } from './version'
+export { SCHEMA_UI_VERSION, EP_FORK_BASE, EP_FORK_DATE, EP_SUPPORTED_VERSIONS } from './version'

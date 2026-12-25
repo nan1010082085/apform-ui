@@ -1,8 +1,12 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
 /**
  * TokenUsageCard — Token / 费用摘要卡
  */
 import { computed } from 'vue'
+
+const apformText = useApformText()
 
 const props = defineProps<{
   inputTokens: number
@@ -35,20 +39,20 @@ const costLabel = computed(() => {
 <template>
   <div class="apf-token-usage">
     <div class="apf-token-usage__head">
-      <span class="apf-token-usage__title">{{ title || 'Token 消耗' }}</span>
+      <span class="apf-token-usage__title">{{ title || apformText('ui.tokenUsage') }}</span>
     </div>
     <div class="apf-token-usage__body">
       <div class="apf-token-usage__stats">
         <div class="apf-token-usage__stat">
-          <span class="apf-token-usage__label">输入</span>
+          <span class="apf-token-usage__label">{{ apformText('ui.input') }}</span>
           <span class="apf-token-usage__value">{{ inputTokens.toLocaleString() }}</span>
         </div>
         <div class="apf-token-usage__stat">
-          <span class="apf-token-usage__label">输出</span>
+          <span class="apf-token-usage__label">{{ apformText('ui.output') }}</span>
           <span class="apf-token-usage__value">{{ outputTokens.toLocaleString() }}</span>
         </div>
         <div class="apf-token-usage__stat is-total">
-          <span class="apf-token-usage__label">总计</span>
+          <span class="apf-token-usage__label">{{ apformText('ui.timeTotal') }}</span>
           <span class="apf-token-usage__value">{{ totalLabel }}</span>
         </div>
       </div>

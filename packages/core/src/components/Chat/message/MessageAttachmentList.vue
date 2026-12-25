@@ -1,10 +1,14 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
 /**
  * MessageAttachmentList — 消息附件列表（图片网格 + 文件行）
  */
 import { computed } from 'vue'
 import type { MessageAttachment } from '../../../types'
 import { isImage, isPdf, isOffice, fileKind, formatSize } from '../../../utils/attachmentKind'
+
+const apformText = useApformText()
 
 const props = defineProps<{ attachments: MessageAttachment[] }>()
 const emit = defineEmits<{ (e: 'preview', attachment: MessageAttachment): void }>()
@@ -29,7 +33,7 @@ function openPreview(att: MessageAttachment) {
         :key="att.id"
         type="button"
         class="apf-att-image"
-        :aria-label="`预览图片 ${att.filename}`"
+        :aria-label="apformText('ui.imagePreview', { name: att.filename })"
         @click="openPreview(att)"
       >
         <img :src="att.url" :alt="att.filename" loading="lazy" />
@@ -40,7 +44,7 @@ function openPreview(att: MessageAttachment) {
       :key="att.id"
       type="button"
       class="apf-att-file"
-      :aria-label="`${isPdf(att) ? '预览' : isOffice(att) ? '查看' : '打开'} ${att.filename}`"
+      :aria-label="`${isPdf(att) ? apformText('ui.preview') : isOffice(att) ? apformText('ui.read') : apformText('ui.open')} ${att.filename}`"
       @click="openPreview(att)"
     >
       <span class="apf-att-badge" aria-hidden="true">{{ fileKind(att) }}</span>
@@ -48,9 +52,9 @@ function openPreview(att: MessageAttachment) {
         <strong>{{ att.filename }}</strong>
         <small>
           <template v-if="att.size">{{ formatSize(att.size) }}</template>
-          <template v-if="isPdf(att)"> · 点击预览</template>
-          <template v-else-if="isOffice(att)"> · 点击查看</template>
-          <template v-else> · 点击打开</template>
+          <template v-if="isPdf(att)"> {{ apformText('ui.clickPreview') }}</template>
+          <template v-else-if="isOffice(att)"> {{ apformText('ui.clickView') }}</template>
+          <template v-else> {{ apformText('ui.clickOpen') }}</template>
         </small>
         <em v-if="att.excerpt">{{ att.excerpt }}</em>
       </span>

@@ -5,9 +5,14 @@
  */
 
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
+import { ElProgress, ElTag } from 'element-plus'
 import { computed } from 'vue'
 import { AppIcon } from '../../AppIcon'
 import type { RequirementAnalysis } from './types'
+
+const apformText = useApformText()
 
 const props = withDefaults(
   defineProps<{
@@ -37,9 +42,9 @@ const mergedAnswers = computed(() => ({ ...props.partialAnswers }))
 // 复杂度标签
 const complexityLabel = computed(() => {
   const map: Record<string, string> = {
-    simple: '简单',
-    medium: '中等',
-    complex: '复杂',
+    simple: apformText('ui.simple'),
+    medium: apformText('ui.moderate'),
+    complex: apformText('ui.complex'),
   }
   return map[props.analysis.complexity] || props.analysis.complexity
 })
@@ -83,26 +88,26 @@ function isCurrentQuestion(questionId: string): boolean {
     <div :class="$style.summary">
       <div :class="$style.summaryHeader">
         <AppIcon name="data-board" :size="16" />
-        <span :class="$style.summaryTitle">需求分析结果</span>
+        <span :class="$style.summaryTitle">{{ apformText('ui.analysisResult') }}</span>
       </div>
 
       <div :class="$style.summaryGrid">
         <div :class="$style.summaryItem">
-          <span :class="$style.summaryLabel">意图</span>
+          <span :class="$style.summaryLabel">{{ apformText('ui.intent') }}</span>
           <span :class="$style.summaryValue">{{ analysis.intent }}</span>
         </div>
         <div :class="$style.summaryItem">
-          <span :class="$style.summaryLabel">类型</span>
+          <span :class="$style.summaryLabel">{{ apformText('ui.type') }}</span>
           <span :class="$style.summaryValue">{{ analysis.type }}</span>
         </div>
         <div :class="$style.summaryItem">
-          <span :class="$style.summaryLabel">复杂度</span>
+          <span :class="$style.summaryLabel">{{ apformText('ui.complexity') }}</span>
           <el-tag :type="analysis.complexity === 'complex' ? 'danger' : analysis.complexity === 'medium' ? 'warning' : 'success'" size="small">
             {{ complexityLabel }}
           </el-tag>
         </div>
         <div :class="$style.summaryItem">
-          <span :class="$style.summaryLabel">完整性</span>
+          <span :class="$style.summaryLabel">{{ apformText('ui.completeness') }}</span>
           <el-progress
             :percentage="analysis.completeness.score"
             :color="completenessColor === 'success' ? '#67c23a' : completenessColor === 'warning' ? '#e6a23c' : '#f56c6c'"
@@ -118,7 +123,7 @@ function isCurrentQuestion(questionId: string): boolean {
       <div v-if="analysis.completeness.missing.length > 0" :class="$style.missingSection">
         <div :class="$style.missingTitle">
           <AppIcon name="warning" :size="14" />
-          <span>缺失信息</span>
+          <span>{{ apformText('ui.missingInfo') }}</span>
         </div>
         <ul :class="$style.missingList">
           <li v-for="(item, idx) in analysis.completeness.missing" :key="idx">
@@ -131,7 +136,7 @@ function isCurrentQuestion(questionId: string): boolean {
       <div v-if="analysis.completeness.assumptions.length > 0" :class="$style.assumptionsSection">
         <div :class="$style.assumptionsTitle">
           <AppIcon name="info-filled" :size="14" />
-          <span>AI 假设</span>
+          <span>{{ apformText('ui.aiAssumptions') }}</span>
         </div>
         <ul :class="$style.assumptionsList">
           <li v-for="(item, idx) in analysis.completeness.assumptions" :key="idx">
@@ -145,7 +150,7 @@ function isCurrentQuestion(questionId: string): boolean {
     <div v-if="analysis.suggestedChain.length > 0" :class="$style.chainSection">
       <div :class="$style.chainTitle">
         <AppIcon name="list" :size="14" />
-        <span>执行计划</span>
+        <span>{{ apformText('ui.executionPlan') }}</span>
       </div>
       <div :class="$style.chainList">
         <div v-for="(step, idx) in analysis.suggestedChain" :key="idx" :class="$style.chainItem">
@@ -162,12 +167,12 @@ function isCurrentQuestion(questionId: string): boolean {
     <div v-if="analysis.confirmQuestions.length > 0" :class="$style.questionsSection">
       <div :class="$style.questionsTitle">
         <AppIcon name="question-filled" :size="14" />
-        <span>请确认以下信息</span>
+        <span>{{ apformText('ui.confirmInformation') }}</span>
         <span v-if="waitingConfirmation && !allRequiredAnswered" :class="$style.progressHint">
-          在下方输入框逐条回复，答完必填项后自动继续
+          {{ apformText('ui.replyRequired') }}
         </span>
         <span v-else-if="waitingConfirmation && allRequiredAnswered" :class="$style.progressHint">
-          必填项已完成，发送任意内容或直接点选以继续
+          {{ apformText('ui.requiredComplete') }}
         </span>
       </div>
 
@@ -206,7 +211,7 @@ function isCurrentQuestion(questionId: string): boolean {
 
           <!-- 自由输入类问题：引导使用底部输入框 -->
           <div v-else-if="isCurrentQuestion(q.id)" :class="$style.inputHint">
-            请在下方输入框回复
+            {{ apformText('ui.replyBelow') }}
           </div>
         </div>
       </div>
@@ -215,7 +220,7 @@ function isCurrentQuestion(questionId: string): boolean {
     <!-- 跳过 -->
     <div v-if="waitingConfirmation" :class="$style.actions">
       <button type="button" :class="$style.skipLink" @click="handleSkip">
-        跳过，直接执行
+        {{ apformText('ui.skipAndRun') }}
       </button>
     </div>
   </div>

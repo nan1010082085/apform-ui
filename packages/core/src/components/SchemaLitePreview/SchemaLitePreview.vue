@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+const text = useApformText()
+
+import { ElDatePicker, ElForm, ElFormItem, ElInput, ElInputNumber, ElOption, ElSelect, ElSwitch } from 'element-plus'
 /**
  * SchemaLitePreview — 轻量 Schema 表单预览
  *
@@ -85,8 +89,8 @@ function onChange() {
         />
         <el-select
           v-else-if="field.type === 'select'"
-          v-model="form[field.key]"
-          :placeholder="field.placeholder || `请选择${field.label}`"
+          v-model="form[field.key] as string | number | boolean | undefined"
+          :placeholder="field.placeholder || text('search.select', { label: field.label })"
           :disabled="field.disabled"
           style="width: 100%"
           @change="onChange"
@@ -106,10 +110,10 @@ function onChange() {
         />
         <el-date-picker
           v-else
-          v-model="form[field.key]"
+          v-model="form[field.key] as string | Date | undefined"
           type="date"
           value-format="YYYY-MM-DD"
-          :placeholder="field.placeholder || `请选择${field.label}`"
+          :placeholder="field.placeholder || text('search.select', { label: field.label })"
           :disabled="field.disabled"
           style="width: 100%"
           @change="onChange"

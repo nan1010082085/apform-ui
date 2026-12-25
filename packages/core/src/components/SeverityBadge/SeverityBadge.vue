@@ -1,10 +1,14 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
 /**
  * SeverityBadge — 告警严重级别徽章
  *
  * 与 StatusTag（服务健康）语义不同，不混用。
  */
 import { computed } from 'vue'
+
+const apformText = useApformText()
 
 /** 告警严重级别 */
 export type AlertSeverity = 'critical' | 'warning' | 'info'
@@ -28,9 +32,9 @@ const shouldPulse = computed(
 )
 
 const labelMap: Record<AlertSeverity, string> = {
-  critical: '严重',
-  warning: '警告',
-  info: '信息',
+  critical: 'ui.severityCritical',
+  warning: 'ui.severityWarning',
+  info: 'ui.severityInfo',
 }
 </script>
 
@@ -44,7 +48,7 @@ const labelMap: Record<AlertSeverity, string> = {
     ]"
   >
     <i class="apf-severity-badge__dot" aria-hidden="true" />
-    <span>{{ labelMap[severity] }}</span>
+    <span>{{ apformText(labelMap[severity]) }}</span>
   </span>
 </template>
 

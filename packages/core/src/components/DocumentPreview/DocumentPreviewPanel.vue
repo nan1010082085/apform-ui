@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
+import { ElButton, ElScrollbar } from 'element-plus'
 /**
  * DocumentPreviewPanel — 文档预览面板（纯展示，无 API）
  *
@@ -10,6 +13,8 @@ import { formatSize } from '../../utils/attachmentKind'
 import type { DocumentPreviewChunk } from './types'
 import PdfPreviewCard from '../PdfPreviewCard/PdfPreviewCard.vue'
 import ExcelPreviewCard from '../ExcelPreviewCard/ExcelPreviewCard.vue'
+
+const apformText = useApformText()
 
 const props = withDefaults(
   defineProps<{
@@ -120,13 +125,13 @@ const showText = computed(() => !showPdf.value && !showExcel.value && !showMedia
 
 <template>
   <div class="apf-doc-preview">
-    <div v-if="loading" class="apf-doc-preview__loading">加载中...</div>
+    <div v-if="loading" class="apf-doc-preview__loading">{{ apformText('ui.loadingDots') }}</div>
     <div v-else-if="error" class="apf-doc-preview__error">{{ error }}</div>
     <template v-else>
       <div v-if="metaText" class="apf-doc-preview__meta">{{ metaText }}</div>
       <div v-if="hasOriginalFile" class="apf-doc-preview__actions">
         <el-button size="small" type="primary" plain @click="emit('download')">
-          下载原文件
+          {{ apformText('ui.downloadOriginal') }}
         </el-button>
       </div>
 
@@ -163,7 +168,7 @@ const showText = computed(() => !showPdf.value && !showExcel.value && !showMedia
         </slot>
       </div>
       <el-scrollbar v-else-if="showText" class="apf-doc-preview__scroll">
-        <pre class="apf-doc-preview__text">{{ plainText || '暂无预览内容' }}</pre>
+        <pre class="apf-doc-preview__text">{{ plainText || apformText('ui.noPreview') }}</pre>
       </el-scrollbar>
     </template>
   </div>

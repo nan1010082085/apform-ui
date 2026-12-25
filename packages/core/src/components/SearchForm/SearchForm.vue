@@ -1,8 +1,11 @@
 <script setup lang="ts">
+import { ElButton, ElDatePicker, ElInput, ElOption, ElSelect } from 'element-plus'
 /**
  * SearchForm — 可折叠通用搜索表单（无业务 schema 依赖）
  */
-import { computed, reactive, ref, watch } from 'vue'
+import { computed, reactive, ref, useId, watch } from 'vue'
+import { useApformText } from '../../scope/messages'
+import { useApformScope } from '../../scope/context'
 import { AppIcon } from '../AppIcon'
 
 /** 搜索字段配置 */
@@ -12,6 +15,8 @@ export type SearchFieldConfig = {
   type: 'input' | 'select' | 'date' | 'daterange'
   options?: Array<{ label: string; value: string | number }>
   placeholder?: string
+  startPlaceholder?: string
+  endPlaceholder?: string
 }
 
 const props = withDefaults(
@@ -21,12 +26,19 @@ const props = withDefaults(
     collapsible?: boolean
     defaultCollapsed?: boolean
     defaultVisibleCount?: number
+    teleported?: boolean
+    appendTo?: string | HTMLElement
+    searchText?: string
+    resetText?: string
+    expandText?: string
+    collapseText?: string
   }>(),
   {
     modelValue: () => ({}),
     collapsible: true,
     defaultCollapsed: false,
     defaultVisibleCount: 3,
+    teleported: undefined,
   },
 )
 
@@ -36,19 +48,36 @@ const emit = defineEmits<{
   reset: []
 }>()
 
+const text = useApformText()
+const scope = useApformScope()
+const appendTo = computed(() => props.appendTo ?? scope?.overlayTarget.value ?? undefined)
+const vueId = useId()
+const inputId = scope ? `apform-${scope.idPrefix}-${vueId}` : vueId
 const collapsed = ref(props.defaultCollapsed)
-const form = reactive<Record<string, unknown>>({})
+const form = reactive<Record<string, unknown>>(Object.create(null))
 
-function syncFromProps() {
-  for (const key of Object.keys(form)) {
-    if (!props.fields.some((f) => f.key === key)) delete form[key]
-  }
-  for (const field of props.fields) {
-    form[field.key] = props.modelValue?.[field.key] ?? (field.type === 'daterange' ? [] : '')
-  }
-}
-
-watch(() => [props.fields, props.modelValue] as const, syncFromProps, { immediate: true, deep: true })
+watch(
+  () => props.fields.map(({ key, type }) => {
+    const value = props.modelValue[key]
+    return { key, type, value: Array.isArray(value) ? [...value] : value }
+  }),
+  (fields, previous = []) => {
+    const keys = new Set(fields.map(({ key }) => key))
+    const before = new Map(previous.map((field) => [field.key, field]))
+    for (const key of Object.keys(form)) {
+      if (!keys.has(key)) delete form[key]
+    }
+    for (const { key, type, value } of fields) {
+      const old = before.get(key)
+      const previousValue = old?.value
+      const same = Array.isArray(value) && Array.isArray(previousValue)
+        ? value.length === previousValue.length && value.every((part, index) => Object.is(part, previousValue[index]))
+        : Object.is(value, previousValue)
+      if (!old || old.type !== type || !same) form[key] = value ?? (type === 'daterange' ? [] : '')
+    }
+  },
+  { immediate: true },
+)
 
 const canCollapse = computed(
   () => props.collapsible && props.fields.length > props.defaultVisibleCount,
@@ -85,21 +114,25 @@ defineExpose({
 </script>
 
 <template>
-  <div class="apf-search-form">
+  <form class="apf-search-form" @submit.prevent="handleSearch">
     <div class="apf-search-form__row">
       <div v-for="field in visibleFields" :key="field.key" class="apf-search-form__field">
-        <label class="apf-search-form__label">{{ field.label }}</label>
+        <label class="apf-search-form__label" :for="`${inputId}-${field.key}`">{{ field.label }}</label>
         <el-input
           v-if="field.type === 'input'"
           v-model="form[field.key] as string"
+          :id="`${inputId}-${field.key}`"
           clearable
-          :placeholder="field.placeholder || `请输入${field.label}`"
+          :placeholder="field.placeholder ?? text('search.enter', { label: field.label })"
         />
         <el-select
           v-else-if="field.type === 'select'"
-          v-model="form[field.key]"
+          v-model="form[field.key] as string | number | undefined"
+          :teleported="teleported"
+          :append-to="appendTo"
+          :id="`${inputId}-${field.key}`"
           clearable
-          :placeholder="field.placeholder || `请选择${field.label}`"
+          :placeholder="field.placeholder ?? text('search.select', { label: field.label })"
           style="width: 100%"
         >
           <el-option
@@ -111,34 +144,40 @@ defineExpose({
         </el-select>
         <el-date-picker
           v-else-if="field.type === 'date'"
-          v-model="form[field.key]"
+          v-model="form[field.key] as string | number | undefined"
+          :teleported="teleported"
+          :append-to="appendTo"
+          :id="`${inputId}-${field.key}`"
           type="date"
           value-format="YYYY-MM-DD"
-          :placeholder="field.placeholder || `请选择${field.label}`"
+          :placeholder="field.placeholder ?? text('search.select', { label: field.label })"
           style="width: 100%"
         />
         <el-date-picker
           v-else
-          v-model="form[field.key]"
+          v-model="form[field.key] as string[] | undefined"
+          :teleported="teleported"
+          :append-to="appendTo"
           type="daterange"
           value-format="YYYY-MM-DD"
-          start-placeholder="开始"
-          end-placeholder="结束"
+          :id="[`${inputId}-${field.key}`, `${inputId}-${field.key}-end`]"
+          :start-placeholder="field.startPlaceholder ?? text('search.start')"
+          :end-placeholder="field.endPlaceholder ?? text('search.end')"
           style="width: 100%"
         />
       </div>
       <div class="apf-search-form__actions">
-        <el-button type="primary" @click="handleSearch">
+        <el-button type="primary" native-type="submit" @click.prevent="handleSearch">
           <AppIcon name="search" :size="14" style="margin-right: var(--spacing-xs, 4px)" />
-          查询
+          {{ searchText ?? text('search.submit') }}
         </el-button>
-        <el-button @click="handleReset">重置</el-button>
+        <el-button @click="handleReset">{{ resetText ?? text('search.reset') }}</el-button>
         <el-button v-if="canCollapse" link type="primary" @click="collapsed = !collapsed">
-          {{ collapsed ? '展开' : '收起' }}
+          {{ collapsed ? expandText ?? text('search.expand') : collapseText ?? text('search.collapse') }}
         </el-button>
       </div>
     </div>
-  </div>
+  </form>
 </template>
 
 <style scoped>

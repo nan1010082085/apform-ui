@@ -1,10 +1,14 @@
 <script setup lang="ts">
+import { ElButton, ElInputNumber } from 'element-plus'
 /**
  * NumberArrayEditor — number[] 简易编辑（增删 / 改值）
  */
 import { computed } from 'vue'
 import { AppIcon } from '../../AppIcon'
 import { PROPERTY_CONTROL_SIZE } from '../types'
+
+import { useApformText } from '../../../scope/messages'
+const apformText = useApformText()
 
 const props = withDefaults(
   defineProps<{
@@ -92,7 +96,7 @@ function updateAt(index: number, val: number | undefined) {
       @click="addRow"
     >
       <AppIcon name="plus" :size="14" />
-      添加
+      {{ apformText('ui.add') }}
     </el-button>
   </div>
 </template>

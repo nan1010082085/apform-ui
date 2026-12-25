@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
+const apformText = useApformText()
+
 /**
  * StreamStatusBanner — 流式连接状态条（断线重试等）
  */
@@ -15,7 +19,6 @@ withDefaults(
   }>(),
   {
     showRetry: true,
-    retryLabel: '重试',
   },
 )
 
@@ -38,7 +41,7 @@ const emit = defineEmits<{
       class="apf-stream-banner__retry"
       @click="emit('retry')"
     >
-      {{ retryLabel }}
+      {{ retryLabel ?? apformText('ui.retry') }}
     </button>
   </div>
 </template>

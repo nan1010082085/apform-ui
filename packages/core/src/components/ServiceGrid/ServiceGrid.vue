@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
 /**
  * ServiceGrid — 服务状态矩阵
  *
@@ -7,6 +9,8 @@
 import { computed } from 'vue'
 import { EmptyState } from '../EmptyState'
 import { formatRelativeTime } from '../../utils/metricFormat'
+
+const apformText = useApformText()
 
 /** 服务项 */
 export interface ServiceItem {
@@ -22,10 +26,10 @@ export interface ServiceItem {
 }
 
 const STATUS_LABEL: Record<ServiceItem['status'], string> = {
-  healthy: '健康',
-  warning: '告警',
-  error: '故障',
-  unknown: '未知',
+  healthy: 'ui.healthy',
+  warning: 'ui.degraded',
+  error: 'ui.unavailable',
+  unknown: 'ui.unknown',
 }
 
 const props = withDefaults(
@@ -72,7 +76,7 @@ function isStale(lastSeen?: string): boolean {
   <div v-if="loading" class="apf-service-grid" :style="gridStyle">
     <div v-for="i in 6" :key="i" class="apf-service-grid__skel" />
   </div>
-  <EmptyState v-else-if="!services.length" title="暂无服务" description="等待上报或检查筛选条件" />
+  <EmptyState v-else-if="!services.length" :title="apformText('ui.noServices')" :description="apformText('ui.waitForReport')" />
   <div v-else class="apf-service-grid" :style="gridStyle">
     <button
       v-for="svc in services"
@@ -89,7 +93,7 @@ function isStale(lastSeen?: string): boolean {
           :class="`apf-service-grid__status--${svc.status}`"
         >
           <i class="apf-service-grid__dot" aria-hidden="true" />
-          {{ STATUS_LABEL[svc.status] }}
+          {{ apformText(STATUS_LABEL[svc.status]) }}
         </span>
       </div>
       <div v-if="svc.metrics" class="apf-service-grid__metrics">

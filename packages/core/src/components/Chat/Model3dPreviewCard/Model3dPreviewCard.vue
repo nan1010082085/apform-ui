@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
 /**
  * Model3dPreviewCard — 3D 模型预览卡片
  *
@@ -8,6 +10,8 @@
 import { ref, computed } from 'vue'
 import { AppIcon } from '../../AppIcon'
 import type { Model3dPreviewCardProps } from './types'
+
+const apformText = useApformText()
 
 const props = defineProps<Model3dPreviewCardProps>()
 
@@ -32,7 +36,7 @@ function handleLoad() {
 
 /** model-viewer 加载失败 */
 function handleError() {
-  error.value = '加载失败'
+  error.value = apformText('ui.loadFailed')
 }
 </script>
 
@@ -40,7 +44,7 @@ function handleError() {
   <div class="apf-model3d">
     <div class="apf-model3d__header">
       <span class="apf-model3d__badge">{{ format }}</span>
-      <span class="apf-model3d__filename">{{ filename || '3D 模型' }}</span>
+      <span class="apf-model3d__filename">{{ filename || apformText('ui.model3d') }}</span>
     </div>
     <div class="apf-model3d__body">
       <model-viewer
@@ -55,7 +59,7 @@ function handleError() {
       >
         <div v-if="!loaded && !error" slot="poster" class="apf-model3d__hint">
           <AppIcon name="loading" :size="24" class="apf-model3d__spin" />
-          <span>加载 3D 模型中...</span>
+          <span>{{ apformText('ui.loading3d') }}</span>
         </div>
         <div v-if="error" class="apf-model3d__hint is-error">
           <AppIcon name="warning-filled" :size="24" />
@@ -66,7 +70,7 @@ function handleError() {
     <div v-if="!error" class="apf-model3d__actions">
       <a class="apf-model3d__download" :href="url" download>
         <AppIcon name="download" :size="14" />
-        下载
+        {{ apformText('ui.download') }}
       </a>
     </div>
   </div>

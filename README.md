@@ -15,7 +15,7 @@
 |------|------|
 | 已有 Element Plus，想统一视觉 + 列表/对话/监控整页 | ✅ |
 | 只要几个按钮、已有 antd-vue 全家桶 | ❌ 不必换 |
-| 需要追 EP 最新大版本 | ❌ peer 精确依赖 `element-plus@2.14.2`，不随大版本漂移 |
+| 需要追 EP 最新大版本 | ❌ peer 支持 `2.14.2` 和 `2.14.10`，不随大版本漂移 |
 
 ## 30 秒上手
 
@@ -54,3 +54,5 @@ pnpm gate
 ## Used by
 
 已在 Schema Platform（UA / AI / Flow 等）生产使用；公开文档站与平台页即活案例。欢迎补截图 PR。
+
+按需导出、三语与双实例主题接入见[按需导入与应用隔离](docs/guide/scoped-consumption.md)。

@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
+import { useApformScope, useApformScrollLock } from '../../../scope/context'
 /**
  * AttachmentPreviewModal — 附件预览弹层（图片缩放 / PDF / 降级下载）
  *
@@ -8,6 +11,9 @@ import { computed, onUnmounted, ref, watch } from 'vue'
 import type { MessageAttachment } from '../../../types'
 import { isImage, isPdf, fileKind, formatSize } from '../../../utils/attachmentKind'
 import PdfPreviewCard from '../../PdfPreviewCard/PdfPreviewCard.vue'
+
+const apformText = useApformText()
+const apformScope = useApformScope()
 
 const props = defineProps<{
   /** 是否显示预览弹层 */
@@ -128,6 +134,7 @@ async function downloadAttachment(att: MessageAttachment) {
 /** 键盘：Esc / 左右 / Tab 陷阱 */
 function onKeydown(e: KeyboardEvent) {
   if (!isOpen.value) return
+  if (apformScope && !panelRef.value?.contains(document.activeElement)) return
   if (e.key === 'Escape') {
     e.preventDefault()
     close()
@@ -179,6 +186,8 @@ function onKeydown(e: KeyboardEvent) {
   }
 }
 
+useApformScrollLock(() => isOpen.value)
+
 watch(isOpen, (val) => {
   if (val) {
     triggerElement.value = document.activeElement as HTMLElement
@@ -188,7 +197,9 @@ watch(isOpen, (val) => {
     document.removeEventListener('keydown', onKeydown)
     imageScale.value = 1
     if (triggerElement.value) {
-      triggerElement.value.focus()
+      if (!apformScope || document.activeElement === document.body || panelRef.value?.contains(document.activeElement)) {
+        triggerElement.value.focus({ preventScroll: true })
+      }
       triggerElement.value = null
     }
   }
@@ -220,13 +231,14 @@ function onWheel(e: WheelEvent) {
 </script>
 
 <template>
-  <teleport to="body">
+  <teleport :to="apformScope?.overlayTarget.value ?? 'body'">
     <div
+      :style="apformScope ? undefined : { position: 'fixed' }"
       v-if="isOpen && attachment"
       class="apf-preview-mask"
       role="dialog"
       aria-modal="true"
-      :aria-label="`预览 ${attachment.filename}`"
+      :aria-label="apformText('ui.filePreview', { name: attachment.filename })"
       @click="onMaskClick"
     >
       <div
@@ -243,11 +255,11 @@ function onWheel(e: WheelEvent) {
           <strong class="apf-preview-title">{{ attachment.filename }}</strong>
           <div class="apf-preview-actions">
             <template v-if="isCurrentImage">
-              <button type="button" class="apf-preview-action-btn" aria-label="缩小" @click="zoomOut">−</button>
-              <button type="button" class="apf-preview-action-btn" aria-label="重置缩放" @click="resetZoom">
+              <button type="button" class="apf-preview-action-btn" :aria-label="apformText('ui.zoomOut')" @click="zoomOut">−</button>
+              <button type="button" class="apf-preview-action-btn" :aria-label="apformText('ui.resetZoom')" @click="resetZoom">
                 {{ Math.round(imageScale * 100) }}%
               </button>
-              <button type="button" class="apf-preview-action-btn" aria-label="放大" @click="zoomIn">+</button>
+              <button type="button" class="apf-preview-action-btn" :aria-label="apformText('ui.zoomIn')" @click="zoomIn">+</button>
             </template>
             <a
               v-if="contentUrl(attachment)"
@@ -256,7 +268,7 @@ function onWheel(e: WheelEvent) {
               rel="noopener"
               class="apf-preview-action-btn"
             >
-              {{ isCurrentPdf ? '新窗口打开' : isCurrentImage ? '打开原图' : '打开原文件' }}
+              {{ isCurrentPdf ? apformText('ui.openNewWindow') : isCurrentImage ? apformText('ui.openOriginalImage') : apformText('ui.openOriginalFile') }}
             </a>
             <button
               v-if="contentUrl(attachment)"
@@ -264,16 +276,16 @@ function onWheel(e: WheelEvent) {
               class="apf-preview-action-btn"
               @click="downloadAttachment(attachment)"
             >
-              下载
+              {{ apformText('ui.download') }}
             </button>
             <button
               ref="closeBtnRef"
               type="button"
               class="apf-preview-action-btn"
-              aria-label="关闭预览"
+              :aria-label="apformText('ui.closePreview')"
               @click="close"
             >
-              关闭
+              {{ apformText('ui.close') }}
             </button>
           </div>
         </header>
@@ -287,7 +299,7 @@ function onWheel(e: WheelEvent) {
             v-if="hasPrev"
             type="button"
             class="apf-gallery-btn apf-gallery-prev"
-            aria-label="上一张图片"
+            :aria-label="apformText('ui.previousImage')"
             @click="goPrev"
           >
             ‹
@@ -303,7 +315,7 @@ function onWheel(e: WheelEvent) {
             v-if="hasNext"
             type="button"
             class="apf-gallery-btn apf-gallery-next"
-            aria-label="下一张图片"
+            :aria-label="apformText('ui.nextImage')"
             @click="goNext"
           >
             ›
@@ -327,7 +339,7 @@ function onWheel(e: WheelEvent) {
             <span class="apf-degraded-badge">{{ fileKind(attachment) }}</span>
             <strong class="apf-degraded-filename">{{ attachment.filename }}</strong>
             <p v-if="attachment.size" class="apf-degraded-size">{{ formatSize(attachment.size) }}</p>
-            <p class="apf-degraded-hint">此格式暂不支持应用内预览</p>
+            <p class="apf-degraded-hint">{{ apformText('ui.unsupportedFormat') }}</p>
             <div class="apf-degraded-actions">
               <a
                 v-if="contentUrl(attachment)"
@@ -336,7 +348,7 @@ function onWheel(e: WheelEvent) {
                 rel="noopener"
                 class="apf-preview-action-btn apf-preview-action-primary"
               >
-                打开原文件
+                {{ apformText('ui.openOriginalFile') }}
               </a>
               <button
                 v-if="contentUrl(attachment)"
@@ -344,7 +356,7 @@ function onWheel(e: WheelEvent) {
                 class="apf-preview-action-btn apf-preview-action-primary"
                 @click="downloadAttachment(attachment)"
               >
-                下载
+                {{ apformText('ui.download') }}
               </button>
             </div>
           </div>
@@ -356,7 +368,7 @@ function onWheel(e: WheelEvent) {
 
 <style scoped>
 .apf-preview-mask {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 4000;
   display: grid;

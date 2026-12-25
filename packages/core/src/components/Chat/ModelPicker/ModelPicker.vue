@@ -1,8 +1,13 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
+import { ElOption, ElSelect } from 'element-plus'
 /**
  * ModelPicker — 模型选择器（纯 props）
  */
 import type { ModelPickerItem } from './types'
+
+const apformText = useApformText()
 
 defineProps<{
   /** 模型列表 */
@@ -23,11 +28,11 @@ const emit = defineEmits<{
     <el-select
       :model-value="modelValue || undefined"
       :disabled="loading || !models.length"
-      placeholder="选择模型"
+      :placeholder="apformText('ui.selectModel')"
       @update:model-value="emit('update:modelValue', $event)"
     >
-      <el-option v-if="loading" label="正在加载模型…" value="" disabled />
-      <el-option v-else-if="!models.length" label="暂无可用模型" value="" disabled />
+      <el-option v-if="loading" :label="apformText('ui.loadingModel')" value="" disabled />
+      <el-option v-else-if="!models.length" :label="apformText('ui.noModel')" value="" disabled />
       <el-option
         v-for="model in models"
         :key="model.id"

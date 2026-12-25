@@ -1,10 +1,15 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
+import { ElButton, ElInput } from 'element-plus'
 /**
  * OptionsListEditor — label + value 选项列表（通用，无业务依赖）
  */
 import { computed } from 'vue'
 import { AppIcon } from '../../AppIcon'
 import { PROPERTY_CONTROL_SIZE } from '../types'
+
+const apformText = useApformText()
 
 export interface OptionDictItem {
   label: string
@@ -79,13 +84,13 @@ function updateValue(index: number, value: string) {
       <el-input
         :model-value="opt.label"
         :size="PROPERTY_CONTROL_SIZE"
-        placeholder="标签"
+        :placeholder="apformText('ui.label')"
         @update:model-value="(v: string) => updateLabel(i, v)"
       />
       <el-input
         :model-value="String(opt.value)"
         :size="PROPERTY_CONTROL_SIZE"
-        placeholder="值"
+        :placeholder="apformText('ui.value')"
         @update:model-value="(v: string) => updateValue(i, v)"
       />
       <el-button
@@ -105,7 +110,7 @@ function updateValue(index: number, value: string) {
       @click="addRow"
     >
       <AppIcon name="plus" :size="14" />
-      添加选项
+      {{ apformText('ui.addOption') }}
     </el-button>
   </div>
 </template>

@@ -1,9 +1,13 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
 /**
  * TextPreviewCard — 文本 / JSON 预览
  */
 import { computed } from 'vue'
 import { useClipboard } from '../../composables/useClipboard'
+
+const apformText = useApformText()
 
 const props = withDefaults(
   defineProps<{
@@ -30,8 +34,8 @@ async function onCopy() {
   </div>
   <div v-else class="apf-text-preview">
     <div class="apf-text-preview__head">
-      <span class="apf-text-preview__label">{{ label || '文本' }}</span>
-      <button type="button" class="apf-text-preview__copy" @click.stop="onCopy">复制</button>
+      <span class="apf-text-preview__label">{{ label || apformText('ui.text') }}</span>
+      <button type="button" class="apf-text-preview__copy" @click.stop="onCopy">{{ apformText('ui.copy') }}</button>
     </div>
     <pre class="apf-text-preview__body" :style="{ maxHeight }">{{ text }}</pre>
   </div>

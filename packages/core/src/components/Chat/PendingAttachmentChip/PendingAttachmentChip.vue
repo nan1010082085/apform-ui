@@ -1,9 +1,13 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
 /**
  * PendingAttachmentChip — 待发送附件 chip（上传中 / 完成 / 失败）
  */
 import { AppIcon } from '../../AppIcon'
 import type { PendingAttachment } from '../../../types'
+
+const apformText = useApformText()
 
 const props = defineProps<{
   attachment: PendingAttachment
@@ -58,14 +62,14 @@ function onOpen(): void {
     >
       {{ attachment.filename }}
     </button>
-    <span v-if="attachment.status === 'uploading'" class="apf-pending-chip__status">上传中</span>
+    <span v-if="attachment.status === 'uploading'" class="apf-pending-chip__status">{{ apformText('ui.uploading') }}</span>
     <span v-else-if="attachment.status === 'error'" class="apf-pending-chip__status is-error">
-      {{ attachment.error || '失败' }}
+      {{ attachment.error || apformText('status.failed') }}
     </span>
     <button
       type="button"
       class="apf-pending-chip__remove"
-      aria-label="移除"
+      :aria-label="apformText('ui.remove')"
       @click="emit('remove', attachment.id)"
     >
       <AppIcon name="close" :size="12" />

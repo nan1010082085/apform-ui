@@ -16,6 +16,7 @@
  */
 import { ElMessage } from 'element-plus'
 import type { MessageOptions } from 'element-plus'
+import { useApformScope } from '../scope/context'
 
 export interface MessageApi {
   success(message: string, options?: Partial<MessageOptions>): void
@@ -25,18 +26,16 @@ export interface MessageApi {
 }
 
 export function useMessage(): MessageApi {
+  const scope = useApformScope()
+  const show = (type: 'success' | 'error' | 'warning' | 'info', message: string, options: Partial<MessageOptions>) => {
+    if (scope) scope.message({ type, ...options, message })
+    else ElMessage({ message, type, ...options })
+  }
+
   return {
-    success(message, options = {}) {
-      ElMessage({ message, type: 'success', ...options })
-    },
-    error(message, options = {}) {
-      ElMessage({ message, type: 'error', ...options })
-    },
-    warning(message, options = {}) {
-      ElMessage({ message, type: 'warning', ...options })
-    },
-    info(message, options = {}) {
-      ElMessage({ message, type: 'info', ...options })
-    },
+    success: (message, options = {}) => show('success', message, options),
+    error: (message, options = {}) => show('error', message, options),
+    warning: (message, options = {}) => show('warning', message, options),
+    info: (message, options = {}) => show('info', message, options),
   }
 }

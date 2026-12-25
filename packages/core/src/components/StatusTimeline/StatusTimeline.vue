@@ -1,9 +1,14 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
+import { ElTooltip } from 'element-plus'
 /**
  * StatusTimeline — 服务状态时间线（横向色块条）
  */
 import { computed } from 'vue'
 import { formatDuration } from '../../utils/metricFormat'
+
+const apformText = useApformText()
 
 /** 时间线段 */
 export interface TimelineSegment {
@@ -13,10 +18,10 @@ export interface TimelineSegment {
 }
 
 const STATUS_LABEL: Record<TimelineSegment['status'], string> = {
-  healthy: '健康',
-  warning: '告警',
-  error: '故障',
-  unknown: '未知',
+  healthy: 'ui.healthy',
+  warning: 'ui.degraded',
+  error: 'ui.unavailable',
+  unknown: 'ui.unknown',
 }
 
 const props = withDefaults(
@@ -86,7 +91,7 @@ function tickLabel(iso: string): string {
  * Tooltip 内容
  */
 function tip(seg: (typeof blocks.value)[number]): string {
-  return `${STATUS_LABEL[seg.status]} · ${tickLabel(seg.start)} ~ ${tickLabel(seg.end)} · ${formatDuration(seg.durationMs)}`
+  return `${apformText(STATUS_LABEL[seg.status])} · ${tickLabel(seg.start)} ~ ${tickLabel(seg.end)} · ${formatDuration(seg.durationMs)}`
 }
 </script>
 

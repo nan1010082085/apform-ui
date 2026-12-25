@@ -8,7 +8,10 @@ import pkg from '../package.json'
 export const SCHEMA_UI_VERSION: string = pkg.version
 
 /** Element Plus fork 基准 */
-export const EP_FORK_BASE = '2.14.2'
+export const EP_FORK_BASE = pkg._ep_fork_base
 
 /** Fork 基准日期 */
-export const EP_FORK_DATE = '2026-08-27'
+export const EP_FORK_DATE = pkg._ep_fork_date
+
+/** Validated Element Plus peer versions, independent of the original baseline. */
+export const EP_SUPPORTED_VERSIONS: readonly string[] = pkg.peerDependencies['element-plus'].split(' || ')

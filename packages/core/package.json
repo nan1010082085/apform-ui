@@ -1,10 +1,10 @@
 {
   "name": "@apform-ui/core",
-  "version": "1.24.0",
+  "version": "1.25.0",
   "type": "module",
   "author": "yangdongnan",
   "license": "MIT",
-  "description": "Apform UI：peer 依赖 element-plus@2.14.2；el-* 算可用能力，视觉以本库 Design Tokens 为准",
+  "description": "APForm UI components and scoped Element Plus integration for Vue 3",
   "keywords": [
     "vue3",
     "ui",
@@ -77,6 +77,30 @@
       "types": "./vite/optionalPeersPlugin.d.mts",
       "import": "./vite/optionalPeersPlugin.mjs",
       "default": "./vite/optionalPeersPlugin.mjs"
+    },
+    "./element": {
+      "types": "./entrypoints/element.d.ts",
+      "import": "./entrypoints/element.js"
+    },
+    "./icons": {
+      "types": "./entrypoints/icons.d.ts",
+      "import": "./entrypoints/icons.js"
+    },
+    "./locale": {
+      "types": "./entrypoints/locale.d.ts",
+      "import": "./entrypoints/locale.js"
+    },
+    "./locale/*": {
+      "types": "./dist/locales/*.d.ts",
+      "import": "./dist/locales/*.js"
+    },
+    "./scoped": {
+      "types": "./dist/scoped.d.ts",
+      "import": "./dist/scoped.js"
+    },
+    "./styles/scoped": {
+      "types": "./styles/scoped.d.mts",
+      "import": "./styles/scoped.mjs"
     }
   },
   "files": [
@@ -86,11 +110,12 @@
     "styles",
     "vite",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "entrypoints"
   ],
   "scripts": {
     "dev": "vite",
-    "build": "vite build && vite build -c vite.chat.config.ts && vite build -c vite.bpmn.config.ts && pnpm run build:chart",
+    "build": "vite build && vite build -c vite.chat.config.ts && vite build -c vite.bpmn.config.ts && pnpm run build:chart && vite build -c vite.scoped.config.ts && node vite/build-locale-exports.mjs",
     "build:chart": "vite build -c vite.chart.config.ts",
     "build:check": "vue-tsc --noEmit && pnpm run build",
     "preview": "vite preview",
@@ -105,7 +130,7 @@
     "@vue-flow/controls": ">=1.1.0",
     "@vue-flow/core": ">=1.48.0",
     "echarts": ">=5.0.0",
-    "element-plus": "2.14.2",
+    "element-plus": "2.14.2 || 2.14.10",
     "pdfjs-dist": ">=4.0.0",
     "vue": "^3.5.0",
     "vue-virtual-scroller": ">=2.0.0-beta.0",
@@ -139,7 +164,9 @@
     "@iconify-icons/ep": "^1.2.0",
     "@iconify/vue": "^5.0.0",
     "dompurify": "^3.4.14",
-    "marked": "^18.0.11"
+    "marked": "^18.0.11",
+    "postcss": "^8.5.26",
+    "postcss-selector-parser": "^7.2.1"
   },
   "devDependencies": {
     "@types/node": "^26.0.1",
@@ -149,7 +176,7 @@
     "@vue-flow/core": "^1.48.2",
     "@vue/test-utils": "^2.4.6",
     "echarts": "^5.6.0",
-    "element-plus": "2.14.2",
+    "element-plus": "2.14.10",
     "jsdom": "^26.0.0",
     "sass-embedded": "^1.100.0",
     "typescript": "~5.7.3",

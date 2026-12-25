@@ -1,10 +1,15 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
+import { ElButton, ElButtonGroup, ElDatePicker, ElPopover } from 'element-plus'
 /**
  * TimeRangePicker — 全局时间范围选择器
  *
  * 快捷预设 + 自定义 datetimerange，供监控布局顶栏共享。
  */
 import { computed, ref, watch } from 'vue'
+
+const apformText = useApformText()
 
 /** 时间范围预设 */
 export type TimeRangePreset =
@@ -24,15 +29,15 @@ export interface TimeRange {
   end?: string
 }
 
-const PRESET_LABELS: Record<Exclude<TimeRangePreset, 'custom'>, string> = {
-  '5m': '5分钟',
-  '15m': '15分钟',
-  '1h': '1小时',
-  '6h': '6小时',
-  '24h': '24小时',
-  '7d': '7天',
-  '30d': '30天',
-}
+const presetLabels = computed<Record<Exclude<TimeRangePreset, 'custom'>, string>>(() => ({
+  '5m': apformText('ui.minutes', { n: 5 }),
+  '15m': apformText('ui.minutes', { n: 15 }),
+  '1h': apformText('ui.hours', { n: 1 }),
+  '6h': apformText('ui.hours', { n: 6 }),
+  '24h': apformText('ui.hours', { n: 24 }),
+  '7d': apformText('ui.days', { n: 7 }),
+  '30d': apformText('ui.days', { n: 30 }),
+}))
 
 const PRESET_MS: Record<Exclude<TimeRangePreset, 'custom'>, number> = {
   '5m': 5 * 60 * 1000,
@@ -95,7 +100,7 @@ const presetButtons = computed(() =>
  * 格式化自定义按钮文案
  */
 function formatCustomLabel(range: TimeRange): string {
-  if (!range.start || !range.end) return '自定义'
+  if (!range.start || !range.end) return apformText('ui.custom')
   const fmt = (iso: string) => {
     const d = new Date(iso)
     const mm = String(d.getMonth() + 1).padStart(2, '0')
@@ -104,13 +109,13 @@ function formatCustomLabel(range: TimeRange): string {
     const mi = String(d.getMinutes()).padStart(2, '0')
     return `${mm}-${dd} ${hh}:${mi}`
   }
-  return `自定义 ${fmt(range.start)} ~ ${fmt(range.end)}`
+  return apformText('ui.customRange', { start: fmt(range.start), end: fmt(range.end) })
 }
 
 const customButtonLabel = computed(() =>
   props.modelValue.preset === 'custom'
     ? formatCustomLabel(props.modelValue)
-    : '自定义',
+    : apformText('ui.custom'),
 )
 
 /**
@@ -159,7 +164,7 @@ function confirmCustom() {
         :type="modelValue.preset === preset ? 'primary' : 'default'"
         @click="selectPreset(preset)"
       >
-        {{ PRESET_LABELS[preset] }}
+        {{ presetLabels[preset] }}
       </el-button>
     </el-button-group>
 
@@ -186,20 +191,20 @@ function confirmCustom() {
           v-model="customRange"
           type="datetimerange"
           range-separator="至"
-          start-placeholder="开始时间"
-          end-placeholder="结束时间"
+          :start-placeholder="apformText('ui.startTime')"
+          :end-placeholder="apformText('ui.endTime')"
           :size="size"
           style="width: 100%"
         />
         <div class="apf-time-range-picker__actions">
-          <el-button :size="size" @click="popoverVisible = false">取消</el-button>
+          <el-button :size="size" @click="popoverVisible = false">{{ apformText('ui.cancel') }}</el-button>
           <el-button
             type="primary"
             :size="size"
             :disabled="!customRange"
             @click="confirmCustom"
           >
-            确定
+            {{ apformText('dialog.confirm') }}
           </el-button>
         </div>
       </div>

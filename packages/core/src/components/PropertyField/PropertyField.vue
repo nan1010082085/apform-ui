@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
+import { ElButton, ElColorPicker, ElInput, ElInputNumber, ElOption, ElSelect, ElSwitch } from 'element-plus'
 /**
  * PropertyField — schema 驱动的单行属性控件
  *
@@ -19,6 +22,8 @@ import {
   type PropertyFieldType,
   type PropertySelectOption,
 } from '../PropertyPanel/types'
+
+const apformText = useApformText()
 
 const props = withDefaults(
   defineProps<{
@@ -175,7 +180,7 @@ function onJsonBlur() {
     emit('update', JSON.parse(text))
     jsonError.value = ''
   } catch {
-    jsonError.value = 'JSON 格式错误'
+    jsonError.value = apformText('ui.invalidJsonFormat')
   }
 }
 </script>
@@ -254,7 +259,7 @@ function onJsonBlur() {
         v-else-if="type === 'remote-select'"
         :model-value="value as string | number | boolean"
         :loading="remoteLoading"
-        :placeholder="placeholder || '请选择'"
+        :placeholder="placeholder || apformText('ui.select')"
         :size="PROPERTY_CONTROL_SIZE"
         style="width: 100%"
         filterable

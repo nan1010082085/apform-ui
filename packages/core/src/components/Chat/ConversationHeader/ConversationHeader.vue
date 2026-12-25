@@ -1,10 +1,14 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
 /**
  * ConversationHeader — 对话顶栏（纯 props + 槽扩展）
  *
  * 默认提供「新建 / 选择智能体 / 处理详情」；业务可通过 #meta / #actions 完全定制。
  */
 import { useSlots, computed } from 'vue'
+
+const apformText = useApformText()
 
 const props = defineProps<{
   /** 主标题（会话名） */
@@ -38,13 +42,13 @@ const showDefaultActions = computed(() => !props.hideDefaultActions && !slots.ac
             <span v-if="label" class="apf-conversation-header__label">{{ label }}</span>
             <slot name="meta" />
           </div>
-          <strong>{{ title || '选择一个智能体开始' }}</strong>
+          <strong>{{ title || apformText('ui.chooseAssistantTitle') }}</strong>
         </div>
       </slot>
     </div>
     <div class="apf-conversation-header__actions">
       <span v-if="processing" class="apf-conversation-header__processing">
-        <i /><span>正在处理</span>
+        <i /><span>{{ apformText('ui.processing') }}</span>
       </span>
       <slot name="actions">
         <template v-if="showDefaultActions">
@@ -53,7 +57,7 @@ const showDefaultActions = computed(() => !props.hideDefaultActions && !slots.ac
             class="apf-conversation-header__btn"
             @click="(hasMessages ? emit('create') : emit('changeAssistant'))"
           >
-            {{ hasMessages ? '新建对话' : '选择智能体' }}
+            {{ hasMessages ? apformText('ui.newChat') : apformText('ui.chooseAssistant') }}
           </button>
           <button
             v-if="hasMessages"
@@ -61,7 +65,7 @@ const showDefaultActions = computed(() => !props.hideDefaultActions && !slots.ac
             class="apf-conversation-header__btn"
             @click="emit('toggleDetails')"
           >
-            处理详情
+            {{ apformText('ui.processingDetails') }}
           </button>
         </template>
       </slot>

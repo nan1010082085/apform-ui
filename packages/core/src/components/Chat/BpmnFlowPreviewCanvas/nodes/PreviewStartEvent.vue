@@ -6,13 +6,16 @@ import { Handle, Position } from '@vue-flow/core'
 import { AppIcon } from '../../../AppIcon'
 import type { BpmnPreviewNodeData } from '../types'
 
+import { useApformText } from '../../../../scope/messages'
+const apformText = useApformText()
+
 defineProps<{ data: BpmnPreviewNodeData }>()
 </script>
 
 <template>
   <div class="apf-bpmn-start">
     <AppIcon name="video-play" class="apf-bpmn-start__icon" :size="18" />
-    <span class="apf-bpmn-start__label">{{ data.label || '开始' }}</span>
+    <span class="apf-bpmn-start__label">{{ data.label || apformText('ui.start') }}</span>
     <Handle type="source" :position="Position.Bottom" class="apf-bpmn-handle" />
   </div>
 </template>

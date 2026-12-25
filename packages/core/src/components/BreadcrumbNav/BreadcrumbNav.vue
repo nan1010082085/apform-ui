@@ -2,6 +2,8 @@
 /**
  * BreadcrumbNav — 面包屑导航（props 驱动，无 vue-router 硬编码）
  */
+import { useApformText } from '../../scope/messages'
+
 export interface BreadcrumbNavItem {
   /** 展示文案 */
   label: string
@@ -11,7 +13,10 @@ export interface BreadcrumbNavItem {
 
 defineProps<{
   items: BreadcrumbNavItem[]
+  ariaLabel?: string
 }>()
+
+const text = useApformText()
 
 const emit = defineEmits<{
   navigate: [to: string]
@@ -19,7 +24,7 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <nav v-if="items.length > 0" :class="$style.breadcrumb" aria-label="面包屑">
+  <nav v-if="items.length > 0" :class="$style.breadcrumb" :aria-label="ariaLabel ?? text('navigation.breadcrumb')">
     <template v-for="(item, index) in items" :key="`${item.label}-${index}`">
       <span v-if="index > 0" :class="$style.separator" aria-hidden="true">/</span>
       <button
@@ -30,7 +35,7 @@ const emit = defineEmits<{
       >
         {{ item.label }}
       </button>
-      <span v-else :class="$style.current">{{ item.label }}</span>
+      <span v-else :class="$style.current" :aria-current="index === items.length - 1 ? 'page' : undefined">{{ item.label }}</span>
     </template>
   </nav>
 </template>

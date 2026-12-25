@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ElTag } from 'element-plus'
 /**
  * StatusTag — 状态标签
  *
@@ -10,6 +11,7 @@
  *   <StatusTag status="pending" :status-map="customMap" />
  */
 import { computed } from 'vue'
+import { useApformScope } from '../../scope/context'
 
 export interface StatusConfig {
   label: string
@@ -47,6 +49,7 @@ const props = withDefaults(defineProps<{
   statusMap?: Record<string, StatusConfig>
   /** 是否使用圆角样式（默认 true） */
   round?: boolean
+  unknownLabel?: string
   /** 尺寸 */
   size?: 'large' | 'default' | 'small'
 }>(), {
@@ -54,15 +57,22 @@ const props = withDefaults(defineProps<{
   size: 'default',
 })
 
+const scope = useApformScope()
 const config = computed<StatusConfig>(() => {
-  const merged = { ...DEFAULT_STATUS_MAP, ...props.statusMap }
-  return merged[props.status] ?? { label: props.status, type: 'info', effect: 'light' }
+  const status = props.status
+  if (props.statusMap && Object.prototype.hasOwnProperty.call(props.statusMap, status)) return props.statusMap[status]
+  if (Object.prototype.hasOwnProperty.call(DEFAULT_STATUS_MAP, status)) {
+    const predefined = DEFAULT_STATUS_MAP[status]
+    return scope ? { ...predefined, label: scope.text(`status.${status}`) } : predefined
+  }
+  const label = props.unknownLabel ?? scope?.text('status.unknown') ?? status
+  return { label, type: 'info', effect: 'light' }
 })
 </script>
 
 <template>
   <el-tag
-    :type="config.type"
+    :type="config.type || undefined"
     :effect="config.effect ?? 'light'"
     :round="round"
     :size="size"

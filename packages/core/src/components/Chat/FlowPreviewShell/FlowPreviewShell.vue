@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
 /**
  * FlowPreviewShell — 流程预览卡片壳
  *
@@ -7,6 +9,8 @@
  */
 import { AppIcon } from '../../AppIcon'
 import type { FlowPreviewShellProps } from './types'
+
+const apformText = useApformText()
 
 withDefaults(defineProps<FlowPreviewShellProps>(), {
   compact: false,
@@ -37,7 +41,7 @@ const emit = defineEmits<{
           v-if="showFitButton"
           type="button"
           :class="$style.fitBtn"
-          title="适配画布"
+          :title="apformText('ui.fitView')"
           @click="emit('fit-view')"
         >
           <AppIcon name="full-screen" />

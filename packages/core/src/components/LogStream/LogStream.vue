@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
 /**
  * LogStream — 日志/事件流（自实现虚拟滚动）
  *
@@ -10,6 +12,8 @@
  */
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { EmptyState } from '../EmptyState'
+
+const apformText = useApformText()
 
 /** 日志条目 */
 export interface LogEntry {
@@ -218,11 +222,11 @@ onUnmounted(() => {
       class="apf-log-stream"
       :class="{ 'apf-log-stream--with-panel': !!expandedLog }"
     >
-      <div v-if="loading" class="apf-log-stream__loading">加载中…</div>
+      <div v-if="loading" class="apf-log-stream__loading">{{ apformText('ui.loadingEllipsis') }}</div>
       <EmptyState
         v-else-if="!logs.length"
-        title="暂无日志"
-        description="等待事件推送或调整筛选"
+        :title="apformText('ui.noLogs')"
+        :description="apformText('ui.waitForEvents')"
       />
       <div
         v-else
@@ -263,11 +267,11 @@ onUnmounted(() => {
       <header class="apf-log-stream__panel-head">
         <span>Payload · {{ expandedLog.service }}</span>
         <button type="button" class="apf-log-stream__panel-close" @click="closeExpanded">
-          关闭
+          {{ apformText('ui.close') }}
         </button>
       </header>
       <pre v-if="payloadText" class="apf-log-stream__panel-body">{{ payloadText }}</pre>
-      <div v-else class="apf-log-stream__panel-empty">无 payload</div>
+      <div v-else class="apf-log-stream__panel-empty">{{ apformText('ui.noPayload') }}</div>
     </aside>
   </div>
 </template>

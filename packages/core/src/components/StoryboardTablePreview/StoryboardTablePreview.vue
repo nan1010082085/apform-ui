@@ -1,10 +1,15 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
+import { ElTable, ElTableColumn } from 'element-plus'
 /**
  * StoryboardTablePreview — 视频分镜表格预览（el-table）
  */
 import { computed, ref, watch } from 'vue'
 import { CardTable } from '../CardTable'
 import { detectStructuredJsonKind, extractEmbeddedJson } from '../../utils/structuredJson'
+
+const apformText = useApformText()
 
 const props = withDefaults(
   defineProps<{
@@ -97,13 +102,13 @@ function copyJson(): void {
     <div class="apf-storyboard-table-preview__header">
       <div class="apf-storyboard-table-preview__title">
         <span aria-hidden="true">🎬</span>
-        <strong>视频分镜</strong>
+        <strong>{{ apformText('ui.storyboard') }}</strong>
       </div>
       <div class="apf-storyboard-table-preview__meta">
-        <span v-if="storyboard.totalDurationSec">总时长 {{ storyboard.totalDurationSec }}s</span>
-        <span v-if="storyboard.clipDurationSec">成片 {{ storyboard.clipDurationSec }}s</span>
-        <span>镜头 {{ storyboard.shots.length }}</span>
-        <span>逐秒 {{ storyboard.seconds.length }}</span>
+        <span v-if="storyboard.totalDurationSec">{{ apformText('ui.totalDuration') }} {{ storyboard.totalDurationSec }}s</span>
+        <span v-if="storyboard.clipDurationSec">{{ apformText('ui.finishedVideo') }} {{ storyboard.clipDurationSec }}s</span>
+        <span>{{ apformText('ui.shot') }} {{ storyboard.shots.length }}</span>
+        <span>{{ apformText('ui.perSecond') }} {{ storyboard.seconds.length }}</span>
       </div>
       <button
         v-if="showActions"
@@ -111,7 +116,7 @@ function copyJson(): void {
         class="apf-storyboard-table-preview__action"
         @click="copyJson"
       >
-        复制 JSON
+        {{ apformText('ui.copyJson') }}
       </button>
     </div>
 
@@ -121,14 +126,14 @@ function copyJson(): void {
         :class="{ 'is-active': activeTab === 'shots' }"
         @click="activeTab = 'shots'"
       >
-        镜头列表 ({{ storyboard.shots.length }})
+        {{ apformText('ui.countedLabel', { label: apformText('ui.shots'), n: storyboard.shots.length }) }}
       </button>
       <button
         type="button"
         :class="{ 'is-active': activeTab === 'seconds' }"
         @click="activeTab = 'seconds'"
       >
-        逐秒表 ({{ storyboard.seconds.length }})
+        {{ apformText('ui.countedLabel', { label: apformText('ui.timedShots'), n: storyboard.seconds.length }) }}
       </button>
     </div>
 
@@ -141,16 +146,16 @@ function copyJson(): void {
       max-height="360"
       empty-text="暂无镜头"
     >
-      <el-table-column prop="id" label="镜头" width="72" />
-      <el-table-column label="时间" width="110">
+      <el-table-column prop="id" :label="apformText('ui.shot')" width="72" />
+      <el-table-column :label="apformText('ui.time')" width="110">
         <template #default="{ row }">{{ formatTimeRange(row.startSec, row.endSec) }}</template>
       </el-table-column>
-      <el-table-column label="角色" min-width="100" show-overflow-tooltip>
+      <el-table-column :label="apformText('ui.character')" min-width="100" show-overflow-tooltip>
         <template #default="{ row }">{{ formatWho(row.who) }}</template>
       </el-table-column>
-      <el-table-column prop="does" label="动作" min-width="180" show-overflow-tooltip />
-      <el-table-column prop="camera" label="机位" min-width="120" show-overflow-tooltip />
-      <el-table-column prop="dialogue" label="对白" min-width="120" show-overflow-tooltip />
+      <el-table-column prop="does" :label="apformText('ui.action')" min-width="180" show-overflow-tooltip />
+      <el-table-column prop="camera" :label="apformText('ui.camera')" min-width="120" show-overflow-tooltip />
+      <el-table-column prop="dialogue" :label="apformText('ui.dialogue')" min-width="120" show-overflow-tooltip />
     </el-table>
 
     <el-table
@@ -162,15 +167,15 @@ function copyJson(): void {
       max-height="360"
       empty-text="暂无逐秒表"
     >
-      <el-table-column label="秒" width="64">
+      <el-table-column :label="apformText('ui.seconds')" width="64">
         <template #default="{ row }">{{ row.sec ?? row.t ?? '—' }}s</template>
       </el-table-column>
-      <el-table-column label="角色" min-width="100" show-overflow-tooltip>
+      <el-table-column :label="apformText('ui.character')" min-width="100" show-overflow-tooltip>
         <template #default="{ row }">{{ formatWho(row.who) }}</template>
       </el-table-column>
-      <el-table-column prop="does" label="动作" min-width="180" show-overflow-tooltip />
-      <el-table-column prop="camera" label="机位" min-width="120" show-overflow-tooltip />
-      <el-table-column prop="dialogue" label="对白" min-width="120" show-overflow-tooltip />
+      <el-table-column prop="does" :label="apformText('ui.action')" min-width="180" show-overflow-tooltip />
+      <el-table-column prop="camera" :label="apformText('ui.camera')" min-width="120" show-overflow-tooltip />
+      <el-table-column prop="dialogue" :label="apformText('ui.dialogue')" min-width="120" show-overflow-tooltip />
     </el-table>
   </CardTable>
 </template>

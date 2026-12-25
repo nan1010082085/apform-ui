@@ -1,10 +1,15 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
+import { ElButton, ElLoadingDirective as vLoading } from 'element-plus'
 /**
  * SessionSidebar — 会话侧栏（纯 props，无 store/路由）
  *
  * 支持业务扩展：#toolbar / #item-meta / #item-actions。
  */
 import type { Session } from '../../../types'
+
+const apformText = useApformText()
 
 defineProps<{
   sessions: Session[]
@@ -55,18 +60,18 @@ function formatTime(iso: string): string {
 </script>
 
 <template>
-  <aside class="apf-session-sidebar" aria-label="会话列表">
+  <aside class="apf-session-sidebar" :aria-label="apformText('ui.conversationList')">
     <div class="apf-session-sidebar__head">
-      <strong>{{ title || '会话' }}</strong>
+      <strong>{{ title || apformText('ui.conversation') }}</strong>
       <div class="apf-session-sidebar__head-actions">
         <slot name="toolbar" />
-        <el-button v-if="!hideCreate" type="primary" size="small" @click="emit('create')">新建</el-button>
+        <el-button v-if="!hideCreate" type="primary" size="small" @click="emit('create')">{{ apformText('ui.new') }}</el-button>
       </div>
     </div>
     <div v-if="$slots['below-head']" class="apf-session-sidebar__below-head">
       <slot name="below-head" />
     </div>
-    <div v-loading="loading" class="apf-session-sidebar__list">
+    <div v-loading="Boolean(loading)" class="apf-session-sidebar__list">
       <button
         v-for="s in sessions"
         :key="s.id"
@@ -75,7 +80,7 @@ function formatTime(iso: string): string {
         :class="{ 'is-active': s.id === activeId }"
         @click="emit('select', s.id)"
       >
-        <span class="apf-session-sidebar__item-title">{{ s.title || '未命名会话' }}</span>
+        <span class="apf-session-sidebar__item-title">{{ s.title || apformText('ui.untitledConversation') }}</span>
         <div class="apf-session-sidebar__item-meta">
           <slot name="item-meta" :session="s">
             <small>{{ formatTime(s.updatedAt || s.createdAt) }}</small>
@@ -91,13 +96,13 @@ function formatTime(iso: string): string {
               size="small"
               @click="emit('delete', s.id)"
             >
-              删除
+              {{ apformText('ui.deleted') }}
             </el-button>
           </slot>
         </div>
       </button>
       <div v-if="!loading && !sessions.length" class="apf-session-sidebar__empty">
-        {{ emptyText || '暂无会话' }}
+        {{ emptyText || apformText('ui.noConversation') }}
       </div>
     </div>
   </aside>

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
 /**
  * SuggestionCard — 智能建议卡（采纳 / 忽略）
  */
@@ -6,6 +8,8 @@
 import { computed } from 'vue'
 import { AppIcon } from '../../AppIcon'
 import type { SuggestionItem } from './types'
+
+const apformText = useApformText()
 
 const props = defineProps<{
   suggestion: SuggestionItem
@@ -19,15 +23,15 @@ const emit = defineEmits<{
 }>()
 
 const typeConfig: Record<string, { icon: string; label: string; color: string }> = {
-  action: { icon: 'promotion', label: '操作', color: '#409EFF' },
-  optimization: { icon: 'magic-stick', label: '优化', color: '#E6A23C' },
-  reference: { icon: 'document', label: '参考', color: '#67C23A' },
+  action: { icon: 'promotion', label: 'ui.operation', color: '#409EFF' },
+  optimization: { icon: 'magic-stick', label: 'ui.optimization', color: '#E6A23C' },
+  reference: { icon: 'document', label: 'ui.reference', color: '#67C23A' },
 }
 
 const priorityConfig: Record<string, { label: string; color: string; bgColor: string }> = {
-  high: { label: '高', color: '#F56C6C', bgColor: '#fef0f0' },
-  medium: { label: '中', color: '#E6A23C', bgColor: '#fdf6ec' },
-  low: { label: '低', color: '#909399', bgColor: '#f4f4f5' },
+  high: { label: 'ui.high', color: '#F56C6C', bgColor: '#fef0f0' },
+  medium: { label: 'ui.medium', color: '#E6A23C', bgColor: '#fdf6ec' },
+  low: { label: 'ui.low', color: '#909399', bgColor: '#f4f4f5' },
 }
 
 const currentType = computed(() => typeConfig[props.suggestion.type] ?? typeConfig.action)
@@ -75,13 +79,13 @@ function handleKeydown(event: KeyboardEvent): void {
     ]"
     :tabindex="isActionable ? 0 : -1"
     role="article"
-    :aria-label="`建议: ${suggestion.title}`"
+    :aria-label="apformText('ui.suggestion', { name: suggestion.title })"
     @keydown="handleKeydown"
   >
     <div :class="$style.header">
       <div :class="$style.typeBadge" :style="{ color: currentType.color }">
         <AppIcon :name="currentType.icon" :size="14" />
-        <span>{{ currentType.label }}</span>
+        <span>{{ apformText(currentType.label) }}</span>
       </div>
       <div
         :class="$style.priorityBadge"
@@ -90,7 +94,7 @@ function handleKeydown(event: KeyboardEvent): void {
           background: currentPriority.bgColor,
         }"
       >
-        {{ currentPriority.label }}优先
+        {{ apformText('ui.priorityLabel', { level: apformText(currentPriority.label) }) }}
       </div>
     </div>
 
@@ -110,7 +114,7 @@ function handleKeydown(event: KeyboardEvent): void {
         @click="handleAccept"
       >
         <AppIcon name="check" :size="14" />
-        采纳
+        {{ apformText('ui.adopt') }}
       </button>
       <button
         :class="$style.dismissBtn"
@@ -118,17 +122,17 @@ function handleKeydown(event: KeyboardEvent): void {
         @click="handleDismiss"
       >
         <AppIcon name="close" :size="14" />
-        忽略
+        {{ apformText('ui.dismiss') }}
       </button>
     </div>
 
     <div v-if="accepted" :class="$style.statusBadge">
       <AppIcon name="check" :size="14" />
-      已采纳
+      {{ apformText('ui.adopted') }}
     </div>
     <div v-if="dismissed" :class="[$style.statusBadge, $style.statusDismissed]">
       <AppIcon name="close" :size="14" />
-      已忽略
+      {{ apformText('ui.dismissed') }}
     </div>
   </div>
 </template>

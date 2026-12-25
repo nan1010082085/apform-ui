@@ -1,10 +1,14 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
 /**
  * CharacterViewsPreview — 按角色展示名称 + 正/侧/背三视图
  */
 import type { ArtifactItem } from '../../types/artifact'
 import type { CharacterViewGroup } from '../../utils/resolveResultBlocks'
 import ImagePreviewCard from '../ImagePreviewCard/ImagePreviewCard.vue'
+
+const apformText = useApformText()
 
 defineProps<{
   /** 角色分组 */
@@ -37,7 +41,7 @@ const emit = defineEmits<{
           <ImagePreviewCard
             v-if="art.url"
             :url="art.url"
-            :alt="`${group.name} ${art.label || '视图'}`"
+            :alt="`${group.name} ${art.label || apformText('ui.view')}`"
             size="default"
           />
           <button
@@ -46,7 +50,7 @@ const emit = defineEmits<{
             class="apf-character-views__doc"
             @click="emit('preview', art)"
           >
-            {{ art.label || '文档' }}
+            {{ art.label || apformText('ui.document') }}
           </button>
         </div>
       </div>

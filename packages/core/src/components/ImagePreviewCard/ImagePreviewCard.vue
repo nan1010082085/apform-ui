@@ -1,9 +1,15 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
+import { useApformScope } from '../../scope/context'
 /**
  * ImagePreviewCard — 图片缩略预览（支持多图 lightbox）
  */
 import { computed, ref } from 'vue'
 import { ElImageViewer } from 'element-plus'
+
+const apformText = useApformText()
+const apformScope = useApformScope()
 
 const props = withDefaults(
   defineProps<{
@@ -15,7 +21,7 @@ const props = withDefaults(
     size?: 'compact' | 'default'
     alt?: string
   }>(),
-  { size: 'default', alt: '预览图' },
+  { size: 'default' },
 )
 
 const viewerVisible = ref(false)
@@ -44,15 +50,17 @@ function open(index: number) {
       class="apf-image-preview__thumb"
       @click.stop="open(idx)"
     >
-      <img :src="src" :alt="`${alt} ${idx + 1}`" loading="lazy" />
+      <img :src="src" :alt="`${alt ?? apformText('ui.previewImage')} ${idx + 1}`" loading="lazy" />
     </button>
-    <ElImageViewer
+    <Teleport :to="apformScope?.overlayTarget.value ?? 'body'" :disabled="!apformScope">
+      <ElImageViewer
       v-if="viewerVisible && list.length"
       :url-list="list"
       :initial-index="viewerIndex"
-      teleported
+      :teleported="!apformScope"
       @close="viewerVisible = false"
     />
+    </Teleport>
   </div>
 </template>
 

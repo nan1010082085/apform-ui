@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
 /**
  * ChecklistProposalCard — 清单拟办卡
  *
@@ -8,6 +10,8 @@
 import { ref, computed } from 'vue'
 import { AppIcon } from '../../AppIcon'
 import type { ChecklistProposal, ChecklistProposalItem } from './types'
+
+const apformText = useApformText()
 
 const props = defineProps<{
   proposal: ChecklistProposal
@@ -40,16 +44,16 @@ const allSelected = computed(
 
 // ---- 优先级 ----
 const priorityConfig: Record<string, { label: string; color: string; bgColor: string }> = {
-  high: { label: '高', color: '#F56C6C', bgColor: '#fef0f0' },
-  medium: { label: '中', color: '#E6A23C', bgColor: '#fdf6ec' },
-  low: { label: '低', color: '#67C23A', bgColor: '#f0f9eb' },
+  high: { label: 'ui.high', color: '#F56C6C', bgColor: '#fef0f0' },
+  medium: { label: 'ui.medium', color: '#E6A23C', bgColor: '#fdf6ec' },
+  low: { label: 'ui.low', color: '#67C23A', bgColor: '#f0f9eb' },
 }
 
 const typeConfig: Record<string, { icon: string; label: string }> = {
-  todo: { icon: 'document', label: '待办' },
-  approval: { icon: 'stamp', label: '审批' },
-  review: { icon: 'view', label: '审阅' },
-  decision: { icon: 'warning', label: '决策' },
+  todo: { icon: 'document', label: 'ui.pending' },
+  approval: { icon: 'stamp', label: 'ui.approval' },
+  review: { icon: 'view', label: 'ui.review' },
+  decision: { icon: 'warning', label: 'ui.decision' },
 }
 
 // ---- 行内编辑 ----
@@ -123,23 +127,23 @@ function handleReset(): void {
     <div :class="$style.header">
       <div :class="$style.titleRow">
         <AppIcon name="circle-check-filled" :size="16" :style="{ color: '#409EFF' }" />
-        <span :class="$style.title">智能拟办</span>
+        <span :class="$style.title">{{ apformText('ui.smartDraft') }}</span>
         <span v-if="proposal.documentTitle" :class="$style.docTitle">{{ proposal.documentTitle }}</span>
       </div>
 
       <!-- Pending: show count badge -->
       <div v-if="!status || status === 'pending'" :class="$style.countBadge">
-        {{ selectedCount }}/{{ proposal.actionItems.length }} 项
+        {{ selectedCount }}/{{ apformText('ui.itemsCount', { n: proposal.actionItems.length }) }}
       </div>
 
       <!-- Approved / Rejected: show status badge -->
       <div v-else-if="status === 'approved'" :class="[$style.statusBadge, $style.statusApproved]">
         <AppIcon name="check" :size="12" />
-        已批准
+        {{ apformText('ui.approvalApproved') }}
       </div>
       <div v-else-if="status === 'rejected'" :class="[$style.statusBadge, $style.statusRejected]">
         <AppIcon name="close" :size="12" />
-        已拒绝
+        {{ apformText('ui.approvalRejected') }}
       </div>
     </div>
 
@@ -154,7 +158,7 @@ function handleReset(): void {
         <span :class="[$style.checkboxInner, allSelected && $style.checked]">
           <AppIcon v-if="allSelected" name="check" :size="10" />
         </span>
-        <span>全选</span>
+        <span>{{ apformText('ui.selectAll') }}</span>
       </label>
     </div>
 
@@ -183,11 +187,11 @@ function handleReset(): void {
               :class="$style.priorityBadge"
               :style="{ color: priorityConfig[item.priority]?.color, background: priorityConfig[item.priority]?.bgColor }"
             >
-              {{ priorityConfig[item.priority]?.label ?? item.priority }}
+              {{ apformText(priorityConfig[item.priority]?.label ?? item.priority) }}
             </span>
             <span v-if="item.type" :class="$style.typeBadge">
               <AppIcon :name="typeConfig[item.type]?.icon ?? 'document'" :size="12" />
-              {{ typeConfig[item.type]?.label ?? item.type }}
+              {{ apformText(typeConfig[item.type]?.label ?? item.type) }}
             </span>
           </div>
 
@@ -205,45 +209,45 @@ function handleReset(): void {
         <!-- Edit Form -->
         <div v-if="editingId === item.id" :class="$style.editForm">
           <div :class="$style.editRow">
-            <label>标题</label>
+            <label>{{ apformText('ui.title') }}</label>
             <input v-model="editForm.title" :class="$style.editInput" />
           </div>
           <div :class="$style.editRow">
-            <label>描述</label>
+            <label>{{ apformText('ui.description') }}</label>
             <textarea v-model="editForm.description" :class="$style.editTextarea" rows="2" />
           </div>
           <div :class="$style.editRowInline">
             <div :class="$style.editRow">
-              <label>负责人</label>
-              <input v-model="editForm.assignee" :class="$style.editInput" placeholder="可选" />
+              <label>{{ apformText('ui.owner') }}</label>
+              <input v-model="editForm.assignee" :class="$style.editInput" :placeholder="apformText('ui.optional')" />
             </div>
             <div :class="$style.editRow">
-              <label>截止日期</label>
-              <input v-model="editForm.deadline" :class="$style.editInput" placeholder="可选" />
+              <label>{{ apformText('ui.dueDate') }}</label>
+              <input v-model="editForm.deadline" :class="$style.editInput" :placeholder="apformText('ui.optional')" />
             </div>
           </div>
           <div :class="$style.editRowInline">
             <div :class="$style.editRow">
-              <label>优先级</label>
+              <label>{{ apformText('ui.priority') }}</label>
               <select v-model="editForm.priority" :class="$style.editSelect">
-                <option value="high">高</option>
-                <option value="medium">中</option>
-                <option value="low">低</option>
+                <option value="high">{{ apformText('ui.high') }}</option>
+                <option value="medium">{{ apformText('ui.medium') }}</option>
+                <option value="low">{{ apformText('ui.low') }}</option>
               </select>
             </div>
             <div :class="$style.editRow">
-              <label>类型</label>
+              <label>{{ apformText('ui.type') }}</label>
               <select v-model="editForm.type" :class="$style.editSelect">
-                <option value="todo">待办</option>
-                <option value="approval">审批</option>
-                <option value="review">审阅</option>
-                <option value="decision">决策</option>
+                <option value="todo">{{ apformText('ui.pending') }}</option>
+                <option value="approval">{{ apformText('ui.approval') }}</option>
+                <option value="review">{{ apformText('ui.review') }}</option>
+                <option value="decision">{{ apformText('ui.decision') }}</option>
               </select>
             </div>
           </div>
           <div :class="$style.editActions">
-            <button :class="$style.saveBtn" @click="saveEdit">保存</button>
-            <button :class="$style.cancelBtn" @click="cancelEdit">取消</button>
+            <button :class="$style.saveBtn" @click="saveEdit">{{ apformText('ui.save') }}</button>
+            <button :class="$style.cancelBtn" @click="cancelEdit">{{ apformText('ui.cancel') }}</button>
           </div>
         </div>
 
@@ -266,7 +270,7 @@ function handleReset(): void {
 
     <!-- Approval Chain -->
     <div v-if="proposal.approvalChain?.length" :class="$style.chain">
-      <span :class="$style.chainLabel">审批链：</span>
+      <span :class="$style.chainLabel">{{ apformText('ui.approvalChain') }}</span>
       <template v-for="(person, i) in proposal.approvalChain" :key="i">
         <span :class="$style.chainPerson">{{ person }}</span>
         <span v-if="i < proposal.approvalChain!.length - 1" :class="$style.chainArrow">→</span>
@@ -279,18 +283,18 @@ function handleReset(): void {
       <template v-if="!status || status === 'pending'">
         <button :class="$style.approveBtn" @click="handleApprove">
           <AppIcon name="check" :size="14" />
-          确认执行 ({{ selectedCount }} 项)
+          {{ apformText('ui.executeItems', { n: selectedCount }) }}
         </button>
         <button :class="$style.rejectBtn" @click="handleReject">
           <AppIcon name="close" :size="14" />
-          暂不执行
+          {{ apformText('ui.declineExecution') }}
         </button>
       </template>
       <!-- Approved / Rejected: reset -->
       <template v-else>
         <button :class="$style.resetBtn" @click="handleReset">
           <AppIcon name="refresh" :size="14" />
-          重新审核
+          {{ apformText('ui.reviewAgain') }}
         </button>
       </template>
     </div>

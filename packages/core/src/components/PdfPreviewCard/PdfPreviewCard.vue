@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useApformText } from '../../scope/messages'
+
 /**
  * PdfPreviewCard — PDF 预览卡片
  *
@@ -7,6 +9,8 @@
  */
 import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
 import { tryLoadPdfjs, type PdfjsModule } from '../../utils/optionalPeers'
+
+const apformText = useApformText()
 
 const props = withDefaults(
   defineProps<{
@@ -26,7 +30,6 @@ const props = withDefaults(
     httpHeaders?: Record<string, string>
   }>(),
   {
-    title: 'PDF 预览',
     loading: false,
     error: null,
     minHeight: '320px',
@@ -84,7 +87,7 @@ async function renderPage(pageNum: number): Promise<void> {
     await task.promise
     currentPage.value = pageNum
   } catch (err) {
-    internalError.value = err instanceof Error ? err.message : '页面渲染失败'
+    internalError.value = err instanceof Error ? err.message : apformText('ui.pageRenderFailed')
   } finally {
     internalLoading.value = false
   }
@@ -111,7 +114,7 @@ async function loadDocument(): Promise<void> {
     totalPages.value = doc.numPages
     await renderPage(1)
   } catch (err) {
-    internalError.value = err instanceof Error ? err.message : 'PDF 加载失败'
+    internalError.value = err instanceof Error ? err.message : apformText('ui.pdfLoadFailed')
   } finally {
     internalLoading.value = false
   }
@@ -164,9 +167,9 @@ onBeforeUnmount(() => {
     <template v-if="showRich">
       <div class="apf-pdf-preview__toolbar">
         <div class="apf-pdf-preview__nav">
-          <button type="button" :disabled="currentPage <= 1 || displayLoading" @click="prevPage">上一页</button>
+          <button type="button" :disabled="currentPage <= 1 || displayLoading" @click="prevPage">{{ apformText('ui.previousPage') }}</button>
           <span>{{ currentPage }} / {{ totalPages || '—' }}</span>
-          <button type="button" :disabled="currentPage >= totalPages || displayLoading" @click="nextPage">下一页</button>
+          <button type="button" :disabled="currentPage >= totalPages || displayLoading" @click="nextPage">{{ apformText('ui.nextPage') }}</button>
         </div>
         <div class="apf-pdf-preview__zoom">
           <button type="button" :disabled="displayLoading" @click="zoomOut">−</button>
@@ -174,24 +177,24 @@ onBeforeUnmount(() => {
           <button type="button" :disabled="displayLoading" @click="zoomIn">+</button>
         </div>
       </div>
-      <div v-if="displayLoading" class="apf-pdf-preview__state">加载中...</div>
+      <div v-if="displayLoading" class="apf-pdf-preview__state">{{ apformText('ui.loadingDots') }}</div>
       <div v-else-if="displayError" class="apf-pdf-preview__state apf-pdf-preview__state--error">{{ displayError }}</div>
       <div v-else class="apf-pdf-preview__canvas-wrap" :style="{ minHeight }">
-        <canvas ref="canvasRef" :aria-label="title" />
+        <canvas ref="canvasRef" :aria-label="title ?? apformText('ui.pdfPreview')" />
       </div>
     </template>
     <template v-else>
-      <div v-if="displayLoading" class="apf-pdf-preview__state">加载中...</div>
+      <div v-if="displayLoading" class="apf-pdf-preview__state">{{ apformText('ui.loadingDots') }}</div>
       <div v-else-if="displayError" class="apf-pdf-preview__state apf-pdf-preview__state--error">{{ displayError }}</div>
       <slot v-else-if="url" name="default" :url="url">
         <iframe
           class="apf-pdf-preview__frame"
           :src="url"
-          :title="title"
+          :title="title ?? apformText('ui.pdfPreview')"
           :style="{ minHeight }"
         />
       </slot>
-      <div v-else class="apf-pdf-preview__state">未提供 PDF URL</div>
+      <div v-else class="apf-pdf-preview__state">{{ apformText('ui.missingPdf') }}</div>
     </template>
   </div>
 </template>

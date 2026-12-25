@@ -1,8 +1,12 @@
 <script setup lang="ts">
+import { useApformText } from '../../../scope/messages'
+
 /**
  * FieldListCard — 字段列表结果卡（表单/Schema 摘要）
  */
 import type { FieldListItem } from './types'
+
+const apformText = useApformText()
 
 const props = withDefaults(
   defineProps<{
@@ -21,7 +25,7 @@ const emit = defineEmits<{
   'secondary-action': []
 }>()
 
-const badgeText = () => props.badgeLabel || `${props.fields.length} 个字段`
+const badgeText = () => props.badgeLabel || apformText('ui.fieldsCount', { n: props.fields.length })
 </script>
 
 <template>
@@ -45,7 +49,7 @@ const badgeText = () => props.badgeLabel || `${props.fields.length} 个字段`
           <div class="apf-field-list-card__type">{{ field.type }}<template v-if="field.meta"> · {{ field.meta }}</template></div>
         </div>
         <span class="apf-field-list-card__flag" :class="{ 'is-req': field.required }">
-          {{ field.required ? '必填' : '可选' }}
+          {{ field.required ? apformText('ui.required') : apformText('ui.optional') }}
         </span>
       </div>
     </div>
